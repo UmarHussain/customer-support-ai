@@ -64,8 +64,10 @@ Treat repository documents as persistent context. Do not rely on prior conversat
 ### Git workflow for tickets
 
 - For each requested ticket, start a local branch named `STORY-<number>-<short-description>` from up-to-date `master`. Resume the same local branch if the ticket is already in progress. Keep ticket branches local. Never publish them or configure a remote upstream for them.
-- Work and commit on the ticket branch. Review the staged diff and include only the ticket's changes. Preserve unrelated local edits.
+- Before every commit, run `git status --short --untracked-files=all` and `git diff`. Inspect new files separately because ordinary diffs omit untracked files. Stage only intended paths on the local branch. Review `git diff --cached --name-status` and `git diff --cached`, then run `git diff --cached --check`. Preserve unrelated local edits.
 - The user authorizes this workflow for subsequent tickets. Once the ticket meets the completion rules, switch to `master`, fast-forward it to the latest `origin/master` if needed, and merge the local ticket branch into `master`. Recheck the merged result before publishing. If a conflict or unexpected divergence needs a decision, stop and report it.
+- Before every push, fetch `origin/master`. Review `git diff --name-status origin/master..master`, `git diff origin/master..master` and `git log --name-status origin/master..master`. Check each outgoing commit for files added and later removed. Run `git ls-files -ci --exclude-standard` to catch tracked files that match ignore rules.
+- Stop before publishing unexpected files, credentials, private data, local backups, caches or environment files. Add narrow ignore rules when needed. Ignoring a file does not remove it from Git history. Resolve any exposure before pushing and repeat the review. Keep required assessment files tracked.
 - Push only `master` with `git push origin master`. Never force-push or push all branches. Verify that local `master` and remote `master` match. Leave incomplete work on its local branch.
 
 ## Historical material and submission boundaries
