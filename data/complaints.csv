@@ -1,0 +1,33 @@
+complaint_id,customer_id,complaint_text,original_category,original_priority,customer_rating,channel,complaint_date,is_resolved,order_id,order_amount,resolution_description
+C-120025,C24851,My order has been billed twice,PAYMENT,LOW,2,EMAIL,2026-12-12,false,OR-123345,100.00,
+C-120026,C41763,I have been billed twice and my order is delayed ,DELIVERY,MODERATE,1,EMAIL,2026-12-12,false,OR-123891,1500.00,
+C-120028,C24851,my package is  TWO weeks late!!,DELIVERY,HIGH,1,EMAIL,2025-12-13,false,OR-12391,129.99,
+C-120032,C41763,i want to update the   delivery address,DELIVERY,MODERATE,4,CHAT,2025-12-14,false,OR-12395,42.00,
+C-120034,C96512,An unknown charge appears on my statement,PAYMENT,HIGH,1,EMAIL,2025-12-15,false,OR-12396,215.40,
+C-120035,C68294,The item delivered was the wrong size,RETURN_REFUND,MODERATE,2,PHONE,2025-12-15,true,OR-12397,55.00,send smaller size
+C-120036,C73184,Please update my email address,ACCOUNT,LOW,5,CHAT,2025-12-16,false,,,
+C-120037,C35927,"My replacement order has not arrived. The update says delivered, but that was the FIRST order.",DELIVERY,HIGH,1,EMAIL,2025-12-16,false,OR-12398,199.99,
+C-120044,C80416,I cannot download  the latest invoice...,PAYMENT,LOW,3,EMAIL,2025-12-18,true,OR-12403,82.00,Invoice resend complete
+C-120046,C12675,The estimated delivery date was not met,DELIVERY,MODERATE,2,EMAIL,2025-12-19,true,OR-12404,67.40,Customer offered delivery credit
+C-120049,C59338,I need help changing the card on my saved account,PAYMENT,MODERATE,4,CHAT,2025-12-20,true,,,Delivery method updated
+C-120053,C87241,The packaging arrived wet and the contents are damaged,RETURN_REFUND,HIGH,1,CHAT,2025-12-21,false,OR-12409,110.25,
+C-120056,C64509,My order is marked DELIVERED but it was NOT received!,DELIVERY,HIGH,1,PHONE,2025-12-22,false,OR-12411,188.00,
+C-120057,C51309,I need a VAT invoice for a recent purchase,PAYMENT,LOW,4,CHAT,2025-12-23,true,OR-12412,73.80,VAT invoice sent
+C-120059,C21476,My return label has expired before I could use it,RETURN_REFUND,MODERATE,3,CHAT,2025-12-23,true,OR-12414,59.95,Replacement label issued
+C-120061,C53862,I did NOT authorize a purchase from my account!!,PAYMENT,HIGH,1,PHONE,2025-12-24,false,OR-12415,412.50,
+C-120066,C90735,I am waiting for an order split into several shipments,DELIVERY,MODERATE,3,PHONE,2025-12-26,false,OR-12419,287.35,
+C-120071,C46128,The shipping insurance was charged twice,PAYMENT,HIGH,1,CHAT,2025-12-27,true,OR-12422,16.99,Duplicate charge refunded
+C-120074,C78351,please change the name  shown on my account,ACCOUNT,LOW,5,CHAT,2025-12-28,true,,,Account name updated
+C-120084,C32594,Please merge the duplicate entries in my account,ACCOUNT,LOW,4,CHAT,2026-01-01,true,,,Duplicate entries merged
+C-120087,C69023,I need to update my two factor authentication method,ACCOUNT,MODERATE,4,CHAT,2026-01-02,true,,,Security method updated
+C-120090,C15847,The replacement item is missing a power adapter!! They sent another cable instead.,RETURN_REFUND,HIGH,1,PHONE,2026-01-03,false,OR-12435,205.50,
+C-120092,C94268,The tracking page says the parcel is in another city,DELIVERY,MODERATE,2,CHAT,2026-01-03,false,OR-12437,78.30,
+C-120096,C82961,I need help linking my store account to a payment wallet,PAYMENT,MODERATE,4,CHAT,2026-01-05,false,,,
+C-120101,C47206,I want to change my communication language preference,ACCOUNT,LOW,5,CHAT,2026-01-06,true,,,Language preference updated
+C-120098,C41763,Please disable the account recovery notifications,ACCOUNT,LOW,5,CHAT,2026-01-05,true,,,Recovery notifications disabled
+C-120104,C36178,My parcel was left at the wrong address,DELIVERY,HIGH,1,PHONE,2026-01-07,false,OR-12445,195.25,
+C-120109,C92548,"i cannot  remove a linked device from my account. it said ""removed"" but its back again...",ACCOUNT,MODERATE,3,CHAT,2026-01-09,false,,,
+C-120043,C28536,"The delivered headphones have no sound. tried the reset twice, still nothing.",PRODUCT_DEFECT,MODERATE,1,CHAT,2025-12-18,false,OR-12402,149.99,
+C-120079,C71805,The product has stopped working after two weeks,PRODUCT_DEFECT,HIGH,1,CHAT,2025-12-30,false,OR-12428,350.00,
+C-120062,C40627,The customer service agent provided incorrect delivery information,CUSTOMER_SERVICE,MODERATE,2,EMAIL,2025-12-24,true,,,Feedback sent to supervisor
+C-120047,C59713,The coupon expired before I could use it,OTHER,LOW,3,PHONE,2025-12-19,false,OR-12405,93.10,
