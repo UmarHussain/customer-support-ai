@@ -1,0 +1,5 @@
+customer_id,customer_name,customer_email,customer_phone
+C99001,Fixture Customer 1,fixture1@example.com,000-000-9901
+C99002,Fixture Customer 2,fixture2@example.com,000-000-9902
+C99003,Fixture Customer 3,fixture3@example.com,000-000-9903
+C99004,Fixture Customer 4,fixture4@example.com,000-000-9904

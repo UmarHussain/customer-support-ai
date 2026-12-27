@@ -78,7 +78,7 @@ Stop immediately on critical file failures such as unreadable files, invalid enc
 
 ### Sample coverage
 
-The participant creates 20 fictional customers and 25 complaints. Fifteen customers have one complaint each and five have two each. The assessment minimum is 20 customer records. The following counts guide sample creation only.
+The expanded sample targets 29 fictional customers and 32 complaints covering all seven categories. Twenty-seven customers have one complaint each, one has two and one has three. The assessment minimum is 20 customer records. The following counts guided the initial 25 complaints. Additional complaints retain independently assigned labels.
 
 | Flexible target | Distribution |
 |---|---|

@@ -1,0 +1,5 @@
+complaint_id,customer_id,complaint_text,original_category,original_priority,customer_rating,channel,complaint_date,is_resolved,order_id,order_amount,resolution_description
+C-990001,C99001,My refund still hasn't arrived,RETURN_REFUND,MODERATE,2,EMAIL,2026-01-10,false,OR-99001,49.90,Refund issued
+C-990002,C99002,I still cannot sign in after the reset,ACCOUNT,MODERATE,2,CHAT,2026-01-11,false,,,Shipping address updated
+C-990003,C99003,The replacement speaker has no sound,PRODUCT_DEFECT,MODERATE,1,PHONE,2026-01-12,true,OR-99003,85.00,Invoice emailed
+C-990004,C99004,My parcel went to the wrong street,DELIVERY,MODERATE,2,EMAIL,2026-01-13,true,OR-99004,34.00,Password reset completed

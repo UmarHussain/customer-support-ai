@@ -37,3 +37,6 @@ htmlcov/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local pre-cleanup copy contains contact details.
+/original/complaints-87-draft.csv
