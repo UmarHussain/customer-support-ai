@@ -13,7 +13,7 @@ So that I can understand volume and unresolved urgency.
 ## Classification
 
 - AFK · Part 1 · 25 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED
 
 ## Assessment References
 
@@ -51,10 +51,10 @@ Compare dictionary accumulation with Java collectors. Distinguish measured stati
 
 ## Acceptance Criteria
 
-- [ ] Repeated customers count once as customers and once per complaint in distributions.
-- [ ] Totals reconcile, zero labels remain visible and provisional cases count within MODERATE.
-- [ ] Empty input to calculations yields zero counts and undefined means/rates displayed as N/A. Genuine zero remains zero.
-- [ ] Tied frequencies use name order and fixed priority/channel orders survive shuffled input.
+- [x] Repeated customers count once as customers and once per complaint in distributions.
+- [x] Totals reconcile, zero labels remain visible and provisional cases count within MODERATE.
+- [x] Empty input to calculations yields zero counts and undefined means/rates displayed as N/A. Genuine zero remains zero.
+- [x] Tied frequencies use name order and fixed priority/channel orders survive shuffled input.
 
 ## Testing and Verification
 

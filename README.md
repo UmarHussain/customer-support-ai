@@ -19,4 +19,6 @@ Each block shows the original wording, cleaned text, Python category and priorit
 
 File failures stop loading immediately. For invalid records, correct the listed fields and rerun the command. A failed run exits with code 1 and leaves files unchanged. Valid samples still display with submission warnings for fewer than 20 distinct customers with complaints, missing original priorities or fewer than two original categories. Review the original priority counts for imbalance.
 
-The dataset includes intentional inconsistencies for review. Structural checks and limited phrase rules cannot establish label accuracy. Statistics, exports and AI analysis remain pending. See [validation notes](docs/VALIDATION.md) and the [technical specification](docs/SPEC.md).
+After the records, `prepare` displays [complaint statistics](customer_support/complaint_stats.py), including represented customers, mean rating, resolution rate, unresolved HIGH and provisional priorities, and category, priority and channel distributions. Percentages use all complaints as the denominator. Zero-count labels remain visible, and undefined measurements display as N/A.
+
+The dataset includes intentional inconsistencies for review. Structural checks and limited phrase rules cannot establish label accuracy. Exports and AI analysis remain pending. See [validation notes](docs/VALIDATION.md) and the [technical specification](docs/SPEC.md).

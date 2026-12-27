@@ -1,6 +1,6 @@
 # Implementation roadmap and progress tracker
 
-**STORY-001 through STORY-004 completed.** STORY-005 is next.
+**STORY-001 through STORY-006 completed.** STORY-007 is next.
 
 ## Execution order
 
@@ -15,7 +15,7 @@ Follow the rows in order, one requested story at a time. Every ID in **Requires*
 | [003 Validate records and eligibility](stories/STORY-003-reject-invalid-records-and-assess-sample-eligibility.md) | 002 | AFK | 1 | 35 | Dataset · P1 3,4,11 | COMPLETED | 2026-12-28 — [Validation and eligibility](VALIDATION.md) passed 6 focused and 10 total tests. All 32 records matched. Part 1 implementation and checks took about 5 minutes. |
 | [004 Normalize and categorize](stories/STORY-004-normalize-text-and-classify-complaint-categories.md) | 002 | AFK | 1 | 30 | P1 5,6,8,10 · P3 2 | COMPLETED | 2026-12-28 — [Category checks](VALIDATION.md) passed 5 classifier tests and 16 total. Two runs matched across 32 complaints. Part 1 implementation and verification took about 3 minutes. |
 | [005 Classify urgency](stories/STORY-005-determine-complaint-urgency-and-review-requirements.md) | 004 | AFK | 1 | 25 | P1 7,8,10 · P3 3 | COMPLETED | 2026-12-28 · [Urgency checks](VALIDATION.md) passed 9 focused and 21 total tests. `prepare` displayed 32 priorities and 2 provisional decisions. |
-| [006 Summarize complaints](stories/STORY-006-calculate-and-display-complaint-statistics.md) | 005 | AFK | 1 | 25 | P1 9,10,12 · P3 4,12–14 | NOT_STARTED | — |
+| [006 Summarize complaints](stories/STORY-006-calculate-and-display-complaint-statistics.md) | 005 | AFK | 1 | 25 | P1 9,10,12 · P3 4,12–14 | COMPLETED | [Statistics checks](VALIDATION.md) passed 2 focused and 23 total tests. Independent counts reconciled all 32 complaints. |
 | [007 Prepare exports](stories/STORY-007-complete-the-preparation-command-and-dataset-exports.md) | 003, 006 | AFK | 3 | 35 | P3 1 · P1 2,12 · AI 3,6 · S2 | NOT_STARTED | — |
 | [008 Validate Stage 1 evidence](stories/STORY-008-load-and-validate-saved-stage-1-ai-evidence.md) | 007 | AFK | 3 | 35 | P3 5–6 · AI 4–5 · S3 | NOT_STARTED | — |
 | [009 Compare classifications](stories/STORY-009-compare-original-python-and-ai-classifications.md) | 008 | AFK | 3 | 25 | P3 6–7 | NOT_STARTED | — |
@@ -50,6 +50,8 @@ Original minutes include verification and notes. Estimates exceed the allocation
 | **Total** | **100** | **495** | **275** | **770** | **600** | **+170** |
 
 Full scope needs a 22% reduction in estimated time. Feasibility is unproven. Protect roughly 120 minutes **within** the 600 for checks and documentation, including 70 for 024–025 and about 50 spread across earlier work. Track actual minutes by part and reforecast after 006, 010, 014 and 018.
+
+After 006, all six Part 1 stories are complete. The remaining estimates are 170 minutes for Part 2 and 410 minutes for Part 3 (580 minutes total). Recorded Part 1 durations are incomplete, so an exact remaining overall budget cannot yet be calculated. The remaining estimates still require reductions to meet the ten-hour limit.
 
 - **Part 1** — Skip exact frequency balancing. Use plain display, compact rules and one reusable summary.
 - **Part 2** — Use one interaction per version when reliable. Focus the revision on one observed weakness and group repeated explanations after checking every finding.

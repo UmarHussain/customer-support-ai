@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 from customer_support.classification import classify_category, classify_priority
+from customer_support.complaint_stats import ComplaintSummary, calculate_summary
 from customer_support.data_io import load_records
 from customer_support.models import (
     CategoryResult, Complaint, Customer, PriorityResult,
@@ -30,6 +31,39 @@ def display_record(
     print()
 
 
+def format_measure(value: float | None, suffix: str = "") -> str:
+    return "N/A" if value is None else f"{value:.2f}{suffix}"
+
+
+def display_distribution(
+    title: str, counts: dict[str, int], percentages: dict[str, float | None]
+) -> None:
+    print(title)
+    for label, count in counts.items():
+        print(f"  {label}: {count} ({format_measure(percentages[label], '%')})")
+
+
+def display_summary(summary: ComplaintSummary) -> None:
+    print("Complaint statistics (Python predictions)")
+    print(f"Represented customers: {summary.customers}")
+    print(f"Total complaints: {summary.complaints}")
+    print(f"Mean rating: {format_measure(summary.mean_rating)}")
+    print(f"Resolved: {summary.resolved}")
+    print(f"Unresolved: {summary.unresolved}")
+    print(f"Resolution rate: {format_measure(summary.resolution_rate, '%')}")
+    print(f"Unresolved HIGH: {summary.unresolved_high}")
+    print(f"Provisional priorities: {summary.provisional}")
+    display_distribution(
+        "Categories", summary.categories, summary.category_percentages
+    )
+    display_distribution(
+        "Priorities", summary.priorities, summary.priority_percentages
+    )
+    display_distribution(
+        "Channels", summary.channels, summary.channel_percentages
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Customer support records")
     commands = parser.add_subparsers(required=True)
@@ -51,10 +85,13 @@ def main() -> int:
     for reason in reasons:
         print(f"Submission warning: {reason}", file=sys.stderr)
     print(review, file=sys.stderr)
+    processed = []
     for customer, complaint in records:
         result = classify_category(complaint.complaint_text)
         priority = classify_priority(complaint.complaint_text)
         display_record(customer, complaint, result, priority)
+        processed.append((complaint, result, priority))
+    display_summary(calculate_summary(processed))
     return 0
 
 

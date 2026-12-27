@@ -1,5 +1,13 @@
 # Validation
 
+## Complaint statistics
+
+Python 3.14.4 passed two focused statistics tests and all 23 tests in full discovery. A three-complaint fixture for two customers had ratings 1, 2 and 4, one resolved complaint, two HIGH predictions (one unresolved) and one provisional MODERATE. The tests reconciled every distribution and percentage, checked 7/3 mean and 100/3 resolution rate, category ties, reversed input, fixed orders, absent labels, empty inputs and genuine zero rates. The CLI fixture also displayed the expected rounded mean and resolution rate.
+
+Two successful `prepare` runs produced identical standard output and left both source CSVs unchanged byte-for-byte. Independently counting source rows and displayed predictions gave 29 represented customers, 32 complaints, mean rating 2.53125, 13 resolved, 19 unresolved, 40.625% resolution, four unresolved HIGH and two provisional MODERATE cases. Categories were OTHER 11, DELIVERY 6, ACCOUNT 5, PAYMENT 5, PRODUCT_DEFECT 3, CUSTOMER_SERVICE 1 and RETURN_REFUND 1. Priorities were HIGH 5, MODERATE 17 and LOW 10. Channels were EMAIL 8, PHONE 7, CHAT 17 and SOCIAL_MEDIA 0. All matched the displayed summary. Two-decimal formatting displayed the resolution rate as 40.62%; rounded percentage totals may differ from 100%.
+
+Statistics describe the source records and rule predictions. The recorded resolution flag does not establish that the customer problem was actually solved, and these distributions cannot establish classification accuracy or verified AI issue groups.
+
 ## Urgency classification — 2026-12-28
 
 Python 3.14.4 passed nine focused classification tests and 21 tests in full discovery. Synthetic cases covered all three severities, mixed impact, multiple minor requests, negated and resolved severe cues, emotional wording, and an evidence-free fallback. A temporary two-record CLI fixture used identical complaint text with different original labels, customer data, and resolution states; both received HIGH with the same HIGH and LOW evidence and no review flag.
