@@ -1,4 +1,4 @@
-from customer_support.models import CategoryResult
+from customer_support.models import CategoryResult, PriorityResult
 from customer_support.text_processing import normalize_text
 
 
@@ -48,6 +48,27 @@ CATEGORY_RULES = {
 }
 
 
+PRIORITY_RULES = {
+    "HIGH": (
+        "billed twice", "charged twice", "double charged", "unknown charge",
+        "unauthorized charge", "did not authorize", "security breach",
+        "unsafe", "injured", "critical outage",
+    ),
+    "MODERATE": (
+        "not received", "not arrived", "delayed", "late", "damaged",
+        "wrong size", "wrong address", "cannot download", "cannot remove",
+        "stopped working", "no sound", "missing", "expired",
+        "incorrect information", "incorrect delivery information",
+        "waiting for", "locked out", "cannot log in", "payment failed",
+    ),
+    "LOW": (
+        "please update", "want to update", "need to update", "want to change",
+        "need help", "please change", "please merge", "please disable",
+        "need a vat invoice", "change my", "linking my", "update my",
+    ),
+}
+
+
 def _active_text(cleaned: str) -> str:
     """Mask only explicit contradictions, keeping other occurrences intact."""
     text = f" {cleaned} "
@@ -87,3 +108,22 @@ def classify_category(complaint_text: str) -> CategoryResult:
         else:
             competitors.append(f"{category}: {rule}")
     return CategoryResult(cleaned, winner, evidence, competitors)
+
+
+def classify_priority(complaint_text: str) -> PriorityResult:
+    text = _active_text(normalize_text(complaint_text))
+    evidence = []
+    matched_severities = set()
+    for severity, rules in PRIORITY_RULES.items():
+        for rule in rules:
+            if f" {rule} " in text:
+                evidence.append(f"{severity}: {rule}")
+                matched_severities.add(severity)
+
+    if "HIGH" in matched_severities:
+        return PriorityResult("HIGH", evidence, False)
+    if "MODERATE" in matched_severities:
+        return PriorityResult("MODERATE", evidence, False)
+    if "LOW" in matched_severities:
+        return PriorityResult("LOW", evidence, False)
+    return PriorityResult("MODERATE", [], True)

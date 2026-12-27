@@ -118,6 +118,22 @@ class PrepareTests(unittest.TestCase):
             self.assertIn("Category evidence: cannot log in", block)
             self.assertIn("Competing evidence: PRODUCT_DEFECT: broken", block)
 
+    def test_priority_ignores_labels_and_metadata(self):
+        path = self.data / "complaints.csv"
+        wording = "An unknown charge and please update my email"
+        path.write_text(
+            path.read_text().replace("  Late, again.  ", wording)
+            .replace("Login issue", wording), encoding="utf-8"
+        )
+        result = self.prepare_copy()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        first, second, _ = result.stdout.rstrip().split("\n\n")
+        for block in (first, second):
+            self.assertIn("Python priority: HIGH", block)
+            self.assertIn("HIGH: unknown charge", block)
+            self.assertIn("LOW: please update", block)
+            self.assertIn("Priority review required: False", block)
+
     def test_help_and_unknown_command(self):
         help_result = self.run_cli("--help")
         self.assertEqual(help_result.returncode, 0)

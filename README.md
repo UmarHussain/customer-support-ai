@@ -15,8 +15,8 @@ python -m unittest discover -s tests
 
 `prepare` validates both CSVs before displaying one block per complaint in complaint ID order. Repeat contacts retain separate complaints. Names stay local. Phone numbers and email addresses are omitted from the display.
 
-Each block shows the original wording, cleaned text, Python category and supporting and competing matches. The [category rules](customer_support/classification.py) use complaint text alone. Phrases outrank single words and dictionary order breaks ties. Unmatched text receives `OTHER`. Only a small set of explicit negations and resolved issues is recognized.
+Each block shows the original wording, cleaned text, Python category and priority, supporting matches, and whether the priority needs review. The [classification rules](customer_support/classification.py) use complaint text alone. Category phrases outrank single words and dictionary order breaks ties. Unmatched category text receives `OTHER`. Priority takes the highest supported impact and keeps all severity matches. With no impact cue, it provisionally assigns `MODERATE` and marks review required. Only a small set of explicit negations and resolved issues is recognized.
 
 File failures stop loading immediately. For invalid records, correct the listed fields and rerun the command. A failed run exits with code 1 and leaves files unchanged. Valid samples still display with submission warnings for fewer than 20 distinct customers with complaints, missing original priorities or fewer than two original categories. Review the original priority counts for imbalance.
 
-The dataset includes intentional inconsistencies for review. Structural checks cannot establish label accuracy. Priority prediction, statistics, exports and AI analysis remain pending. See [validation notes](docs/VALIDATION.md) and the [technical specification](docs/SPEC.md).
+The dataset includes intentional inconsistencies for review. Structural checks and limited phrase rules cannot establish label accuracy. Statistics, exports and AI analysis remain pending. See [validation notes](docs/VALIDATION.md) and the [technical specification](docs/SPEC.md).

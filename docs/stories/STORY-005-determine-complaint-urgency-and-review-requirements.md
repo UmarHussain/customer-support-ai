@@ -13,7 +13,7 @@ So that I can prioritize serious complaints and inspect uncertainty.
 ## Classification
 
 - AFK · Part 1 · 25 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED
 
 ## Assessment References
 
@@ -51,9 +51,9 @@ Use lists and conditionals to distinguish absence of evidence from a low-impact 
 
 ## Acceptance Criteria
 
-- [ ] Serious harm outranks active routine problems and minor requests. Retain all supported severity evidence.
-- [ ] Multiple minor requests stay LOW. A negated severe cue leaves separate active impact intact.
-- [ ] No evidence returns MODERATE with empty matches and review required. Supported MODERATE is unflagged.
+- [x] Serious harm outranks active routine problems and minor requests. Retain all supported severity evidence.
+- [x] Multiple minor requests stay LOW. A negated severe cue leaves separate active impact intact.
+- [x] No evidence returns MODERATE with empty matches and review required. Supported MODERATE is unflagged.
 
 ## Testing and Verification
 

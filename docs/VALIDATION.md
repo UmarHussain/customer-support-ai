@@ -1,5 +1,11 @@
 # Validation
 
+## Urgency classification — 2026-12-28
+
+Python 3.14.4 passed nine focused classification tests and 21 tests in full discovery. Synthetic cases covered all three severities, mixed impact, multiple minor requests, negated and resolved severe cues, emotional wording, and an evidence-free fallback. A temporary two-record CLI fixture used identical complaint text with different original labels, customer data, and resolution states; both received HIGH with the same HIGH and LOW evidence and no review flag.
+
+`python main.py prepare` exited zero and displayed 32 priority results: HIGH 5, MODERATE 17, LOW 10. Two MODERATE results had no matched impact cue and showed `Priority review required: True`; supported MODERATE results were unflagged. The existing original-priority imbalance review message remained. These predictions are rule outputs, not verified urgency judgments. Exact phrases can miss paraphrases, historical context, and negations outside the small suppression list. Several overlapping LOW phrases can each appear as evidence for one request. Operational resolution statistics and AI comparison remain pending.
+
 ## Text normalization and categories — 2026-12-28
 
 On Python 3.14.4, focused discovery with `python -m unittest discover -s tests -p test_classification.py -v` passed five tests. The same command with `test_prepare.py` passed five. Full discovery passed all 16. Tests covered repeated cleaning, punctuation, numbers, contractions, word boundaries, all categories, competing evidence and adjacent ties in the approved order. Negated or resolved charges left active delivery evidence intact. Two temporary records with identical text and different labels, customers, ratings, channels and resolution states showed identical predictions and matches.

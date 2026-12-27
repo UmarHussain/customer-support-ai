@@ -1,6 +1,6 @@
 import unittest
 
-from customer_support.classification import classify_category
+from customer_support.classification import classify_category, classify_priority
 from customer_support.text_processing import normalize_text
 
 
@@ -80,3 +80,49 @@ class CategoryTests(unittest.TestCase):
 
         result = classify_category("Not charged twice then, charged twice now")
         self.assertEqual(result.category_evidence, ["charged twice"])
+
+
+class PriorityTests(unittest.TestCase):
+    def test_severity_and_all_supported_evidence(self):
+        result = classify_priority(
+            "An unknown charge, damaged item, and please update my address"
+        )
+        self.assertEqual(result.python_priority, "HIGH")
+        self.assertEqual(result.priority_evidence, [
+            "HIGH: unknown charge", "MODERATE: damaged", "LOW: please update",
+            "LOW: update my",
+        ])
+        self.assertFalse(result.priority_review_required)
+
+    def test_minor_requests_do_not_escalate(self):
+        result = classify_priority(
+            "Please update my email and please change my name"
+        )
+        self.assertEqual(result.python_priority, "LOW")
+        self.assertFalse(result.priority_review_required)
+        self.assertEqual(result.priority_evidence,
+                         ["LOW: please update", "LOW: please change",
+                          "LOW: change my", "LOW: update my"])
+
+    def test_negated_severe_cue_keeps_active_problem(self):
+        result = classify_priority(
+            "I have not been charged twice, but my order is delayed"
+        )
+        self.assertEqual(result.python_priority, "MODERATE")
+        self.assertEqual(result.priority_evidence, ["MODERATE: delayed"])
+        self.assertFalse(result.priority_review_required)
+        resolved = classify_priority(
+            "My duplicate charge was resolved but the item is damaged"
+        )
+        self.assertEqual(resolved.priority_evidence, ["MODERATE: damaged"])
+
+    def test_fallback_and_emotional_tone(self):
+        for text in ("", "I am furious about this", "Please help"):
+            with self.subTest(text=text):
+                result = classify_priority(text)
+                self.assertEqual(result.python_priority, "MODERATE")
+                self.assertEqual(result.priority_evidence, [])
+                self.assertTrue(result.priority_review_required)
+        supported = classify_priority("My parcel is late")
+        self.assertEqual(supported.python_priority, "MODERATE")
+        self.assertFalse(supported.priority_review_required)

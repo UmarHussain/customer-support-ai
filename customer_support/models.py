@@ -33,3 +33,10 @@ class CategoryResult:
     python_category: str
     category_evidence: list[str]
     competing_category_evidence: list[str]
+
+
+@dataclass
+class PriorityResult:
+    python_priority: str
+    priority_evidence: list[str]
+    priority_review_required: bool
