@@ -2,9 +2,9 @@
 
 ## PowerShell approval
 
-- Only Git commands may run through PowerShell without further approval. Follow the Git workflow below. For every other PowerShell command, including read-only checks, scripts and tests, show the command and its purpose first and obtain my explicit approval.
+- Git and Python commands, including Python tests, may run through PowerShell without further approval subject to the exceptions below. Follow the Git workflow below. For other PowerShell commands, show the command and its purpose first and obtain my explicit approval.
 - Explicitly identify any installation (especially via `winget`) and any command that calls an external API or parses an external API response. Obtain my specific approval for those operations before running them.
-- Outside that Git exception, standing workflow authorization, prior tool permissions and automatic approvals do not replace my approval. Do not use another shell or a Git command to bypass this rule.
+- Outside the permitted Git and Python commands, standing workflow authorization, prior tool permissions and automatic approvals do not replace my approval. Do not use another shell, Git or Python to bypass this rule.
 
 ## Project documentation and authority
 

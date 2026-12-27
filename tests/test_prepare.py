@@ -61,17 +61,31 @@ class PrepareTests(unittest.TestCase):
             cwd=ROOT, capture_output=True, encoding="utf-8",
         )
 
-    def test_prepare_from_another_directory(self):
+    def prepare_copy(self):
         shutil.copy(ROOT / "main.py", self.project)
         shutil.copytree(
             ROOT / "customer_support", self.project / "customer_support",
             ignore=shutil.ignore_patterns("__pycache__"),
         )
-        result = subprocess.run(
+        return subprocess.run(
             [sys.executable, "-X", "utf8", self.project / "main.py", "prepare"],
             cwd=self.project.parent, capture_output=True, encoding="utf-8",
         )
+
+    def test_invalid_source_stops_prepare(self):
+        path = self.data / "complaints.csv"
+        path.write_text(path.read_text().replace("high", "urgent"))
+        result = self.prepare_copy()
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("complaints.csv row 2: original_priority", result.stderr)
+        self.assertIn("No files changed", result.stderr)
+
+    def test_prepare_from_another_directory(self):
+        result = self.prepare_copy()
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Submission warning: 2 customers", result.stderr)
+        self.assertIn("HIGH 1, MODERATE 1, LOW 1", result.stderr)
         first, second, third = result.stdout.rstrip().split("\n\n")
         self.assertIn("Complaint ID: C01", first)
         self.assertIn("Customer: U01 - Zoë", first)

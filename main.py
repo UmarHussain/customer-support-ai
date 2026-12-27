@@ -1,11 +1,10 @@
 import argparse
-import csv
 import sys
-from decimal import InvalidOperation
 from pathlib import Path
 
 from customer_support.data_io import load_records
 from customer_support.models import Complaint, Customer
+from customer_support.validation import assess_sample
 
 
 def display_record(customer: Customer, complaint: Complaint) -> None:
@@ -26,14 +25,18 @@ def main() -> int:
     data_dir = Path(__file__).resolve().parent / "data"
     try:
         records = load_records(data_dir)
-    except (OSError, csv.Error, ValueError, InvalidOperation, KeyError) as error:
+    except ValueError as error:
         print(
-            f"Cannot load records: {error}. Check customers.csv and "
-            "complaints.csv in the data folder. No files changed.",
+            f"Cannot load records:\n{error}\n"
+            "Correct the source files and retry. No files changed.",
             file=sys.stderr,
         )
         return 1
 
+    reasons, review = assess_sample(records)
+    for reason in reasons:
+        print(f"Submission warning: {reason}", file=sys.stderr)
+    print(review, file=sys.stderr)
     for customer, complaint in records:
         display_record(customer, complaint)
     return 0

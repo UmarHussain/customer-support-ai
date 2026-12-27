@@ -13,6 +13,8 @@ python main.py prepare
 python -m unittest discover -s tests
 ```
 
-`prepare` currently reads valid CSVs and displays one block per complaint in complaint ID order. The loader looks up each customer by ID, so repeat contacts retain separate complaints. Names stay local. Phone numbers and email addresses are omitted from the display.
+`prepare` validates both CSVs before displaying one block per complaint in complaint ID order. Repeat contacts retain separate complaints. Names stay local. Phone numbers and email addresses are omitted from the display.
 
-The dataset includes intentional inconsistencies for review. This increment does not perform comprehensive validation, classification, exports or AI analysis. See [validation notes](docs/VALIDATION.md) and the [technical specification](docs/SPEC.md).
+File failures stop loading immediately. For invalid records, correct the listed fields and rerun the command. A failed run exits with code 1 and leaves files unchanged. Valid samples still display with submission warnings for fewer than 20 distinct customers with complaints, missing original priorities or fewer than two original categories. Review the original priority counts for imbalance.
+
+The dataset includes intentional inconsistencies for review. Structural checks cannot establish label accuracy. Classification, exports and AI analysis remain pending. See [validation notes](docs/VALIDATION.md) and the [technical specification](docs/SPEC.md).

@@ -1,5 +1,15 @@
 # Validation
 
+## Record validation and sample eligibility — 2026-12-28
+
+On Python 3.14.4, focused discovery with `python -m unittest discover -s tests -p test_validation.py -v` passed six tests. Full discovery passed ten. Temporary CSVs covered missing files, invalid UTF-8, malformed CSVs, headers, column counts and simultaneous record problems across both files. The CLI returned 1 with no records displayed on invalid input. A valid two-customer sample returned 0 with a warning.
+
+Conversion checks included ratings 1 and 5, zero amounts, leap day, mixed-case false, invalid calendar dates, nonfinite and negative amounts, order pairs and resolution descriptions. A failed Boolean conversion produced no misleading description error. With 20 customer rows and 20 complaints, a repeat contact left only 19 represented customers. Representing all 20 across two categories and three priorities cleared the automatic warnings. An 18/1/1 priority split remained visible for human inspection without a numerical cutoff.
+
+All 32 displayed blocks matched the original CSVs in complaint ID order for 29 represented customers. Both SHA-256 hashes were unchanged. The sample ran with HIGH 10, MODERATE 13 and LOW 9 and no submission warning.
+
+Contact checks accept basic example.com, example.org and example.net addresses and the sample's 000-000-0001 style or compact digits starting with 000. These conventions cannot prove a fictional identity or safe free text. Row numbers count CSV records including the header. A quoted complaint can span multiple physical lines.
+
 ## Loading and display — 2026-12-28
 
 Python 3.14.4 passed all three tests in both focused discovery (`python -m unittest discover -s tests -p test_prepare.py -v`) and full discovery. Shuffled temporary CSVs verified repeat contacts, UTF-8, quoted commas, original spacing, leading phone zeros, typed values and empty optional fields. The CLI found the temporary project data from another working directory. Help succeeded and an unknown command exited 2.

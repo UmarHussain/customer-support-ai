@@ -13,7 +13,7 @@ So that I can correct bad records without losing valid outputs.
 ## Classification
 
 - AFK · Part 1 · 35 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED · [Verification](../VALIDATION.md)
 
 ## Assessment References
 
@@ -51,10 +51,10 @@ Compare Decimal from strings with BigDecimal, date with LocalDate and Python exc
 
 ## Acceptance Criteria
 
-- [ ] Ratings 1 and 5, zero amounts, mixed-case false and leap dates convert correctly. Reject 0/6, nonfinite or negative amounts, bad dates and nonliteral Booleans.
-- [ ] Collect blank, duplicate, orphan, invalid label/contact/channel and inconsistent optional-field errors together. Block downstream work.
-- [ ] Unreadable, malformed, empty, header-only, missing-column and invalid UTF-8 files stop processing.
-- [ ] 19 represented customers warn, 20 can qualify. Missing priorities or a single category warn independently. Flag imbalance for inspection without invented cutoffs.
+- [x] Ratings 1 and 5, zero amounts, mixed-case false and leap dates convert correctly. Reject 0/6, nonfinite or negative amounts, bad dates and nonliteral Booleans.
+- [x] Collect blank, duplicate, orphan, invalid label/contact/channel and inconsistent optional-field errors together. Block downstream work.
+- [x] Unreadable, malformed, empty, header-only, missing-column and invalid UTF-8 files stop processing.
+- [x] 19 represented customers warn, 20 can qualify. Missing priorities or a single category warn independently. Flag imbalance for inspection without invented cutoffs.
 
 ## Testing and Verification
 
