@@ -1,6 +1,6 @@
 # Implementation roadmap and progress tracker
 
-**STORY-001 completed.** The participant confirmed the [original dataset review](VALIDATION.md). No later story has started.
+**STORY-001 and STORY-002 completed.** STORY-003 is next.
 
 ## Execution order
 
@@ -11,7 +11,7 @@ Follow the rows in order, one requested story at a time. Every ID in **Requires*
 | Story | Requires | Mode | Part | Min | References | Status | Evidence |
 |---|---|---|---:|---:|---|---|---|
 | [001 Author sample data](stories/STORY-001-create-the-original-sample-dataset.md) | — | HITL | 1 | 40 | Dataset · S2 | COMPLETED | 2026-12-27 — [Dataset audit](VALIDATION.md) verified 29 customers and 32 complaints across seven categories. Participant confirmed review. |
-| [002 Load, join and display](stories/STORY-002-load-join-and-display-customer-complaints.md) | — | AFK | 1 | 35 | P1 1–3,8,10 · S1 | NOT_STARTED | — |
+| [002 Load, join and display](stories/STORY-002-load-join-and-display-customer-complaints.md) | — | AFK | 1 | 35 | P1 1–3,8,10 · S1 | COMPLETED | 2026-12-28 — [Loading and display](VALIDATION.md) passed 3 tests and matched all 32 complaints. Part 1 implementation and verification took about 3 minutes. |
 | [003 Validate records and eligibility](stories/STORY-003-reject-invalid-records-and-assess-sample-eligibility.md) | 002 | AFK | 1 | 35 | Dataset · P1 3,4,11 | NOT_STARTED | — |
 | [004 Normalize and categorize](stories/STORY-004-normalize-text-and-classify-complaint-categories.md) | 002 | AFK | 1 | 30 | P1 5,6,8,10 · P3 2 | NOT_STARTED | — |
 | [005 Classify urgency](stories/STORY-005-determine-complaint-urgency-and-review-requirements.md) | 004 | AFK | 1 | 25 | P1 7,8,10 · P3 3 | NOT_STARTED | — |

@@ -1,5 +1,11 @@
 # Validation
 
+## Loading and display — 2026-12-28
+
+Python 3.14.4 passed all three tests in both focused discovery (`python -m unittest discover -s tests -p test_prepare.py -v`) and full discovery. Shuffled temporary CSVs verified repeat contacts, UTF-8, quoted commas, original spacing, leading phone zeros, typed values and empty optional fields. The CLI found the temporary project data from another working directory. Help succeeded and an unknown command exited 2.
+
+The prior entry point was empty. Its preserved copy matched the original Git blob. Importing `main` produced no output and did not load the exercise. A separate comparison of captured `prepare` output against the original CSVs matched all 32 complaints for 29 customers in ID order, including names, original labels and text. Neither CSV changed. This checks joins and display only. It establishes neither label accuracy nor any AI finding.
+
 ## Original dataset — 2026-12-27
 
 The participant confirmed completion of the personal review. Direct CSV checks using Python 3.14.4 verified both headers, unique keys, customer references, allowed labels, dates, ratings, channels, paired order fields and resolution fields. No exact customer field values were found in complaint or resolution text. This check cannot detect arbitrary personal details. Inspect free text again before sharing any AI input.

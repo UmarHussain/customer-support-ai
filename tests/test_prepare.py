@@ -1,0 +1,96 @@
+import shutil
+import subprocess
+import sys
+import unittest
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from customer_support.data_io import load_records
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class PrepareTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.project = Path(temp.name) / "project"
+        self.data = self.project / "data"
+        self.data.mkdir(parents=True)
+        (self.data / "customers.csv").write_text(
+            "customer_id,customer_name,customer_email,customer_phone\n"
+            "U02,Sam,sam@example.com,0002\n"
+            "U01,Zoë,zoe@example.com,0001\n",
+            encoding="utf-8",
+        )
+        (self.data / "complaints.csv").write_text(
+            "complaint_id,customer_id,complaint_text,original_category,"
+            "original_priority,customer_rating,channel,complaint_date,"
+            "is_resolved,order_id,order_amount,resolution_description\n"
+            "C03,U01,Still late!,delivery,high,1,chat,2026-01-03,FALSE,,,\n"
+            "C01,U01,\"  Late, again.  \",DELIVERY,MODERATE,2,EMAIL,"
+            "2026-01-01,True,O01,12.30,Delivered\n"
+            "C02,U02,Login issue,ACCOUNT,LOW,4,PHONE,2026-01-02,false,,,\n",
+            encoding="utf-8",
+        )
+
+    def test_typed_records(self):
+        first, second, last = load_records(self.data)
+        customer, complaint = first
+        self.assertEqual(customer.customer_phone, "0001")
+        self.assertEqual(complaint.customer_rating, 2)
+        self.assertEqual(complaint.complaint_date, date(2026, 1, 1))
+        self.assertEqual(complaint.order_id, "O01")
+        self.assertEqual(complaint.order_amount, Decimal("12.30"))
+        self.assertIs(complaint.is_resolved, True)
+        self.assertEqual(complaint.resolution_description, "Delivered")
+        self.assertEqual(second[0].customer_name, "Sam")
+        self.assertIs(last[0], customer)
+        unresolved = last[1]
+        self.assertEqual(unresolved.channel, "CHAT")
+        self.assertIs(unresolved.is_resolved, False)
+        self.assertIsNone(unresolved.order_id)
+        self.assertIsNone(unresolved.order_amount)
+        self.assertIsNone(unresolved.resolution_description)
+
+    def run_cli(self, *args):
+        return subprocess.run(
+            [sys.executable, "-X", "utf8", "main.py", *args],
+            cwd=ROOT, capture_output=True, encoding="utf-8",
+        )
+
+    def test_prepare_from_another_directory(self):
+        shutil.copy(ROOT / "main.py", self.project)
+        shutil.copytree(
+            ROOT / "customer_support", self.project / "customer_support",
+            ignore=shutil.ignore_patterns("__pycache__"),
+        )
+        result = subprocess.run(
+            [sys.executable, "-X", "utf8", self.project / "main.py", "prepare"],
+            cwd=self.project.parent, capture_output=True, encoding="utf-8",
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        first, second, third = result.stdout.rstrip().split("\n\n")
+        self.assertIn("Complaint ID: C01", first)
+        self.assertIn("Customer: U01 - Zoë", first)
+        self.assertIn("Complaint:   Late, again.  ", first)
+        self.assertIn("Original priority: MODERATE", first)
+        self.assertIn("Complaint ID: C02", second)
+        self.assertIn("Customer: U02 - Sam", second)
+        self.assertIn("Complaint ID: C03", third)
+        self.assertIn("Customer: U01 - Zoë", third)
+        self.assertIn("Original category: DELIVERY", third)
+        self.assertIn("Original priority: HIGH", third)
+        self.assertIn("Complaint: Still late!", third)
+        self.assertNotIn("example.com", result.stdout)
+        self.assertNotIn("0001", result.stdout)
+
+    def test_help_and_unknown_command(self):
+        help_result = self.run_cli("--help")
+        self.assertEqual(help_result.returncode, 0)
+        self.assertIn("prepare", help_result.stdout)
+        invalid = self.run_cli("unknown")
+        self.assertNotEqual(invalid.returncode, 0)
+        self.assertIn("unknown", invalid.stderr)

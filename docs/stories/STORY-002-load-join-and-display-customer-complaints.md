@@ -13,7 +13,7 @@ So that I can recognize repeat contacts without losing records.
 ## Classification
 
 - AFK · Part 1 · 35 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED · [Verification](../VALIDATION.md)
 
 ## Assessment References
 
@@ -53,9 +53,9 @@ Compare dataclasses and type hints with Java records and static types. Map dict,
 
 ## Acceptance Criteria
 
-- [ ] The exercise copy matches the previous file and importing application code runs no exercise.
-- [ ] Two complaints for one customer display twice with correct name, original text and labels, even from another working directory.
-- [ ] Leading phone zeros survive loading and an unknown CLI command exits nonzero.
+- [x] The exercise copy matches the previous file and importing application code runs no exercise.
+- [x] Two complaints for one customer display twice with correct name, original text and labels, even from another working directory.
+- [x] Leading phone zeros survive loading and an unknown CLI command exits nonzero.
 
 ## Testing and Verification
 

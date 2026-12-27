@@ -1,0 +1,27 @@
+from dataclasses import dataclass
+from datetime import date
+from decimal import Decimal
+
+
+@dataclass
+class Customer:
+    customer_id: str
+    customer_name: str
+    customer_email: str
+    customer_phone: str
+
+
+@dataclass
+class Complaint:
+    complaint_id: str
+    customer_id: str
+    complaint_text: str
+    original_category: str
+    original_priority: str
+    customer_rating: int
+    channel: str
+    complaint_date: date
+    is_resolved: bool
+    order_id: str | None
+    order_amount: Decimal | None
+    resolution_description: str | None
