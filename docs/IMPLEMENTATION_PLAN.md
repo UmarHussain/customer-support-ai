@@ -1,0 +1,80 @@
+# Implementation roadmap and progress tracker
+
+**First executable story — 001 (HITL).** Start with independent sample authorship. If the participant is unavailable, 002 is also ready and can use isolated fixtures. No implementation or completion evidence is recorded.
+
+## Execution order
+
+Follow the rows in order, one requested story at a time. Every ID in **Requires** must be `COMPLETED` first. A delay blocks all dependent work, including indirect successors. AFK stories can use fixtures without participant intervention. HITL stories require personal action. For example, 015–016 can proceed after 010 while Stage 1 review is pending. Fixture replay in 022 and participant decisions in 023 both feed the genuine audit in 025.
+
+**Part** assigns effort once. References follow the [assessment](ASSESSMENT.md) numbering. Dataset covers Part 1 creation, P1–P3 cover items or tasks, AI covers Part 2 implementation requirements, W covers Part 3 workflow and reliability, and S covers submission requirements. Important Instructions 1–5 apply throughout.
+
+| Story | Requires | Mode | Part | Min | References | Status | Evidence |
+|---|---|---|---:|---:|---|---|---|
+| [001 Author sample data](stories/STORY-001-create-the-original-sample-dataset.md) | — | HITL | 1 | 40 | Dataset · S2 | NOT_STARTED | — |
+| [002 Load, join and display](stories/STORY-002-load-join-and-display-customer-complaints.md) | — | AFK | 1 | 35 | P1 1–3,8,10 · S1 | NOT_STARTED | — |
+| [003 Validate records and eligibility](stories/STORY-003-reject-invalid-records-and-assess-sample-eligibility.md) | 002 | AFK | 1 | 35 | Dataset · P1 3,4,11 | NOT_STARTED | — |
+| [004 Normalize and categorize](stories/STORY-004-normalize-text-and-classify-complaint-categories.md) | 002 | AFK | 1 | 30 | P1 5,6,8,10 · P3 2 | NOT_STARTED | — |
+| [005 Classify urgency](stories/STORY-005-determine-complaint-urgency-and-review-requirements.md) | 004 | AFK | 1 | 25 | P1 7,8,10 · P3 3 | NOT_STARTED | — |
+| [006 Summarize complaints](stories/STORY-006-calculate-and-display-complaint-statistics.md) | 005 | AFK | 1 | 25 | P1 9,10,12 · P3 4,12–14 | NOT_STARTED | — |
+| [007 Prepare exports](stories/STORY-007-complete-the-preparation-command-and-dataset-exports.md) | 003, 006 | AFK | 3 | 35 | P3 1 · P1 2,12 · AI 3,6 · S2 | NOT_STARTED | — |
+| [008 Validate Stage 1 evidence](stories/STORY-008-load-and-validate-saved-stage-1-ai-evidence.md) | 007 | AFK | 3 | 35 | P3 5–6 · AI 4–5 · S3 | NOT_STARTED | — |
+| [009 Compare classifications](stories/STORY-009-compare-original-python-and-ai-classifications.md) | 008 | AFK | 3 | 25 | P3 6–7 | NOT_STARTED | — |
+| [010 Export comparisons and Stage 2 input](stories/STORY-010-complete-the-comparison-command-and-stage-2-input.md) | 009 | AFK | 3 | 25 | P3 4–7 · AI 3,6 | NOT_STARTED | — |
+| [011 Obtain baseline](stories/STORY-011-conduct-the-initial-independent-ai-analysis.md) | 001, 007 | HITL | 2 | 20 | P2 1–3,5–6 · AI 1,3,6 · S3 | NOT_STARTED | — |
+| [012 Audit baseline](stories/STORY-012-evaluate-the-baseline-ai-analysis.md) | 010, 011 | HITL | 2 | 35 | P2 1–3,5–6 · AI 4–5 · P3 6–7 | NOT_STARTED | — |
+| [013 Refine prompt](stories/STORY-013-conduct-a-genuine-prompt-refinement-experiment.md) | 012 | HITL | 2 | 20 | AI 1–3,6 · S3 | NOT_STARTED | — |
+| [014 Audit revision and select](stories/STORY-014-evaluate-the-refinement-and-select-stage-1-evidence.md) | 013 | HITL | 2 | 40 | P2 1–3,5–6 · AI 2,4–5 · P3 6–7 | NOT_STARTED | — |
+| [015 Validate business links](stories/STORY-015-validate-ai-issue-groups-recommendations-and-actions.md) | 010 | AFK | 3 | 35 | P3 5,8,10 · P2 4,6–7 | NOT_STARTED | — |
+| [016 Validate draft selections](stories/STORY-016-validate-selected-evidence-without-final-approval.md) | 015 | AFK | 3 | 30 | P3 5–7 · W 1,3–4 | NOT_STARTED | — |
+| [017 Obtain business analysis](stories/STORY-017-conduct-the-stage-2-business-analysis.md) | 014 | HITL | 2 | 20 | P2 4,6–7 · AI 1,3,6 · P3 5,10 | NOT_STARTED | — |
+| [018 Audit business findings](stories/STORY-018-verify-business-findings-against-original-complaints.md) | 016, 017 | HITL | 2 | 35 | P2 4,6–7 · AI 4–5 · P3 8,10 | NOT_STARTED | — |
+| [019 Enforce exclusions](stories/STORY-019-enforce-review-decisions-and-exclusion-rules.md) | 016 | AFK | 3 | 35 | P3 5,9–10 · W 3–4 | NOT_STARTED | — |
+| [020 Rank issues and check readiness](stories/STORY-020-rank-verified-issues-and-enforce-reporting-prerequisites.md) | 019 | AFK | 3 | 30 | P3 8–10,15–17 | NOT_STARTED | — |
+| [021 Generate report](stories/STORY-021-generate-the-verified-management-report.md) | 020 | AFK | 3 | 35 | P3 8–17 · S5 | NOT_STARTED | — |
+| [022 Replay offline](stories/STORY-022-reproduce-the-complete-system-offline.md) | 021 | AFK | 3 | 30 | P3 1–17 · W 1–2 | NOT_STARTED | — |
+| [023 Complete review and select replies](stories/STORY-023-complete-participant-review-and-select-safe-replies.md) | 018, 019 | HITL | 3 | 25 | P3 5,9–10 · W 3–4 | NOT_STARTED | — |
+| [024 Consolidate documentation](stories/STORY-024-complete-evaluator-documentation-and-reliability-guidance.md) | 014, 018, 022 | AFK | 3 | 30 | W 1–5 · S4,6 | NOT_STARTED | — |
+| [025 Verify and explain submission](stories/STORY-025-verify-the-final-submission-and-explain-the-solution.md) | 022, 023, 024 | HITL | 3 | 40 | P3 1–17 · W 1–5 · S1–6 | NOT_STARTED | — |
+
+Keep queued work `NOT_STARTED`. Use `IN_PROGRESS` when started and `BLOCKED` for an impediment, recording the cause and next action. In Evidence, replace the dash with dated observed results or links to checks, attempt IDs and participant decisions as applicable. Record gaps. Set `COMPLETED` only after all criteria pass, applicable focused tests, discovery and commands succeed, no known regression remains, and story checkboxes, documentation, limitations and evidence are current. Follow [AGENTS.md](../AGENTS.md).
+
+## Ten-hour budget
+
+Original minutes include verification and notes. Estimates exceed the allocation by **170 minutes (2h 50m)**. No part has spare time.
+
+| Assessment part | Marks | AFK min | HITL min | Estimate min | Budget min | Over min |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 Python | 25 | 150 | 40 | 190 | 150 | +40 |
+| 2 AI | 20 | 0 | 170 | 170 | 120 | +50 |
+| 3 Integration | 55 | 345 | 65 | 410 | 330 | +80 |
+| **Total** | **100** | **495** | **275** | **770** | **600** | **+170** |
+
+Full scope needs a 22% reduction in estimated time. Feasibility is unproven. Protect roughly 120 minutes **within** the 600 for checks and documentation, including 70 for 024–025 and about 50 spread across earlier work. Track actual minutes by part and reforecast after 006, 010, 014 and 018.
+
+- **Part 1** — Skip exact frequency balancing. Use plain display, compact rules and one reusable summary.
+- **Part 2** — Use one interaction per version when reliable. Focus the revision on one observed weakness and group repeated explanations after checking every finding.
+- **Part 3** — Reuse file protection, comparison and command logic. Keep reporting simple and write notes as checks run.
+- **If still over** — Prioritize the assessed path from source data through genuine refinement, verified recommendations and offline reporting. Seek approval before cutting approved scope. At minute 530 protect the final 70 minutes for documentation and eligible checks. If prerequisites are missing, record blockers and incomplete deliverables. Never waive review or claim readiness.
+
+## Participant checkpoints
+
+Follow [SPEC §§6–8](SPEC.md) for evidence and review. Before every AI submission inspect the prompt, allowlisted input and free text. Stop on sensitive content. Preserve exact prompts, snapshots and raw responses including failures, with distinct IDs for retries and revisions.
+
+- **001** — Personally author both fictional CSVs and audit coverage, privacy and independent labels.
+- **011–014** — Obtain a baseline and run automated comparison before contextual review. Check every finding against originals, including agreements. Preserve metrics and observations before replacing exports. Refine in a fresh conversation on identical inputs with fixed rules, repeat checks and justify selection.
+- **017–018** — Reconcile Stage 2 input, obtain the analysis and draft an incomplete review for the exact pair. Run `report --validate-only` before auditing every group and proposal. Replace unsupported groupings. A changed pair requires a fresh review and renewed checks.
+- **023** — Revalidate, document exclusions and select safe drafts. Only the participant can complete `ai/review.json`. Keep replies unsent.
+- **025** — Personally reconcile genuine offline results, inspect the package and explain the solution independently.
+
+## Final submission checklist
+
+Use [SPEC §9](SPEC.md) and record the inventory and observed checks in `docs/VALIDATION.md`.
+
+- [ ] **S1** Include `main.py` and `customer_support/`. Record the tested Python version and run test discovery.
+- [ ] **S2** Include both original CSVs and the joined original and processed exports. Check wording, labels and totals.
+- [ ] **S3** Include exact AI attempt bundles and applicable review decisions. Keep synthetic fixtures separate.
+- [ ] **S4** Include `docs/AI_WORKFLOW.md` covering refinement, reliability, privacy and future staff assistance.
+- [ ] **S5** Reconcile `outputs/management_report.md` with originals, rankings, actions, exclusions and selected drafts.
+- [ ] **S6** Verify `README.md`, validation notes and links. Explain implementation, discrepancies and limitations.
+- [ ] In a clean offline copy, compare individual command results with repeated `all` runs using genuine selections. Check all six outputs and both working inputs. Confirm originals and evidence remain unchanged.
+- [ ] Inspect every artifact for privacy. Exclude environments, caches, Git metadata, agent instructions, progress files (including this tracker and stories), exercises and historical prompts.
