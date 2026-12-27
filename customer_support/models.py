@@ -25,3 +25,11 @@ class Complaint:
     order_id: str | None
     order_amount: Decimal | None
     resolution_description: str | None
+
+
+@dataclass
+class CategoryResult:
+    cleaned_complaint_text: str
+    python_category: str
+    category_evidence: list[str]
+    competing_category_evidence: list[str]

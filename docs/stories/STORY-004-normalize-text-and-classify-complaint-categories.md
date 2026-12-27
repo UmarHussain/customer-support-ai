@@ -13,7 +13,7 @@ So that I can understand a repeatable category decision.
 ## Classification
 
 - AFK · Part 1 · 30 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED · [Verification](../VALIDATION.md)
 
 ## Assessment References
 
@@ -51,10 +51,10 @@ Use ordered rules and string operations. Contrast deterministic matches with ind
 
 ## Acceptance Criteria
 
-- [ ] Repeated cleaning gives identical results and leaves source wording intact.
-- [ ] Each specific category wins a representative case. Generic or unmatched text yields OTHER.
-- [ ] Phrase strength and equal-strength ties select the expected winner and retain competitors.
-- [ ] Negated duplicate charging is suppressed while active missing delivery survives a resolved payment mention.
+- [x] Repeated cleaning gives identical results and leaves source wording intact.
+- [x] Each specific category wins a representative case. Generic or unmatched text yields OTHER.
+- [x] Phrase strength and equal-strength ties select the expected winner and retain competitors.
+- [x] Negated duplicate charging is suppressed while active missing delivery survives a resolved payment mention.
 
 ## Testing and Verification
 

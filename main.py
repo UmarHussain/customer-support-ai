@@ -2,17 +2,25 @@ import argparse
 import sys
 from pathlib import Path
 
+from customer_support.classification import classify_category
 from customer_support.data_io import load_records
-from customer_support.models import Complaint, Customer
+from customer_support.models import CategoryResult, Complaint, Customer
 from customer_support.validation import assess_sample
 
 
-def display_record(customer: Customer, complaint: Complaint) -> None:
+def display_record(
+    customer: Customer, complaint: Complaint, result: CategoryResult
+) -> None:
     print(f"Complaint ID: {complaint.complaint_id}")
     print(f"Customer: {customer.customer_id} - {customer.customer_name}")
     print(f"Original category: {complaint.original_category}")
     print(f"Original priority: {complaint.original_priority}")
     print(f"Complaint: {complaint.complaint_text}")
+    print(f"Cleaned text: {result.cleaned_complaint_text}")
+    print(f"Python category: {result.python_category}")
+    print("Category evidence:", " | ".join(result.category_evidence) or "None")
+    print("Competing evidence:",
+          " | ".join(result.competing_category_evidence) or "None")
     print()
 
 
@@ -38,7 +46,8 @@ def main() -> int:
         print(f"Submission warning: {reason}", file=sys.stderr)
     print(review, file=sys.stderr)
     for customer, complaint in records:
-        display_record(customer, complaint)
+        result = classify_category(complaint.complaint_text)
+        display_record(customer, complaint, result)
     return 0
 
 

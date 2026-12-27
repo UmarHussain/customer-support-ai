@@ -1,6 +1,6 @@
 # Implementation roadmap and progress tracker
 
-**STORY-001 through STORY-003 completed.** STORY-004 is next.
+**STORY-001 through STORY-004 completed.** STORY-005 is next.
 
 ## Execution order
 
@@ -13,7 +13,7 @@ Follow the rows in order, one requested story at a time. Every ID in **Requires*
 | [001 Author sample data](stories/STORY-001-create-the-original-sample-dataset.md) | — | HITL | 1 | 40 | Dataset · S2 | COMPLETED | 2026-12-27 — [Dataset audit](VALIDATION.md) verified 29 customers and 32 complaints across seven categories. Participant confirmed review. |
 | [002 Load, join and display](stories/STORY-002-load-join-and-display-customer-complaints.md) | — | AFK | 1 | 35 | P1 1–3,8,10 · S1 | COMPLETED | 2026-12-28 — [Loading and display](VALIDATION.md) passed 3 tests and matched all 32 complaints. Part 1 implementation and verification took about 3 minutes. |
 | [003 Validate records and eligibility](stories/STORY-003-reject-invalid-records-and-assess-sample-eligibility.md) | 002 | AFK | 1 | 35 | Dataset · P1 3,4,11 | COMPLETED | 2026-12-28 — [Validation and eligibility](VALIDATION.md) passed 6 focused and 10 total tests. All 32 records matched. Part 1 implementation and checks took about 5 minutes. |
-| [004 Normalize and categorize](stories/STORY-004-normalize-text-and-classify-complaint-categories.md) | 002 | AFK | 1 | 30 | P1 5,6,8,10 · P3 2 | NOT_STARTED | — |
+| [004 Normalize and categorize](stories/STORY-004-normalize-text-and-classify-complaint-categories.md) | 002 | AFK | 1 | 30 | P1 5,6,8,10 · P3 2 | COMPLETED | 2026-12-28 — [Category checks](VALIDATION.md) passed 5 classifier tests and 16 total. Two runs matched across 32 complaints. Part 1 implementation and verification took about 3 minutes. |
 | [005 Classify urgency](stories/STORY-005-determine-complaint-urgency-and-review-requirements.md) | 004 | AFK | 1 | 25 | P1 7,8,10 · P3 3 | NOT_STARTED | — |
 | [006 Summarize complaints](stories/STORY-006-calculate-and-display-complaint-statistics.md) | 005 | AFK | 1 | 25 | P1 9,10,12 · P3 4,12–14 | NOT_STARTED | — |
 | [007 Prepare exports](stories/STORY-007-complete-the-preparation-command-and-dataset-exports.md) | 003, 006 | AFK | 3 | 35 | P3 1 · P1 2,12 · AI 3,6 · S2 | NOT_STARTED | — |

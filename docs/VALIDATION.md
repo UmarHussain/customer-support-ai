@@ -1,5 +1,13 @@
 # Validation
 
+## Text normalization and categories — 2026-12-28
+
+On Python 3.14.4, focused discovery with `python -m unittest discover -s tests -p test_classification.py -v` passed five tests. The same command with `test_prepare.py` passed five. Full discovery passed all 16. Tests covered repeated cleaning, punctuation, numbers, contractions, word boundaries, all categories, competing evidence and adjacent ties in the approved order. Negated or resolved charges left active delivery evidence intact. Two temporary records with identical text and different labels, customers, ratings, channels and resolution states showed identical predictions and matches.
+
+Two runs of `python main.py prepare` produced identical standard output. All 32 blocks matched the source IDs, names, labels and original wording in ID order. Repeated cleaning preserved every cleaned string. Each block had one allowed prediction and each winning match occurred in the cleaned text. Both CSVs remained byte-for-byte unchanged.
+
+The rules produced DELIVERY 6, PAYMENT 5, ACCOUNT 5, PRODUCT_DEFECT 3, RETURN_REFUND 1, CUSTOMER_SERVICE 1 and OTHER 11. For C-120026, “billed twice” won the tie with “order is delayed”. The delivery matches remained visible. C-120092 described a parcel in another city but the rules missed that context and returned OTHER. Exact phrases can miss paraphrases and misread negation or history. These checks establish repeatability only. Independent AI interpretation and participant review are pending.
+
 ## Record validation and sample eligibility — 2026-12-28
 
 On Python 3.14.4, focused discovery with `python -m unittest discover -s tests -p test_validation.py -v` passed six tests. Full discovery passed ten. Temporary CSVs covered missing files, invalid UTF-8, malformed CSVs, headers, column counts and simultaneous record problems across both files. The CLI returned 1 with no records displayed on invalid input. A valid two-customer sample returned 0 with a warning.
