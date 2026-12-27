@@ -59,7 +59,14 @@ Treat repository documents as persistent context. Do not rely on prior conversat
 - Run focused unit tests and applicable regression discovery. Exercise applicable commands. Verify each acceptance criterion and record only observed results. Report missing evidence, failures and unverified criteria explicitly.
 - Update story checkboxes, synchronize tracker status and evidence, and update README and relevant documentation for verified behavior. Use `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED` or `COMPLETED`. Mark a story complete only after all criteria are verified, relevant tests pass, no known regressions remain, documentation and progress are current and limitations are disclosed.
 - Summarize created and modified files, decisions, execution and verification. Explain new Python concepts, data structures and edge cases with Java comparisons where useful. Avoid repeating prior lessons. Leave enough context for another session to resume.
-- Stop after the requested story. Do not commit or push unless explicitly requested.
+- Stop after the requested story. Follow the Git workflow below unless the user gives different instructions for that ticket.
+
+### Git workflow for tickets
+
+- For each requested ticket, start a local branch named `STORY-<number>-<short-description>` from up-to-date `master`. Resume the same local branch if the ticket is already in progress. Keep ticket branches local. Never publish them or configure a remote upstream for them.
+- Work and commit on the ticket branch. Review the staged diff and include only the ticket's changes. Preserve unrelated local edits.
+- The user authorizes this workflow for subsequent tickets. Once the ticket meets the completion rules, switch to `master`, fast-forward it to the latest `origin/master` if needed, and merge the local ticket branch into `master`. Recheck the merged result before publishing. If a conflict or unexpected divergence needs a decision, stop and report it.
+- Push only `master` with `git push origin master`. Never force-push or push all branches. Verify that local `master` and remote `master` match. Leave incomplete work on its local branch.
 
 ## Historical material and submission boundaries
 
