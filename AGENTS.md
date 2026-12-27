@@ -1,5 +1,11 @@
 # Repository development guidelines
 
+## PowerShell approval
+
+- Only Git commands may run through PowerShell without further approval. Follow the Git workflow below. For every other PowerShell command, including read-only checks, scripts and tests, show the command and its purpose first and obtain my explicit approval.
+- Explicitly identify any installation (especially via `winget`) and any command that calls an external API or parses an external API response. Obtain my specific approval for those operations before running them.
+- Outside that Git exception, standing workflow authorization, prior tool permissions and automatic approvals do not replace my approval. Do not use another shell or a Git command to bypass this rule.
+
 ## Project documentation and authority
 
 1. Read [docs/ASSESSMENT.md](docs/ASSESSMENT.md) before planning or implementing any feature. It governs requirements. Follow all Important Instructions. Never change the assessment without explicit user approval.
