@@ -1,5 +1,13 @@
 # Validation
 
+## Preparation exports
+
+Python 3.14.4 passed eight focused preparation tests and all 25 tests in full discovery. The shuffled UTF-8 fixture checked exact 13- and 20-column headers, ordered IDs, original text with commas, quotes and an embedded newline, accented names, lowercase Booleans, ISO dates, zero amount formatted as `0.00`, empty optional cells and pipe-separated evidence. Its Stage 1 JSON matched the two-field complaint allowlist exactly. The small sample succeeded with warnings. Invalid input preserved all three existing exports. An injected failure replacing the second export preserved that file and the pending JSON, reported the first file refreshed and the remaining files unchanged, and cleaned up the temporary file. Source CSV bytes were unchanged during successful and failed writes.
+
+Two actual `prepare` runs produced identical standard output and identical bytes for all three exports. Independent CSV and JSON checks reconciled all 32 ordered complaints, names, original wording and labels with the sources. All original fields matched across the two CSVs, and the JSON matched the ordered original IDs and text. Both source CSVs were unchanged byte-for-byte. Inspection of the working JSON and CSVs found fictional complaint content and no contact fields. The participant still needs to inspect free text before sharing the working input. No AI request was made, and no AI findings have been verified.
+
+The generated CSVs retain fictional names and operational details for local assessment use. Only the dedicated Stage 1 input is suitable for the subsequent manual privacy inspection. File replacement protects individual destinations, and a failure can leave a mixture of refreshed and earlier exports until a successful rerun.
+
 ## Complaint statistics
 
 Python 3.14.4 passed two focused statistics tests and all 23 tests in full discovery. A three-complaint fixture for two customers had ratings 1, 2 and 4, one resolved complaint, two HIGH predictions (one unresolved) and one provisional MODERATE. The tests reconciled every distribution and percentage, checked 7/3 mean and 100/3 resolution rate, category ties, reversed input, fixed orders, absent labels, empty inputs and genuine zero rates. The CLI fixture also displayed the expected rounded mean and resolution rate.

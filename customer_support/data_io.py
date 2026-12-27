@@ -1,8 +1,10 @@
 import csv
+import io
 from dataclasses import fields
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
-from .models import Complaint, Customer
+from .models import CategoryResult, Complaint, Customer, PriorityResult
 from .validation import validate_records
 
 
@@ -49,3 +51,81 @@ def load_records(data_dir: Path) -> list[tuple[Customer, Complaint]]:
     customers = read_rows(data_dir / "customers.csv", Customer)
     complaints = read_rows(data_dir / "complaints.csv", Complaint)
     return validate_records(customers, complaints)
+
+
+ORIGINAL_FIELDS = (
+    "complaint_id", "customer_id", "customer_name", "complaint_text",
+    "original_category", "original_priority", "customer_rating", "channel",
+    "complaint_date", "is_resolved", "order_id", "order_amount",
+    "resolution_description",
+)
+PROCESSED_FIELDS = ORIGINAL_FIELDS + (
+    "cleaned_complaint_text", "python_category", "python_priority",
+    "category_evidence", "competing_category_evidence", "priority_evidence",
+    "priority_review_required",
+)
+
+
+def original_row(customer: Customer, complaint: Complaint) -> dict:
+    return {
+        "complaint_id": complaint.complaint_id,
+        "customer_id": customer.customer_id,
+        "customer_name": customer.customer_name,
+        "complaint_text": complaint.complaint_text,
+        "original_category": complaint.original_category,
+        "original_priority": complaint.original_priority,
+        "customer_rating": complaint.customer_rating,
+        "channel": complaint.channel,
+        "complaint_date": complaint.complaint_date.isoformat(),
+        "is_resolved": str(complaint.is_resolved).lower(),
+        "order_id": complaint.order_id,
+        "order_amount": (
+            None if complaint.order_amount is None
+            else f"{complaint.order_amount:.2f}"
+        ),
+        "resolution_description": complaint.resolution_description,
+    }
+
+
+def processed_row(
+    original: dict, category: CategoryResult, priority: PriorityResult,
+) -> dict:
+    return {
+        **original,
+        "cleaned_complaint_text": category.cleaned_complaint_text,
+        "python_category": category.python_category,
+        "python_priority": priority.python_priority,
+        "category_evidence": " | ".join(category.category_evidence),
+        "competing_category_evidence": " | ".join(
+            category.competing_category_evidence
+        ),
+        "priority_evidence": " | ".join(priority.priority_evidence),
+        "priority_review_required": str(
+            priority.priority_review_required
+        ).lower(),
+    }
+
+
+def csv_content(headers: tuple[str, ...], rows: list[dict]) -> str:
+    with io.StringIO(newline="") as buffer:
+        writer = csv.DictWriter(buffer, fieldnames=headers)
+        writer.writeheader()
+        writer.writerows(rows)
+        return buffer.getvalue()
+
+
+def replace_file(path: Path, content: str) -> None:
+    """Write beside the destination, then replace only after closing the file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with NamedTemporaryFile(
+            mode="w", encoding="utf-8", newline="", dir=path.parent,
+            delete=False,
+        ) as handle:
+            temporary = Path(handle.name)
+            handle.write(content)
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)

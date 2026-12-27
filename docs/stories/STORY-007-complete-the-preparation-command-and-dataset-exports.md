@@ -13,7 +13,7 @@ So that I can start independent AI analysis from validated sources.
 ## Classification
 
 - AFK · Part 3 · 35 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED · [Verification](../VALIDATION.md)
 
 ## Assessment References
 
@@ -52,9 +52,9 @@ Use context managers like Java try-with-resources. Explain positive allowlisting
 
 ## Acceptance Criteria
 
-- [ ] Exact 13/20 headers and ID-ordered rows preserve wording and labels, exclude contacts and round-trip commas, quotes and newlines.
-- [ ] Working JSON contains only ordered complaint IDs and original texts in complaints. No predictions or identities appear as fields.
-- [ ] Small valid samples warn and succeed. Invalid sources preserve prior files. Write failures identify refreshed and unchanged files.
+- [x] Exact 13/20 headers and ID-ordered rows preserve wording and labels, exclude contacts and round-trip commas, quotes and newlines.
+- [x] Working JSON contains only ordered complaint IDs and original texts in complaints. No predictions or identities appear as fields.
+- [x] Small valid samples warn and succeed. Invalid sources preserve prior files. Write failures identify refreshed and unchanged files.
 
 ## Testing and Verification
 

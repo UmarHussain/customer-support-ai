@@ -2,9 +2,13 @@ import argparse
 import sys
 from pathlib import Path
 
+from customer_support.ai_io import stage1_content
 from customer_support.classification import classify_category, classify_priority
 from customer_support.complaint_stats import ComplaintSummary, calculate_summary
-from customer_support.data_io import load_records
+from customer_support.data_io import (
+    ORIGINAL_FIELDS, PROCESSED_FIELDS, csv_content, load_records,
+    original_row, processed_row, replace_file,
+)
 from customer_support.models import (
     CategoryResult, Complaint, Customer, PriorityResult,
 )
@@ -64,13 +68,8 @@ def display_summary(summary: ComplaintSummary) -> None:
     )
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Customer support records")
-    commands = parser.add_subparsers(required=True)
-    commands.add_parser("prepare", help="Display complaints in complaint ID order")
-    parser.parse_args()
-
-    data_dir = Path(__file__).resolve().parent / "data"
+def prepare(project: Path) -> int:
+    data_dir = project / "data"
     try:
         records = load_records(data_dir)
     except ValueError as error:
@@ -85,14 +84,50 @@ def main() -> int:
     for reason in reasons:
         print(f"Submission warning: {reason}", file=sys.stderr)
     print(review, file=sys.stderr)
+    originals = [
+        original_row(customer, complaint) for customer, complaint in records
+    ]
+    exported = []
     processed = []
-    for customer, complaint in records:
+    for (customer, complaint), original in zip(records, originals, strict=True):
         result = classify_category(complaint.complaint_text)
         priority = classify_priority(complaint.complaint_text)
         display_record(customer, complaint, result, priority)
         processed.append((complaint, result, priority))
+        exported.append(processed_row(original, result, priority))
     display_summary(calculate_summary(processed))
+    outputs = {
+        "outputs/original_customer_complaints.csv": csv_content(
+            ORIGINAL_FIELDS, originals
+        ),
+        "outputs/processed_complaints.csv": csv_content(
+            PROCESSED_FIELDS, exported
+        ),
+        "ai/stage_1/current_input.json": stage1_content(records),
+    }
+    refreshed = []
+    for name, content in outputs.items():
+        try:
+            replace_file(project / name, content)
+        except OSError as error:
+            unchanged = [item for item in outputs if item not in refreshed]
+            print(f"Cannot write {name}: {error}", file=sys.stderr)
+            print(f"Refreshed: {', '.join(refreshed) or 'None'}", file=sys.stderr)
+            print(f"Unchanged: {', '.join(unchanged)}", file=sys.stderr)
+            print("Correct the write failure and retry prepare.", file=sys.stderr)
+            return 1
+        refreshed.append(name)
+    print("Refreshed: " + ", ".join(refreshed), file=sys.stderr)
+    print("Inspect all Stage 1 complaint text before sharing.", file=sys.stderr)
     return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Customer support records")
+    commands = parser.add_subparsers(required=True)
+    commands.add_parser("prepare", help="Display complaints and prepare exports")
+    parser.parse_args()
+    return prepare(Path(__file__).resolve().parent)
 
 
 if __name__ == "__main__":
