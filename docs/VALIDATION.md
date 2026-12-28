@@ -1,5 +1,9 @@
 # Validation
 
+## Classification comparison — 2026-12-28
+
+Python 3.14.4 passed four focused comparison tests and all 35 regression tests in the existing virtual environment. Synthetic fixtures checked all five equality patterns with category and priority labels. Three records produced one match out of three for each of the six metrics, with two discrepancy rows and a retained quotation warning on the agreeing complaint. Both differing dimensions shared one discrepancy row. The rows retained source wording, evidence, competing matches, provisional flags and quotation warnings. Factual observations recorded these conditions. Reversing baseline and AI order produced identical results; changing an original category changed only the affected comparison and reference-related counts. Zero matches produced zero percent, empty inputs produced six undefined percentages, and incomplete ID coverage or duplicate baseline IDs were rejected. Input objects remained unchanged. The CLI help succeeded; comparison command and export verification belong to STORY-010. No genuine AI results were evaluated or verified.
+
 ## Stage 1 evidence validation — 2026-12-28
 
 Python 3.14.4 passed six focused tests and all 31 regression tests. Temporary attempts verified exact retry selection, missing evidence files, CRLF prompt equality, stale complaint text and permitted metadata changes. Malformed JSON, fences, prose, invalid roots, invalid UTF-8, missing fields, invalid labels and missing, duplicate or unknown IDs were rejected. Raw invalid responses and stale snapshots remained byte-for-byte unchanged. Callable fixtures exercised all four quotation warning codes, including agreeing labels, and preserved verbatim excerpts. No genuine AI attempt was obtained or contextually verified. The comparison command remains pending.

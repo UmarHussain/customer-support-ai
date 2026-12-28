@@ -1,6 +1,6 @@
 # Implementation roadmap and progress tracker
 
-**STORY-001 through STORY-008 completed.** STORY-009 is next.
+**STORY-001 through STORY-009 completed.** STORY-010 is next.
 
 ## Execution order
 
@@ -20,7 +20,7 @@ Follow the rows in order, one requested story at a time. Every ID in **Requires*
 | [006 Summarize complaints](stories/STORY-006-calculate-and-display-complaint-statistics.md) | — | 005 | AFK | 1 | 25 | P1 9,10,12 · P3 4,12–14 | COMPLETED | [Statistics checks](VALIDATION.md) passed 2 focused and 23 total tests. Independent counts reconciled all 32 complaints. |
 | [007 Prepare exports](stories/STORY-007-complete-the-preparation-command-and-dataset-exports.md) | — | 003, 006 | AFK | 3 | 35 | P3 1 · P1 2,12 · AI 3,6 · S2 | COMPLETED | [Preparation exports](VALIDATION.md) passed 8 focused and 25 total tests. All three exports reproduced across 32 complaints; invalid inputs and a replacement failure preserved prior files as specified. |
 | [008 Validate Stage 1 evidence](stories/STORY-008-load-and-validate-saved-stage-1-ai-evidence.md) | — | 007 | AFK | 3 | 35 | P3 5–6 · AI 4–5 · S3 | COMPLETED | [Stage 1 checks](VALIDATION.md) passed 6 focused and 31 total tests using isolated fixtures. |
-| [009 Compare classifications](stories/STORY-009-compare-original-python-and-ai-classifications.md) | Astra Light / Sol Light | 008 | AFK | 3 | 25 | P3 6–7 | NOT_STARTED | — |
+| [009 Compare classifications](stories/STORY-009-compare-original-python-and-ai-classifications.md) | Astra Light / Sol Light | 008 | AFK | 3 | 25 | P3 6–7 | COMPLETED | [Comparison checks](VALIDATION.md) passed 4 focused and 35 total tests using isolated fixtures. |
 | [010 Export comparisons and Stage 2 input](stories/STORY-010-complete-the-comparison-command-and-stage-2-input.md) | Astra Light / Sol Light | 009 | AFK | 3 | 25 | P3 4–7 · AI 3,6 | NOT_STARTED | — |
 | [011 Obtain baseline](stories/STORY-011-conduct-the-initial-independent-ai-analysis.md) | Astra Medium | 001, 007 | HITL | 2 | 20 | P2 1–3,5–6 · AI 1,3,6 · S3 | NOT_STARTED | — |
 | [012 Audit baseline](stories/STORY-012-evaluate-the-baseline-ai-analysis.md) | Astra High | 010, 011 | HITL | 2 | 35 | P2 1–3,5–6 · AI 4–5 · P3 6–7 | NOT_STARTED | — |

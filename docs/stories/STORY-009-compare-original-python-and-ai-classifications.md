@@ -13,7 +13,7 @@ So that I can locate disagreements without assuming a ground truth.
 ## Classification
 
 - AFK · Part 3 · 25 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED
 
 ## Assessment References
 
@@ -51,9 +51,9 @@ Use tuples for pairwise iteration and distinguish agreement from accuracy.
 
 ## Acceptance Criteria
 
-- [ ] Each dimension supports ALL_AGREE, PYTHON_DIFFERS, AI_DIFFERS, ORIGINAL_DIFFERS and ALL_DIFFER.
-- [ ] Two differing dimensions yield one discrepancy. Full agreement preserves warnings and yields no discrepancy.
-- [ ] All six percentages use the complete denominator. Zero matches gives zero and empty comparison gives None.
+- [x] Each dimension supports ALL_AGREE, PYTHON_DIFFERS, AI_DIFFERS, ORIGINAL_DIFFERS and ALL_DIFFER.
+- [x] Two differing dimensions yield one discrepancy. Full agreement preserves warnings and yields no discrepancy.
+- [x] All six percentages use the complete denominator. Zero matches gives zero and empty comparison gives None.
 
 ## Testing and Verification
 
