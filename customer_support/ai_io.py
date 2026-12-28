@@ -2,7 +2,35 @@ import json
 import re
 from pathlib import Path
 
-from .models import AIRequest, Complaint, Customer
+from .complaint_stats import ComplaintSummary
+from .models import AIRequest, CategoryResult, Complaint, Customer, PriorityResult
+
+
+def stage2_content(
+    records: list[tuple[Complaint, CategoryResult, PriorityResult]],
+    summary: ComplaintSummary,
+) -> str:
+    """Export only source fields and rule-based predictions in ID order."""
+    statistics = {
+        "total_complaints": summary.complaints,
+        "resolved_count": summary.resolved,
+        "unresolved_count": summary.unresolved,
+        "category_counts": summary.categories,
+        "priority_counts": summary.priorities,
+    }
+    complaints = []
+    for complaint, category, priority in records:
+        complaints.append({
+            "complaint_id": complaint.complaint_id,
+            "complaint_text": complaint.complaint_text,
+            "python_category": category.python_category,
+            "python_priority": priority.python_priority,
+            "is_resolved": complaint.is_resolved,
+        })
+    return json.dumps(
+        {"statistics": statistics, "complaints": complaints},
+        ensure_ascii=False, indent=2,
+    ) + "\n"
 
 
 def stage1_content(records: list[tuple[Customer, Complaint]]) -> str:

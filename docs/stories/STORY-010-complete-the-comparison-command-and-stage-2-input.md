@@ -13,7 +13,7 @@ So that I can inspect disagreement and prepare business analysis.
 ## Classification
 
 - AFK · Part 3 · 25 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED
 
 ## Assessment References
 
@@ -51,9 +51,9 @@ Distinguish serialization from calculation and avoid leaking independent AI resu
 
 ## Acceptance Criteria
 
-- [ ] Check 10/18/5 headers, six rows in prescribed pair/dimension order, two decimals and percent signs only on console. No disagreements gives a header-only discrepancy file.
-- [ ] Warnings survive agreement. No names or order fields appear. Stage 2 counts reconcile, include zeros and use Boolean status.
-- [ ] Switching valid attempts leaves Stage 2 input identical. Missing ID or stale attempt fails without replacement. Ineligible valid data warns.
+- [x] Check 10/18/5 headers, six rows in prescribed pair/dimension order, two decimals and percent signs only on console. No disagreements gives a header-only discrepancy file.
+- [x] Warnings survive agreement. No names or order fields appear. Stage 2 counts reconcile, include zeros and use Boolean status.
+- [x] Switching valid attempts leaves Stage 2 input identical. Missing ID or stale attempt fails without replacement. Ineligible valid data warns.
 
 ## Testing and Verification
 

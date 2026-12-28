@@ -1,6 +1,6 @@
 # Implementation roadmap and progress tracker
 
-**STORY-001 through STORY-009 completed.** STORY-010 is next.
+**STORY-001 through STORY-010 completed.** STORY-011 is next.
 
 ## Execution order
 
@@ -21,7 +21,7 @@ Follow the rows in order, one requested story at a time. Every ID in **Requires*
 | [007 Prepare exports](stories/STORY-007-complete-the-preparation-command-and-dataset-exports.md) | — | 003, 006 | AFK | 3 | 35 | P3 1 · P1 2,12 · AI 3,6 · S2 | COMPLETED | [Preparation exports](VALIDATION.md) passed 8 focused and 25 total tests. All three exports reproduced across 32 complaints; invalid inputs and a replacement failure preserved prior files as specified. |
 | [008 Validate Stage 1 evidence](stories/STORY-008-load-and-validate-saved-stage-1-ai-evidence.md) | — | 007 | AFK | 3 | 35 | P3 5–6 · AI 4–5 · S3 | COMPLETED | [Stage 1 checks](VALIDATION.md) passed 6 focused and 31 total tests using isolated fixtures. |
 | [009 Compare classifications](stories/STORY-009-compare-original-python-and-ai-classifications.md) | Astra Light / Sol Light | 008 | AFK | 3 | 25 | P3 6–7 | COMPLETED | [Comparison checks](VALIDATION.md) passed 4 focused and 35 total tests using isolated fixtures. |
-| [010 Export comparisons and Stage 2 input](stories/STORY-010-complete-the-comparison-command-and-stage-2-input.md) | Astra Light / Sol Light | 009 | AFK | 3 | 25 | P3 4–7 · AI 3,6 | NOT_STARTED | — |
+| [010 Export comparisons and Stage 2 input](stories/STORY-010-complete-the-comparison-command-and-stage-2-input.md) | Astra Light / Sol Light | 009 | AFK | 3 | 25 | P3 4–7 · AI 3,6 | COMPLETED | [Comparison exports](VALIDATION.md) passed 3 focused and 38 total tests with isolated attempts. |
 | [011 Obtain baseline](stories/STORY-011-conduct-the-initial-independent-ai-analysis.md) | Astra Medium | 001, 007 | HITL | 2 | 20 | P2 1–3,5–6 · AI 1,3,6 · S3 | NOT_STARTED | — |
 | [012 Audit baseline](stories/STORY-012-evaluate-the-baseline-ai-analysis.md) | Astra High | 010, 011 | HITL | 2 | 35 | P2 1–3,5–6 · AI 4–5 · P3 6–7 | NOT_STARTED | — |
 | [013 Refine prompt](stories/STORY-013-conduct-a-genuine-prompt-refinement-experiment.md) | Astra Medium | 012 | HITL | 2 | 20 | AI 1–3,6 · S3 | NOT_STARTED | — |
@@ -54,6 +54,8 @@ Original minutes include verification and notes. Estimates exceed the allocation
 Full scope needs a 22% reduction in estimated time. Feasibility is unproven. Protect roughly 120 minutes **within** the 600 for checks and documentation, including 70 for 024–025 and about 50 spread across earlier work. Track actual minutes by part and reforecast after 006, 010, 014 and 018.
 
 After 006, all six Part 1 stories are complete. The remaining estimates are 170 minutes for Part 2 and 410 minutes for Part 3 (580 minutes total). Recorded Part 1 durations are incomplete, so an exact remaining overall budget cannot yet be calculated. The remaining estimates still require reductions to meet the ten-hour limit.
+
+After 010, remaining estimates total 460 minutes (170 for Part 2 and 290 for Part 3). This fits ten hours only if work through 010 took at most 140 minutes. Actual durations are incomplete. STORY-010 took about 5 minutes of Part 3 time including checks and notes.
 
 - **Part 1** — Skip exact frequency balancing. Use plain display, compact rules and one reusable summary.
 - **Part 2** — Use one interaction per version when reliable. Focus the revision on one observed weakness and group repeated explanations after checking every finding.

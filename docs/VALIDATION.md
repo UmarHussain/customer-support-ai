@@ -1,5 +1,13 @@
 # Validation
 
+## Comparison exports
+
+Python 3.14.4 passed 3 focused tests in `tests/test_compare.py` and all 38 discovery tests. Starting without exports, synthetic `v1` matched Python on one of two categories and both priorities (50.00% and 100.00%). All six console and CSV metrics matched expected order and precision. Checks covered ordered 10/18/5 headers, multiline quotations, warnings on agreement, sample warnings and a header-only discrepancy file for `v1_retry_1`.
+
+The Stage 2 bytes matched across attempts. Both distributions included zero counts and totaled two, with one resolved and one unresolved Boolean flag. Exact fields excluded identities, orders and Stage 1 results. Missing selection, absent evidence and stale input preserved exports. A simulated second replacement failure refreshed only the first CSV and reported the three unchanged files.
+
+Running `python main.py compare --stage1 v1` against the originals stopped at the missing prompt without writes. No genuine AI findings or export contents have been verified.
+
 ## Classification comparison — 2026-12-28
 
 Python 3.14.4 passed four focused comparison tests and all 35 regression tests in the existing virtual environment. Synthetic fixtures checked all five equality patterns with category and priority labels. Three records produced one match out of three for each of the six metrics, with two discrepancy rows and a retained quotation warning on the agreeing complaint. Both differing dimensions shared one discrepancy row. The rows retained source wording, evidence, competing matches, provisional flags and quotation warnings. Factual observations recorded these conditions. Reversing baseline and AI order produced identical results; changing an original category changed only the affected comparison and reference-related counts. Zero matches produced zero percent, empty inputs produced six undefined percentages, and incomplete ID coverage or duplicate baseline IDs were rejected. Input objects remained unchanged. The CLI help succeeded; comparison command and export verification belong to STORY-010. No genuine AI results were evaluated or verified.

@@ -8,6 +8,38 @@ from .models import CategoryResult, Complaint, Customer, PriorityResult
 from .validation import validate_records
 
 
+COMPARISON_FIELDS = (
+    "complaint_id", "original_category", "python_category", "ai_category",
+    "category_comparison", "original_priority", "python_priority",
+    "ai_priority", "priority_comparison", "ai_validation_warnings",
+)
+DISCREPANCY_FIELDS = (
+    "complaint_id", "complaint_text", "original_category", "python_category",
+    "ai_category", "category_comparison", "original_priority",
+    "python_priority", "ai_priority", "priority_comparison",
+    "python_category_evidence", "python_competing_category_evidence",
+    "python_priority_evidence", "priority_review_required",
+    "ai_category_evidence", "ai_priority_evidence", "ai_validation_warnings",
+    "observations",
+)
+AGREEMENT_FIELDS = (
+    "comparison", "dimension", "matching_records", "total_records",
+    "agreement_percentage",
+)
+
+
+def comparison_row(row: dict) -> dict:
+    formatted = row.copy()
+    for key, value in row.items():
+        if isinstance(value, list):
+            formatted[key] = " | ".join(value)
+        elif isinstance(value, bool):
+            formatted[key] = str(value).lower()
+        elif key == "agreement_percentage" and value is not None:
+            formatted[key] = f"{value:.2f}"
+    return formatted
+
+
 def read_rows(
     path: Path, model: type[Customer] | type[Complaint]
 ) -> list[dict[str, str]]:

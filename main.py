@@ -4,12 +4,14 @@ import sys
 from functools import partial
 from pathlib import Path
 
-from customer_support.ai_io import load_request, stage1_content
+from customer_support.ai_io import load_request, stage1_content, stage2_content
 from customer_support.ai_provider import AIProvider, read_saved_response
 from customer_support.ai_validation import validate_stage1
 from customer_support.classification import classify_category, classify_priority
+from customer_support.comparison import compare_classifications
 from customer_support.complaint_stats import ComplaintSummary, calculate_summary
 from customer_support.data_io import (
+    AGREEMENT_FIELDS, COMPARISON_FIELDS, DISCREPANCY_FIELDS, comparison_row,
     ORIGINAL_FIELDS, PROCESSED_FIELDS, csv_content, load_records,
     original_row, processed_row, replace_file,
 )
@@ -90,10 +92,18 @@ def display_summary(summary: ComplaintSummary) -> None:
     )
 
 
+def load_sample(project: Path) -> list[tuple[Customer, Complaint]]:
+    records = load_records(project / "data")
+    reasons, review = assess_sample(records)
+    for reason in reasons:
+        print(f"Submission warning: {reason}", file=sys.stderr)
+    print(review, file=sys.stderr)
+    return records
+
+
 def prepare(project: Path) -> int:
-    data_dir = project / "data"
     try:
-        records = load_records(data_dir)
+        records = load_sample(project)
     except ValueError as error:
         print(
             f"Cannot load records:\n{error}\n"
@@ -102,10 +112,6 @@ def prepare(project: Path) -> int:
         )
         return 1
 
-    reasons, review = assess_sample(records)
-    for reason in reasons:
-        print(f"Submission warning: {reason}", file=sys.stderr)
-    print(review, file=sys.stderr)
     originals = [
         original_row(customer, complaint) for customer, complaint in records
     ]
@@ -127,6 +133,55 @@ def prepare(project: Path) -> int:
         ),
         "ai/stage_1/current_input.json": stage1_content(records),
     }
+    return refresh(project, outputs, "prepare", 1)
+
+
+def compare(project: Path, evidence_id: str) -> int:
+    try:
+        records = load_sample(project)
+        results, warnings = load_stage1(project, evidence_id, records)
+    except ValueError as error:
+        print(
+            f"Cannot compare Stage 1 {evidence_id}: {error}\n"
+            "Check the sources and select valid evidence. No files changed.",
+            file=sys.stderr,
+        )
+        return 1
+
+    processed = []
+    for _, complaint in records:
+        category = classify_category(complaint.complaint_text)
+        priority = classify_priority(complaint.complaint_text)
+        processed.append((complaint, category, priority))
+        for warning in warnings[complaint.complaint_id]:
+            print(f"{complaint.complaint_id}: {warning}", file=sys.stderr)
+
+    result = compare_classifications(processed, results, warnings)
+    print(f"Classification agreement for Stage 1 {evidence_id}")
+    for row in result.agreement_summary:
+        measure = format_measure(row["agreement_percentage"], "%")
+        print(f"{row['comparison']} {row['dimension']}: {measure}")
+
+    outputs = {
+        "outputs/classification_comparison.csv": csv_content(
+            COMPARISON_FIELDS, [comparison_row(r) for r in result.comparisons]
+        ),
+        "outputs/discrepancies.csv": csv_content(
+            DISCREPANCY_FIELDS, [comparison_row(r) for r in result.discrepancies]
+        ),
+        "outputs/agreement_summary.csv": csv_content(
+            AGREEMENT_FIELDS, [comparison_row(r) for r in result.agreement_summary]
+        ),
+        "ai/stage_2/current_input.json": stage2_content(
+            processed, calculate_summary(processed)
+        ),
+    }
+    return refresh(project, outputs, "compare", 2)
+
+
+def refresh(
+    project: Path, outputs: dict[str, str], command: str, stage: int,
+) -> int:
     refreshed = []
     for name, content in outputs.items():
         try:
@@ -136,20 +191,25 @@ def prepare(project: Path) -> int:
             print(f"Cannot write {name}: {error}", file=sys.stderr)
             print(f"Refreshed: {', '.join(refreshed) or 'None'}", file=sys.stderr)
             print(f"Unchanged: {', '.join(unchanged)}", file=sys.stderr)
-            print("Correct the write failure and retry prepare.", file=sys.stderr)
+            print(f"Correct the write failure and retry {command}.", file=sys.stderr)
             return 1
         refreshed.append(name)
     print("Refreshed: " + ", ".join(refreshed), file=sys.stderr)
-    print("Inspect all Stage 1 complaint text before sharing.", file=sys.stderr)
+    print(f"Inspect all Stage {stage} complaint text before sharing.", file=sys.stderr)
     return 0
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Customer support records")
-    commands = parser.add_subparsers(required=True)
+    commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("prepare", help="Display complaints and prepare exports")
-    parser.parse_args()
-    return prepare(Path(__file__).resolve().parent)
+    comparison = commands.add_parser("compare", help="Compare saved Stage 1 labels")
+    comparison.add_argument("--stage1", required=True, help="Stage 1 attempt ID")
+    args = parser.parse_args()
+    project = Path(__file__).resolve().parent
+    if args.command == "compare":
+        return compare(project, args.stage1)
+    return prepare(project)
 
 
 if __name__ == "__main__":
