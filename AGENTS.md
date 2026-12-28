@@ -54,6 +54,7 @@ Treat repository documents as persistent context. Do not rely on prior conversat
 1. Review these guidelines, the assessment and approved specification.
 2. For story work, read the approved tracker, requested story and only relevant dependencies. Verify prerequisites and inspect relevant code and tests. Avoid loading unrelated stories.
 3. Check assessment references, learning objectives, scope, exclusions, acceptance criteria and verification instructions. Identify gaps or conflicts and give a short approach for the requested work.
+4. Before implementing each story, remind the user of the story ID and the model and reasoning effort listed in the **Recommended model** column of `docs/IMPLEMENTATION_PLAN.md`. Include the reminder in the opening progress update. Continue without waiting for confirmation unless the user asks you to pause.
 
 ### During implementation
 

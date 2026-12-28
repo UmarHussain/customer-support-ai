@@ -8,33 +8,35 @@ Follow the rows in order, one requested story at a time. Every ID in **Requires*
 
 **Part** assigns effort once. References follow the [assessment](ASSESSMENT.md) numbering. Dataset covers Part 1 creation, P1–P3 cover items or tasks, AI covers Part 2 implementation requirements, W covers Part 3 workflow and reliability, and S covers submission requirements. Important Instructions 1–5 apply throughout.
 
-| Story | Requires | Mode | Part | Min | References | Status | Evidence |
-|---|---|---|---:|---:|---|---|---|
-| [001 Author sample data](stories/STORY-001-create-the-original-sample-dataset.md) | — | HITL | 1 | 40 | Dataset · S2 | COMPLETED | 2026-12-27 — [Dataset audit](VALIDATION.md) verified 29 customers and 32 complaints across seven categories. Participant confirmed review. |
-| [002 Load, join and display](stories/STORY-002-load-join-and-display-customer-complaints.md) | — | AFK | 1 | 35 | P1 1–3,8,10 · S1 | COMPLETED | 2026-12-28 — [Loading and display](VALIDATION.md) passed 3 tests and matched all 32 complaints. Part 1 implementation and verification took about 3 minutes. |
-| [003 Validate records and eligibility](stories/STORY-003-reject-invalid-records-and-assess-sample-eligibility.md) | 002 | AFK | 1 | 35 | Dataset · P1 3,4,11 | COMPLETED | 2026-12-28 — [Validation and eligibility](VALIDATION.md) passed 6 focused and 10 total tests. All 32 records matched. Part 1 implementation and checks took about 5 minutes. |
-| [004 Normalize and categorize](stories/STORY-004-normalize-text-and-classify-complaint-categories.md) | 002 | AFK | 1 | 30 | P1 5,6,8,10 · P3 2 | COMPLETED | 2026-12-28 — [Category checks](VALIDATION.md) passed 5 classifier tests and 16 total. Two runs matched across 32 complaints. Part 1 implementation and verification took about 3 minutes. |
-| [005 Classify urgency](stories/STORY-005-determine-complaint-urgency-and-review-requirements.md) | 004 | AFK | 1 | 25 | P1 7,8,10 · P3 3 | COMPLETED | 2026-12-28 · [Urgency checks](VALIDATION.md) passed 9 focused and 21 total tests. `prepare` displayed 32 priorities and 2 provisional decisions. |
-| [006 Summarize complaints](stories/STORY-006-calculate-and-display-complaint-statistics.md) | 005 | AFK | 1 | 25 | P1 9,10,12 · P3 4,12–14 | COMPLETED | [Statistics checks](VALIDATION.md) passed 2 focused and 23 total tests. Independent counts reconciled all 32 complaints. |
-| [007 Prepare exports](stories/STORY-007-complete-the-preparation-command-and-dataset-exports.md) | 003, 006 | AFK | 3 | 35 | P3 1 · P1 2,12 · AI 3,6 · S2 | COMPLETED | [Preparation exports](VALIDATION.md) passed 8 focused and 25 total tests. All three exports reproduced across 32 complaints; invalid inputs and a replacement failure preserved prior files as specified. |
-| [008 Validate Stage 1 evidence](stories/STORY-008-load-and-validate-saved-stage-1-ai-evidence.md) | 007 | AFK | 3 | 35 | P3 5–6 · AI 4–5 · S3 | COMPLETED | [Stage 1 checks](VALIDATION.md) passed 6 focused and 31 total tests using isolated fixtures. |
-| [009 Compare classifications](stories/STORY-009-compare-original-python-and-ai-classifications.md) | 008 | AFK | 3 | 25 | P3 6–7 | NOT_STARTED | — |
-| [010 Export comparisons and Stage 2 input](stories/STORY-010-complete-the-comparison-command-and-stage-2-input.md) | 009 | AFK | 3 | 25 | P3 4–7 · AI 3,6 | NOT_STARTED | — |
-| [011 Obtain baseline](stories/STORY-011-conduct-the-initial-independent-ai-analysis.md) | 001, 007 | HITL | 2 | 20 | P2 1–3,5–6 · AI 1,3,6 · S3 | NOT_STARTED | — |
-| [012 Audit baseline](stories/STORY-012-evaluate-the-baseline-ai-analysis.md) | 010, 011 | HITL | 2 | 35 | P2 1–3,5–6 · AI 4–5 · P3 6–7 | NOT_STARTED | — |
-| [013 Refine prompt](stories/STORY-013-conduct-a-genuine-prompt-refinement-experiment.md) | 012 | HITL | 2 | 20 | AI 1–3,6 · S3 | NOT_STARTED | — |
-| [014 Audit revision and select](stories/STORY-014-evaluate-the-refinement-and-select-stage-1-evidence.md) | 013 | HITL | 2 | 40 | P2 1–3,5–6 · AI 2,4–5 · P3 6–7 | NOT_STARTED | — |
-| [015 Validate business links](stories/STORY-015-validate-ai-issue-groups-recommendations-and-actions.md) | 010 | AFK | 3 | 35 | P3 5,8,10 · P2 4,6–7 | NOT_STARTED | — |
-| [016 Validate draft selections](stories/STORY-016-validate-selected-evidence-without-final-approval.md) | 015 | AFK | 3 | 30 | P3 5–7 · W 1,3–4 | NOT_STARTED | — |
-| [017 Obtain business analysis](stories/STORY-017-conduct-the-stage-2-business-analysis.md) | 014 | HITL | 2 | 20 | P2 4,6–7 · AI 1,3,6 · P3 5,10 | NOT_STARTED | — |
-| [018 Audit business findings](stories/STORY-018-verify-business-findings-against-original-complaints.md) | 016, 017 | HITL | 2 | 35 | P2 4,6–7 · AI 4–5 · P3 8,10 | NOT_STARTED | — |
-| [019 Enforce exclusions](stories/STORY-019-enforce-review-decisions-and-exclusion-rules.md) | 016 | AFK | 3 | 35 | P3 5,9–10 · W 3–4 | NOT_STARTED | — |
-| [020 Rank issues and check readiness](stories/STORY-020-rank-verified-issues-and-enforce-reporting-prerequisites.md) | 019 | AFK | 3 | 30 | P3 8–10,15–17 | NOT_STARTED | — |
-| [021 Generate report](stories/STORY-021-generate-the-verified-management-report.md) | 020 | AFK | 3 | 35 | P3 8–17 · S5 | NOT_STARTED | — |
-| [022 Replay offline](stories/STORY-022-reproduce-the-complete-system-offline.md) | 021 | AFK | 3 | 30 | P3 1–17 · W 1–2 | NOT_STARTED | — |
-| [023 Complete review and select replies](stories/STORY-023-complete-participant-review-and-select-safe-replies.md) | 018, 019 | HITL | 3 | 25 | P3 5,9–10 · W 3–4 | NOT_STARTED | — |
-| [024 Consolidate documentation](stories/STORY-024-complete-evaluator-documentation-and-reliability-guidance.md) | 014, 018, 022 | AFK | 3 | 30 | W 1–5 · S4,6 | NOT_STARTED | — |
-| [025 Verify and explain submission](stories/STORY-025-verify-the-final-submission-and-explain-the-solution.md) | 022, 023, 024 | HITL | 3 | 40 | P3 1–17 · W 1–5 · S1–6 | NOT_STARTED | — |
+**Recommended model** suggests a Codex model and reasoning effort to select before starting each story. For Stage 1 evidence in 011 and 013, keep the same model and effort where possible so the prompt comparison is meaningful. See [SPEC §6](SPEC.md).
+
+| Story | Recommended model | Requires | Mode | Part | Min | References | Status | Evidence |
+|---|---|---|---|---:|---:|---|---|---|
+| [001 Author sample data](stories/STORY-001-create-the-original-sample-dataset.md) | — | — | HITL | 1 | 40 | Dataset · S2 | COMPLETED | 2026-12-27 — [Dataset audit](VALIDATION.md) verified 29 customers and 32 complaints across seven categories. Participant confirmed review. |
+| [002 Load, join and display](stories/STORY-002-load-join-and-display-customer-complaints.md) | — | — | AFK | 1 | 35 | P1 1–3,8,10 · S1 | COMPLETED | 2026-12-28 — [Loading and display](VALIDATION.md) passed 3 tests and matched all 32 complaints. Part 1 implementation and verification took about 3 minutes. |
+| [003 Validate records and eligibility](stories/STORY-003-reject-invalid-records-and-assess-sample-eligibility.md) | — | 002 | AFK | 1 | 35 | Dataset · P1 3,4,11 | COMPLETED | 2026-12-28 — [Validation and eligibility](VALIDATION.md) passed 6 focused and 10 total tests. All 32 records matched. Part 1 implementation and checks took about 5 minutes. |
+| [004 Normalize and categorize](stories/STORY-004-normalize-text-and-classify-complaint-categories.md) | — | 002 | AFK | 1 | 30 | P1 5,6,8,10 · P3 2 | COMPLETED | 2026-12-28 — [Category checks](VALIDATION.md) passed 5 classifier tests and 16 total. Two runs matched across 32 complaints. Part 1 implementation and verification took about 3 minutes. |
+| [005 Classify urgency](stories/STORY-005-determine-complaint-urgency-and-review-requirements.md) | — | 004 | AFK | 1 | 25 | P1 7,8,10 · P3 3 | COMPLETED | 2026-12-28 · [Urgency checks](VALIDATION.md) passed 9 focused and 21 total tests. `prepare` displayed 32 priorities and 2 provisional decisions. |
+| [006 Summarize complaints](stories/STORY-006-calculate-and-display-complaint-statistics.md) | — | 005 | AFK | 1 | 25 | P1 9,10,12 · P3 4,12–14 | COMPLETED | [Statistics checks](VALIDATION.md) passed 2 focused and 23 total tests. Independent counts reconciled all 32 complaints. |
+| [007 Prepare exports](stories/STORY-007-complete-the-preparation-command-and-dataset-exports.md) | — | 003, 006 | AFK | 3 | 35 | P3 1 · P1 2,12 · AI 3,6 · S2 | COMPLETED | [Preparation exports](VALIDATION.md) passed 8 focused and 25 total tests. All three exports reproduced across 32 complaints; invalid inputs and a replacement failure preserved prior files as specified. |
+| [008 Validate Stage 1 evidence](stories/STORY-008-load-and-validate-saved-stage-1-ai-evidence.md) | — | 007 | AFK | 3 | 35 | P3 5–6 · AI 4–5 · S3 | COMPLETED | [Stage 1 checks](VALIDATION.md) passed 6 focused and 31 total tests using isolated fixtures. |
+| [009 Compare classifications](stories/STORY-009-compare-original-python-and-ai-classifications.md) | Astra Light / Sol Light | 008 | AFK | 3 | 25 | P3 6–7 | NOT_STARTED | — |
+| [010 Export comparisons and Stage 2 input](stories/STORY-010-complete-the-comparison-command-and-stage-2-input.md) | Astra Light / Sol Light | 009 | AFK | 3 | 25 | P3 4–7 · AI 3,6 | NOT_STARTED | — |
+| [011 Obtain baseline](stories/STORY-011-conduct-the-initial-independent-ai-analysis.md) | Astra Medium | 001, 007 | HITL | 2 | 20 | P2 1–3,5–6 · AI 1,3,6 · S3 | NOT_STARTED | — |
+| [012 Audit baseline](stories/STORY-012-evaluate-the-baseline-ai-analysis.md) | Astra High | 010, 011 | HITL | 2 | 35 | P2 1–3,5–6 · AI 4–5 · P3 6–7 | NOT_STARTED | — |
+| [013 Refine prompt](stories/STORY-013-conduct-a-genuine-prompt-refinement-experiment.md) | Astra Medium | 012 | HITL | 2 | 20 | AI 1–3,6 · S3 | NOT_STARTED | — |
+| [014 Audit revision and select](stories/STORY-014-evaluate-the-refinement-and-select-stage-1-evidence.md) | Astra High | 013 | HITL | 2 | 40 | P2 1–3,5–6 · AI 2,4–5 · P3 6–7 | NOT_STARTED | — |
+| [015 Validate business links](stories/STORY-015-validate-ai-issue-groups-recommendations-and-actions.md) | Astra Medium | 010 | AFK | 3 | 35 | P3 5,8,10 · P2 4,6–7 | NOT_STARTED | — |
+| [016 Validate draft selections](stories/STORY-016-validate-selected-evidence-without-final-approval.md) | Astra Medium | 015 | AFK | 3 | 30 | P3 5–7 · W 1,3–4 | NOT_STARTED | — |
+| [017 Obtain business analysis](stories/STORY-017-conduct-the-stage-2-business-analysis.md) | Astra High | 014 | HITL | 2 | 20 | P2 4,6–7 · AI 1,3,6 · P3 5,10 | NOT_STARTED | — |
+| [018 Audit business findings](stories/STORY-018-verify-business-findings-against-original-complaints.md) | Astra High | 016, 017 | HITL | 2 | 35 | P2 4,6–7 · AI 4–5 · P3 8,10 | NOT_STARTED | — |
+| [019 Enforce exclusions](stories/STORY-019-enforce-review-decisions-and-exclusion-rules.md) | Astra High | 016 | AFK | 3 | 35 | P3 5,9–10 · W 3–4 | NOT_STARTED | — |
+| [020 Rank issues and check readiness](stories/STORY-020-rank-verified-issues-and-enforce-reporting-prerequisites.md) | Astra Medium | 019 | AFK | 3 | 30 | P3 8–10,15–17 | NOT_STARTED | — |
+| [021 Generate report](stories/STORY-021-generate-the-verified-management-report.md) | Astra Medium | 020 | AFK | 3 | 35 | P3 8–17 · S5 | NOT_STARTED | — |
+| [022 Replay offline](stories/STORY-022-reproduce-the-complete-system-offline.md) | Astra Medium | 021 | AFK | 3 | 30 | P3 1–17 · W 1–2 | NOT_STARTED | — |
+| [023 Complete review and select replies](stories/STORY-023-complete-participant-review-and-select-safe-replies.md) | Astra High | 018, 019 | HITL | 3 | 25 | P3 5,9–10 · W 3–4 | NOT_STARTED | — |
+| [024 Consolidate documentation](stories/STORY-024-complete-evaluator-documentation-and-reliability-guidance.md) | Astra Light / Sol Light | 014, 018, 022 | AFK | 3 | 30 | W 1–5 · S4,6 | NOT_STARTED | — |
+| [025 Verify and explain submission](stories/STORY-025-verify-the-final-submission-and-explain-the-solution.md) | Astra High | 022, 023, 024 | HITL | 3 | 40 | P3 1–17 · W 1–5 · S1–6 | NOT_STARTED | — |
 
 Keep queued work `NOT_STARTED`. Use `IN_PROGRESS` when started and `BLOCKED` for an impediment, recording the cause and next action. In Evidence, replace the dash with dated observed results or links to checks, attempt IDs and participant decisions as applicable. Record gaps. Set `COMPLETED` only after all criteria pass, applicable focused tests, discovery and commands succeed, no known regression remains, and story checkboxes, documentation, limitations and evidence are current. Follow [AGENTS.md](../AGENTS.md).
 
