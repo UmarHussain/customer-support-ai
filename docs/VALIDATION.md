@@ -1,5 +1,9 @@
 # Validation
 
+## Stage 1 evidence validation — 2026-12-28
+
+Python 3.14.4 passed six focused tests and all 31 regression tests. Temporary attempts verified exact retry selection, missing evidence files, CRLF prompt equality, stale complaint text and permitted metadata changes. Malformed JSON, fences, prose, invalid roots, invalid UTF-8, missing fields, invalid labels and missing, duplicate or unknown IDs were rejected. Raw invalid responses and stale snapshots remained byte-for-byte unchanged. Callable fixtures exercised all four quotation warning codes, including agreeing labels, and preserved verbatim excerpts. No genuine AI attempt was obtained or contextually verified. The comparison command remains pending.
+
 ## Preparation exports
 
 Python 3.14.4 passed eight focused preparation tests and all 25 tests in full discovery. The shuffled UTF-8 fixture checked exact 13- and 20-column headers, ordered IDs, original text with commas, quotes and an embedded newline, accented names, lowercase Booleans, ISO dates, zero amount formatted as `0.00`, empty optional cells and pipe-separated evidence. Its Stage 1 JSON matched the two-field complaint allowlist exactly. The small sample succeeded with warnings. Invalid input preserved all three existing exports. An injected failure replacing the second export preserved that file and the pending JSON, reported the first file refreshed and the remaining files unchanged, and cleaned up the temporary file. Source CSV bytes were unchanged during successful and failed writes.

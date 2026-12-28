@@ -1,8 +1,12 @@
 import argparse
+import json
 import sys
+from functools import partial
 from pathlib import Path
 
-from customer_support.ai_io import stage1_content
+from customer_support.ai_io import load_request, stage1_content
+from customer_support.ai_provider import AIProvider, read_saved_response
+from customer_support.ai_validation import validate_stage1
 from customer_support.classification import classify_category, classify_priority
 from customer_support.complaint_stats import ComplaintSummary, calculate_summary
 from customer_support.data_io import (
@@ -13,6 +17,24 @@ from customer_support.models import (
     CategoryResult, Complaint, Customer, PriorityResult,
 )
 from customer_support.validation import assess_sample
+
+
+def load_stage1(
+    project: Path, evidence_id: str, records: list[tuple[Customer, Complaint]],
+    provider: AIProvider | None = None, expected_prompt: str | None = None,
+) -> tuple[dict[str, dict[str, str]], dict[str, list[str]]]:
+    ai_dir = project / "ai"
+    request = load_request(
+        ai_dir, "stage_1", evidence_id, json.loads(stage1_content(records)),
+        expected_prompt,
+    )
+    if provider is None:
+        provider = partial(read_saved_response, ai_dir=ai_dir)
+
+    response = provider(request)
+    texts = {complaint.complaint_id: complaint.complaint_text
+             for _, complaint in records}
+    return validate_stage1(response, texts)
 
 
 def display_record(

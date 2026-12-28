@@ -40,3 +40,11 @@ class PriorityResult:
     python_priority: str
     priority_evidence: list[str]
     priority_review_required: bool
+
+
+@dataclass
+class AIRequest:
+    stage: str
+    evidence_id: str
+    prompt: str
+    input_data: dict

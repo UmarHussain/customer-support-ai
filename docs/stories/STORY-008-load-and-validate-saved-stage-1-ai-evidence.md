@@ -13,7 +13,7 @@ So that I can detect stale or unusable evidence before comparison.
 ## Classification
 
 - AFK · Part 3 · 35 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED
 
 ## Assessment References
 
@@ -51,9 +51,9 @@ Explain `Callable[[AIRequest], dict]` as one request returning a dictionary. Com
 
 ## Acceptance Criteria
 
-- [ ] A named retry loads independently. Missing files, changed text or prompt mismatch block. Excluded metadata alone need not invalidate input.
-- [ ] Reject fences, prose, malformed or non-object JSON, bad types, missing fields, blank mandatory content, invalid labels and missing, duplicate or unknown IDs.
-- [ ] Empty and unmatched quotations produce the four §8 warning codes by field, even for agreement. Matching excerpts remain verbatim.
+- [x] A named retry loads independently. Missing files, changed text or prompt mismatch block. Excluded metadata alone need not invalidate input.
+- [x] Reject fences, prose, malformed or non-object JSON, bad types, missing fields, blank mandatory content, invalid labels and missing, duplicate or unknown IDs.
+- [x] Empty and unmatched quotations produce the four §8 warning codes by field, even for agreement. Matching excerpts remain verbatim.
 
 ## Testing and Verification
 
