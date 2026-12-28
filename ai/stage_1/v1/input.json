@@ -1,0 +1,132 @@
+{
+  "complaints": [
+    {
+      "complaint_id": "C-120025",
+      "complaint_text": "My order has been billed twice"
+    },
+    {
+      "complaint_id": "C-120026",
+      "complaint_text": "I have been billed twice and my order is delayed "
+    },
+    {
+      "complaint_id": "C-120028",
+      "complaint_text": "my package is  TWO weeks late!!"
+    },
+    {
+      "complaint_id": "C-120032",
+      "complaint_text": "i want to update the   delivery address"
+    },
+    {
+      "complaint_id": "C-120034",
+      "complaint_text": "An unknown charge appears on my statement"
+    },
+    {
+      "complaint_id": "C-120035",
+      "complaint_text": "The item delivered was the wrong size"
+    },
+    {
+      "complaint_id": "C-120036",
+      "complaint_text": "Please update my email address"
+    },
+    {
+      "complaint_id": "C-120037",
+      "complaint_text": "My replacement order has not arrived. The update says delivered, but that was the FIRST order."
+    },
+    {
+      "complaint_id": "C-120043",
+      "complaint_text": "The delivered headphones have no sound. tried the reset twice, still nothing."
+    },
+    {
+      "complaint_id": "C-120044",
+      "complaint_text": "I cannot download  the latest invoice..."
+    },
+    {
+      "complaint_id": "C-120046",
+      "complaint_text": "The estimated delivery date was not met"
+    },
+    {
+      "complaint_id": "C-120047",
+      "complaint_text": "The coupon expired before I could use it"
+    },
+    {
+      "complaint_id": "C-120049",
+      "complaint_text": "I need help changing the card on my saved account"
+    },
+    {
+      "complaint_id": "C-120053",
+      "complaint_text": "The packaging arrived wet and the contents are damaged"
+    },
+    {
+      "complaint_id": "C-120056",
+      "complaint_text": "My order is marked DELIVERED but it was NOT received!"
+    },
+    {
+      "complaint_id": "C-120057",
+      "complaint_text": "I need a VAT invoice for a recent purchase"
+    },
+    {
+      "complaint_id": "C-120059",
+      "complaint_text": "My return label has expired before I could use it"
+    },
+    {
+      "complaint_id": "C-120061",
+      "complaint_text": "I did NOT authorize a purchase from my account!!"
+    },
+    {
+      "complaint_id": "C-120062",
+      "complaint_text": "The customer service agent provided incorrect delivery information"
+    },
+    {
+      "complaint_id": "C-120066",
+      "complaint_text": "I am waiting for an order split into several shipments"
+    },
+    {
+      "complaint_id": "C-120071",
+      "complaint_text": "The shipping insurance was charged twice"
+    },
+    {
+      "complaint_id": "C-120074",
+      "complaint_text": "please change the name  shown on my account"
+    },
+    {
+      "complaint_id": "C-120079",
+      "complaint_text": "The product has stopped working after two weeks"
+    },
+    {
+      "complaint_id": "C-120084",
+      "complaint_text": "Please merge the duplicate entries in my account"
+    },
+    {
+      "complaint_id": "C-120087",
+      "complaint_text": "I need to update my two factor authentication method"
+    },
+    {
+      "complaint_id": "C-120090",
+      "complaint_text": "The replacement item is missing a power adapter!! They sent another cable instead."
+    },
+    {
+      "complaint_id": "C-120092",
+      "complaint_text": "The tracking page says the parcel is in another city"
+    },
+    {
+      "complaint_id": "C-120096",
+      "complaint_text": "I need help linking my store account to a payment wallet"
+    },
+    {
+      "complaint_id": "C-120098",
+      "complaint_text": "Please disable the account recovery notifications"
+    },
+    {
+      "complaint_id": "C-120101",
+      "complaint_text": "I want to change my communication language preference"
+    },
+    {
+      "complaint_id": "C-120104",
+      "complaint_text": "My parcel was left at the wrong address"
+    },
+    {
+      "complaint_id": "C-120109",
+      "complaint_text": "i cannot  remove a linked device from my account. it said \"removed\" but its back again..."
+    }
+  ]
+}

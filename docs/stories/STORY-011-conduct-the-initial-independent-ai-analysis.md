@@ -13,7 +13,7 @@ So that I can evaluate an independent structured analysis.
 ## Classification
 
 - HITL · Part 2 · 20 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED · 2026-12-28 · [Baseline v1](../AI_WORKFLOW.md) and [checks](../VALIDATION.md)
 
 ## Assessment References
 
@@ -52,9 +52,9 @@ Distinguish Python JSON structure from model compliance and independent inferenc
 
 ## Acceptance Criteria
 
-- [ ] Every ID and text is inspected against originals. Sensitive text stops sharing until corrected and regenerated.
-- [ ] A fresh conversation receives only the inspected prompt and input. Save the complete response even if malformed.
-- [ ] Preserve failures unchanged. Unchanged retries receive fresh IDs and changed instructions receive new versions.
+- [x] Every ID and text is inspected against originals. Sensitive text stops sharing until corrected and regenerated.
+- [x] A fresh conversation receives only the inspected prompt and input. Save the complete response even if malformed.
+- [x] Preserve failures unchanged. Unchanged retries receive fresh IDs and changed instructions receive new versions. No retries were reported.
 
 ## Testing and Verification
 

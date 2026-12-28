@@ -29,10 +29,14 @@ After the records, `prepare` displays [complaint statistics](customer_support/co
 
 Both CSV exports omit email addresses and phone numbers. All three files are prepared before replacement. If a write fails, the command exits with code 1 and lists refreshed and unchanged files. Correct the write issue and rerun `prepare`.
 
+## Obtain an independent analysis
+
+Follow the [manual AI workflow](docs/AI_WORKFLOW.md) to inspect the baseline prompt and input, submit them in a fresh conversation and preserve the exact reply. The application runs offline.
+
 ## Compare a saved Stage 1 attempt
 
 Run `python main.py compare --stage1 v1` once `ai/stage_1/v1/` contains the exact `prompt.md`, `input.json` and `response.txt`. Substitute the exact retry ID when applicable. The command rebuilds both sources and checks the snapshot, response structure, labels and ID coverage before refreshing files. Missing or stale evidence leaves prior files unchanged.
 
 The [comparison](customer_support/comparison.py) displays six pairwise agreement percentages for category and priority. Under `outputs/`, inspect `classification_comparison.csv` for all labels and quotation warnings, `discrepancies.csv` for disagreements and evidence, and `agreement_summary.csv` for counts and percentages. Preserve each attempt’s metrics and observations before rerunning. Check agreements too. The sample contains intentional inconsistencies and agreement cannot establish accuracy.
 
-Inspect `ai/stage_2/current_input.json` before sharing. It contains complaint IDs, original text, resolution flags, rule-based Python predictions and counts. Changing Stage 1 predictions alone leaves this input unchanged. Genuine AI analysis and participant review are pending. See [validation notes](docs/VALIDATION.md) and the [technical specification](docs/SPEC.md).
+Inspect `ai/stage_2/current_input.json` before sharing. It contains complaint IDs, original text, resolution flags, rule-based Python predictions and counts. Changing Stage 1 predictions alone leaves this input unchanged. The [Stage 1 baseline](ai/stage_1/v1/) is archived and awaits comparison and participant review. See [validation notes](docs/VALIDATION.md) and the [technical specification](docs/SPEC.md).

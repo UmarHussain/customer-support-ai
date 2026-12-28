@@ -1,0 +1,4 @@
+# Preserve the exact line endings of the Stage 1 baseline evidence.
+ai/stage_1/v1/prompt.md -text
+ai/stage_1/v1/input.json -text
+ai/stage_1/v1/response.txt -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab

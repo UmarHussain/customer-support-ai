@@ -1,5 +1,13 @@
 # Validation
 
+## Baseline preparation — 2026-12-28
+
+Python 3.14.4 passed 8 focused preparation tests and all 38 discovery tests. `python main.py prepare` succeeded without eligibility warnings. The 29 represented customers have 32 complaints spanning seven original categories, three channels, ratings 1–5 and both resolution states. Original priorities (10 HIGH, 13 MODERATE, 9 LOW) showed no severe imbalance. Two provisional Python priorities remain for later review.
+
+The [v1 snapshot](../ai/stage_1/v1/input.json) matched the working JSON byte for byte. Its parsed content matched all original ID and text pairs in ID order, including whitespace, with no extra fields. Inspection found repeated issues, mixed requests and ambiguous wording. No embedded identities, contact details, order identifiers, amounts or credentials were apparent. The [prompt](../ai/stage_1/v1/prompt.md) contains no example answers or classification rules specific to Python.
+
+The participant confirmed inspection and a fresh ChatGPT conversation using GPT-6.3 Astra with Medium reasoning for independent baseline `v1` on 2026-12-28. The participant saved the [raw response](../ai/stage_1/v1/response.txt) unchanged (23,783 bytes). No retries were reported. Git preserves the three files' original line endings. All 6 focused Stage 1 fixture tests and all 38 discovery tests passed after capture. These tests do not validate the genuine findings. Comparison and contextual checks remain pending.
+
 ## Comparison exports
 
 Python 3.14.4 passed 3 focused tests in `tests/test_compare.py` and all 38 discovery tests. Starting without exports, synthetic `v1` matched Python on one of two categories and both priorities (50.00% and 100.00%). All six console and CSV metrics matched expected order and precision. Checks covered ordered 10/18/5 headers, multiline quotations, warnings on agreement, sample warnings and a header-only discrepancy file for `v1_retry_1`.
