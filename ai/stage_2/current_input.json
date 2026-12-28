@@ -1,0 +1,247 @@
+{
+  "statistics": {
+    "total_complaints": 32,
+    "resolved_count": 13,
+    "unresolved_count": 19,
+    "category_counts": {
+      "OTHER": 11,
+      "DELIVERY": 6,
+      "ACCOUNT": 5,
+      "PAYMENT": 5,
+      "PRODUCT_DEFECT": 3,
+      "CUSTOMER_SERVICE": 1,
+      "RETURN_REFUND": 1
+    },
+    "priority_counts": {
+      "HIGH": 5,
+      "MODERATE": 17,
+      "LOW": 10
+    }
+  },
+  "complaints": [
+    {
+      "complaint_id": "C-120025",
+      "complaint_text": "My order has been billed twice",
+      "python_category": "PAYMENT",
+      "python_priority": "HIGH",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120026",
+      "complaint_text": "I have been billed twice and my order is delayed ",
+      "python_category": "PAYMENT",
+      "python_priority": "HIGH",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120028",
+      "complaint_text": "my package is  TWO weeks late!!",
+      "python_category": "DELIVERY",
+      "python_priority": "MODERATE",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120032",
+      "complaint_text": "i want to update the   delivery address",
+      "python_category": "DELIVERY",
+      "python_priority": "LOW",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120034",
+      "complaint_text": "An unknown charge appears on my statement",
+      "python_category": "PAYMENT",
+      "python_priority": "HIGH",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120035",
+      "complaint_text": "The item delivered was the wrong size",
+      "python_category": "OTHER",
+      "python_priority": "MODERATE",
+      "is_resolved": true
+    },
+    {
+      "complaint_id": "C-120036",
+      "complaint_text": "Please update my email address",
+      "python_category": "ACCOUNT",
+      "python_priority": "LOW",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120037",
+      "complaint_text": "My replacement order has not arrived. The update says delivered, but that was the FIRST order.",
+      "python_category": "DELIVERY",
+      "python_priority": "MODERATE",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120043",
+      "complaint_text": "The delivered headphones have no sound. tried the reset twice, still nothing.",
+      "python_category": "PRODUCT_DEFECT",
+      "python_priority": "MODERATE",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120044",
+      "complaint_text": "I cannot download  the latest invoice...",
+      "python_category": "OTHER",
+      "python_priority": "MODERATE",
+      "is_resolved": true
+    },
+    {
+      "complaint_id": "C-120046",
+      "complaint_text": "The estimated delivery date was not met",
+      "python_category": "DELIVERY",
+      "python_priority": "MODERATE",
+      "is_resolved": true
+    },
+    {
+      "complaint_id": "C-120047",
+      "complaint_text": "The coupon expired before I could use it",
+      "python_category": "OTHER",
+      "python_priority": "MODERATE",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120049",
+      "complaint_text": "I need help changing the card on my saved account",
+      "python_category": "OTHER",
+      "python_priority": "LOW",
+      "is_resolved": true
+    },
+    {
+      "complaint_id": "C-120053",
+      "complaint_text": "The packaging arrived wet and the contents are damaged",
+      "python_category": "PRODUCT_DEFECT",
+      "python_priority": "MODERATE",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120056",
+      "complaint_text": "My order is marked DELIVERED but it was NOT received!",
+      "python_category": "DELIVERY",
+      "python_priority": "MODERATE",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120057",
+      "complaint_text": "I need a VAT invoice for a recent purchase",
+      "python_category": "OTHER",
+      "python_priority": "LOW",
+      "is_resolved": true
+    },
+    {
+      "complaint_id": "C-120059",
+      "complaint_text": "My return label has expired before I could use it",
+      "python_category": "RETURN_REFUND",
+      "python_priority": "MODERATE",
+      "is_resolved": true
+    },
+    {
+      "complaint_id": "C-120061",
+      "complaint_text": "I did NOT authorize a purchase from my account!!",
+      "python_category": "PAYMENT",
+      "python_priority": "HIGH",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120062",
+      "complaint_text": "The customer service agent provided incorrect delivery information",
+      "python_category": "CUSTOMER_SERVICE",
+      "python_priority": "MODERATE",
+      "is_resolved": true
+    },
+    {
+      "complaint_id": "C-120066",
+      "complaint_text": "I am waiting for an order split into several shipments",
+      "python_category": "OTHER",
+      "python_priority": "MODERATE",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120071",
+      "complaint_text": "The shipping insurance was charged twice",
+      "python_category": "PAYMENT",
+      "python_priority": "HIGH",
+      "is_resolved": true
+    },
+    {
+      "complaint_id": "C-120074",
+      "complaint_text": "please change the name  shown on my account",
+      "python_category": "OTHER",
+      "python_priority": "LOW",
+      "is_resolved": true
+    },
+    {
+      "complaint_id": "C-120079",
+      "complaint_text": "The product has stopped working after two weeks",
+      "python_category": "PRODUCT_DEFECT",
+      "python_priority": "MODERATE",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120084",
+      "complaint_text": "Please merge the duplicate entries in my account",
+      "python_category": "OTHER",
+      "python_priority": "LOW",
+      "is_resolved": true
+    },
+    {
+      "complaint_id": "C-120087",
+      "complaint_text": "I need to update my two factor authentication method",
+      "python_category": "ACCOUNT",
+      "python_priority": "LOW",
+      "is_resolved": true
+    },
+    {
+      "complaint_id": "C-120090",
+      "complaint_text": "The replacement item is missing a power adapter!! They sent another cable instead.",
+      "python_category": "OTHER",
+      "python_priority": "MODERATE",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120092",
+      "complaint_text": "The tracking page says the parcel is in another city",
+      "python_category": "OTHER",
+      "python_priority": "MODERATE",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120096",
+      "complaint_text": "I need help linking my store account to a payment wallet",
+      "python_category": "ACCOUNT",
+      "python_priority": "LOW",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120098",
+      "complaint_text": "Please disable the account recovery notifications",
+      "python_category": "ACCOUNT",
+      "python_priority": "LOW",
+      "is_resolved": true
+    },
+    {
+      "complaint_id": "C-120101",
+      "complaint_text": "I want to change my communication language preference",
+      "python_category": "OTHER",
+      "python_priority": "LOW",
+      "is_resolved": true
+    },
+    {
+      "complaint_id": "C-120104",
+      "complaint_text": "My parcel was left at the wrong address",
+      "python_category": "DELIVERY",
+      "python_priority": "MODERATE",
+      "is_resolved": false
+    },
+    {
+      "complaint_id": "C-120109",
+      "complaint_text": "i cannot  remove a linked device from my account. it said \"removed\" but its back again...",
+      "python_category": "ACCOUNT",
+      "python_priority": "MODERATE",
+      "is_resolved": false
+    }
+  ]
+}

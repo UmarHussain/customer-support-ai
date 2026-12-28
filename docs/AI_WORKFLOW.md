@@ -10,4 +10,10 @@ Stage 1 asks for an independent interpretation, supporting quotations, likely cu
 
 Python controls which fields it exports. A model can still omit IDs, misquote text or infer an unsupported outcome. Automated checks precede human review against the originals. Keep all replies unsent.
 
-On 2026-12-28 the participant inspected both files and used a fresh ChatGPT conversation with GPT-6.3 Astra and Medium reasoning for the independent baseline (`v1`). The participant saved the [complete response](../ai/stage_1/v1/response.txt) unchanged. No retries were reported. The findings await automated comparison and contextual review.
+On 2026-12-28 the participant inspected both files and used a fresh ChatGPT conversation with GPT-6.3 Astra and Medium reasoning for the independent baseline (`v1`). The participant saved the [complete response](../ai/stage_1/v1/response.txt) unchanged. No retries were reported.
+
+## Check the baseline
+
+Run `python main.py compare --stage1 v1` before reviewing the content. If structural validation fails, record the failure and wait for a valid replacement. For each ID, read the [original wording](../data/complaints.csv) and assess the active request and impact at the time. Check both labels and excerpts, the summary, the inferred expectation and the draft reply, even on full agreement. Separate differences in judgment from unsupported claims. Check whether the reply offers a practical next step without assuming a policy, promising an outcome or requesting sensitive information. Preserve the [version-specific findings](VALIDATION.md) before another comparison replaces the exports.
+
+The participant reviewed all 32 v1 results individually. All 64 excerpts matched literally, yet one summary inferred a fulfillment error without knowing the size ordered. Of 13 flagged drafts, 11 omitted an ownership check. The main refinement target is to make sensitive actions conditional on verification and avoid promising unconfirmed services. The [audit](VALIDATION.md) also records differences in urgency judgments. No instructions or rules changed during evaluation.

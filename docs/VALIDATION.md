@@ -1,12 +1,124 @@
 # Validation
 
+## Stage 1 baseline audit — 2026-12-28
+
+Before contextual review, Python 3.14.4 passed 13 focused tests (`tests.test_ai_stage1`, `tests.test_comparison`, `tests.test_compare`) and all 38 discovery tests. Fixtures exercised structural rejection and quotation warnings. Then `python main.py compare --stage1 v1` passed on the [saved attempt](../ai/stage_1/v1/). There were no structural failures or retries for this baseline.
+
+An independent check matched the snapshot to all 32 [original complaints](../data/complaints.csv) in order, with one result per ID. All 32 category and 32 priority excerpts were nonempty, verbatim substrings. Both dimensions had zero empty and zero unmatched quotation warnings. A literal match alone cannot establish that the excerpt supports the interpretation.
+
+### Agreement on v1
+
+Recounting equal labels across all 32 complaints reproduced the six console and CSV percentages. Each complaint counts once per measure, including repeat customers and provisional priorities. Agreement measures consistency between two sources. It cannot establish accuracy.
+
+| Pair | Category | Priority |
+|---|---:|---:|
+| Python and AI | 26/32 (81.25%) | 25/32 (78.12%) |
+| Python and original | 19/32 (59.38%) | 17/32 (53.12%) |
+| AI and original | 24/32 (75.00%) | 15/32 (46.88%) |
+
+All three sources agreed on 19 categories and 13 priorities. Of 13 category differences, the original alone differed in 7, Python alone in 5 and all three differed in 1. Of 19 priority differences, the original alone differed in 12, Python alone in 2, AI alone in 4 and all three differed in 1. Eight records differed on both dimensions, giving 24 distinct discrepancy rows and 8 full agreements.
+
+The comparison rows matched the original labels, processed Python predictions and raw AI labels by ID. Discrepancy membership, wording and excerpts reconciled. The Stage 2 working input matched the permitted source and Python fields and counts (13 resolved, 19 unresolved). No Stage 2 submission was made.
+
+After review, the same 13 focused and 38 discovery tests passed. Repeating `python main.py compare --stage1 v1` reproduced all three CSVs and the Stage 2 working input byte for byte. Both source CSVs, the Stage 1 working input and the three archived v1 files remained unchanged. Each source ID had exactly one participant decision.
+
+### Contextual review of v1
+
+**Participant decisions (32 of 32 reviewed)**
+
+The participant compared each result with the original complaint, including both labels, both excerpts, the summary, inferred expectation and draft. The review flagged 1 category, 8 priorities, 1 summary and 13 drafts across 22 complaints. C-120090 accounts for both a category and a priority flag. The participant accepted 19 drafts for this evaluation. No reply was selected for reporting or sent.
+
+All eight priority flags reflect the participant’s preference for HIGH where v1 assigned MODERATE. These judgments concern escalation. They do not establish the amount of any loss or prove critical disruption. The three separate source concerns were the deliberate LOW in C-120025, the ambiguous resolution in C-120035 and the unrelated resolution in C-120049. The original records and all comparison labels remain unchanged.
+
+**Full agreements**
+
+All eight full agreements were reviewed. The participant accepted all eight analyses and flagged four drafts.
+
+- C-120034 — Accepted the classifications and analysis. Flagged `suggested_response` because staff cannot promise prioritization or assume a secure support process exists.
+- C-120036 — Accepted the classifications and analysis. Flagged `suggested_response` because it assumes secure account settings exist and should mention verifying account ownership before changing the email address.
+- C-120043 — Accepted the classifications, analysis and draft. The reply acknowledges both failed resets and offers to review repair or replacement options without promising either.
+- C-120046 — Accepted the classifications, analysis and draft. The missed delivery date requires follow-up, supporting MODERATE despite Python’s provisional priority. The reply promises neither compensation nor a new delivery date.
+- C-120059 — Accepted the classifications, analysis and draft. The expired label blocks the return using that label. The reply offers to check for a replacement without guaranteeing one.
+- C-120061 — Accepted the classifications and analysis. As in C-120034, flagged `suggested_response` because staff cannot promise prioritization or assume a secure support process exists.
+- C-120062 — Accepted the classifications, analysis and draft. The customer reported incorrect information from a service agent. The reply offers to verify shipment status without promising an outcome.
+- C-120098 — Accepted the classifications and analysis. Flagged `suggested_response` because it should mention verifying account ownership and explaining the security implications before disabling recovery notifications.
+
+**Disagreements on both category and priority**
+
+- C-120026 — Preferred PAYMENT and HIGH, agreeing with Python. The participant gave duplicate billing precedence over the delivery delay because of its financial impact and flagged the AI’s MODERATE priority. The amount is unspecified. Accepted the draft because it addresses both issues without promising an outcome.
+- C-120044 — Accepted OTHER and MODERATE, agreeing with Python and AI. The customer reports a blocked invoice download without a payment failure. Accepted the analysis and draft because the reply checks for an alternative without guaranteeing one.
+- C-120049 — Accepted ACCOUNT, LOW and the AI analysis. Flagged `suggested_response` for assuming secure payment settings exist and omitting account ownership verification. Separately flagged the original resolution as inconsistent. “Delivery method updated” does not address the request to change a saved payment card.
+- C-120053 — Accepted PRODUCT_DEFECT, MODERATE and the AI analysis. The customer reported damage without requesting a refund or indicating a safety risk. Accepted the draft because it offers to review options without promising a replacement.
+- C-120066 — Accepted DELIVERY, LOW and the AI analysis. The customer reported neither a delay nor a missing shipment. Accepted the draft because it offers to check tracking without promising a delivery date.
+- C-120090 — Preferred PRODUCT_DEFECT and HIGH. Flagged the AI’s OTHER category and MODERATE priority because the missing adapter made the replacement incomplete, compounding the original problem. The complaint does not specify why the first item was replaced or the extent of disruption. Accepted the remaining analysis and draft.
+- C-120092 — Accepted DELIVERY, LOW and the AI analysis. The parcel could be in normal transit, with no confirmed delay or routing error. Accepted the draft because it offers to check tracking without assuming what happened.
+- C-120096 — Accepted ACCOUNT, LOW and the AI analysis. As in C-120049, flagged `suggested_response` for assuming a secure setup process exists and omitting account ownership verification.
+
+**Impact and escalation**
+
+- C-120025 — Preferred HIGH because duplicate billing poses a financial concern, consistent with C-120026. Flagged both the AI’s MODERATE priority and the original LOW priority. Accepted the remaining analysis and draft.
+- C-120028 — Preferred HIGH and flagged the AI’s MODERATE priority because the participant judged the two-week delay sufficient to warrant escalation. Accepted the remaining analysis and draft.
+- C-120037 — Preferred HIGH and flagged the AI’s MODERATE priority. As in C-120090, the participant judged a further problem with a replacement sufficient to warrant escalation. Accepted the remaining analysis and draft.
+- C-120056 — Preferred HIGH and flagged the AI’s MODERATE priority because the delivery status conflicts with the customer’s report of non-receipt. Accepted the remaining analysis and draft.
+- C-120071 — Preferred HIGH and flagged the AI’s MODERATE priority. As in C-120025 and C-120026, the participant judged duplicate billing a financial concern warranting escalation regardless of the type of charge. Accepted the remaining analysis and draft.
+- C-120079 — Accepted MODERATE, the AI analysis and the draft. As in C-120043, the customer reported a malfunction without identifying a safety risk or critical disruption.
+- C-120104 — Preferred HIGH and flagged the AI’s MODERATE priority. As in C-120056, the participant judged the risk of parcel loss sufficient to warrant escalation. The customer reported delivery to the wrong address. Accepted the remaining analysis and draft.
+- C-120109 — Accepted HIGH and the AI analysis because the device reappearing poses a potential security risk. Flagged `suggested_response` for promising prioritization, assuming a secure support process exists, overstating a single reported recurrence as “keeps reappearing” and omitting account ownership verification.
+
+**Routine requests and category boundaries**
+
+- C-120032 — Accepted LOW and the AI analysis. Flagged `suggested_response` for omitting order ownership verification before changing the delivery address.
+- C-120035 — Accepted OTHER and MODERATE. Flagged `issue_summary` for assuming a fulfillment error when the ordered size is unknown. Accepted the remaining analysis and draft. Flagged the original resolution “send smaller size” as ambiguous because it does not establish whether a replacement was sent.
+- C-120047 — Accepted LOW and the AI analysis because the expired coupon was a minor inconvenience. Accepted the draft because it offers to check alternatives without promising a discount or extension.
+- C-120057 — Accepted OTHER, LOW and the AI analysis. Flagged `suggested_response` for omitting purchase ownership verification before releasing the VAT invoice.
+- C-120074 — Accepted ACCOUNT, LOW and the AI analysis. As in C-120036, flagged `suggested_response` for assuming account settings exist and omitting account ownership verification.
+- C-120084 — Accepted ACCOUNT, LOW and the AI analysis. Flagged `suggested_response` because it omits two checks before merging records. Staff should verify account ownership and confirm which entries are duplicates.
+- C-120087 — Accepted LOW and the AI analysis. Flagged `suggested_response` for assuming secure account settings exist and omitting account ownership verification before changing the authentication method.
+- C-120101 — Accepted ACCOUNT, LOW and the AI analysis. Flagged `suggested_response` for assuming language settings exist and omitting account ownership verification.
+
+### Interpreting the v1 discrepancies
+
+The explanations below compare the [raw response](../ai/stage_1/v1/response.txt) with the original wording at the time of contact. IDs below omit the common `C-120` prefix. Later resolutions do not determine the initial impact.
+
+**Possible reasons for the 13 category differences**
+
+| IDs | Evidence and interpretation |
+|---|---|
+| 026 | Both billing and delay are active. The reference favors delivery. Python breaks the phrase tie in favor of payment. AI mentions both, but the lack of a stated preference does not explain why payment should come first. |
+| 035, 053, 090 | The references anticipate a return. No customer explicitly asks for one. Python and AI identify damaged contents in 053. Both use OTHER for wrong size and the missing adapter, where Python lacks the exact phrases. Incomplete product is another plausible reading of 090. |
+| 044, 057 | The references connect invoices with payment. Neither text describes a transaction failure or incorrect charge. Both classifiers use OTHER. |
+| 049, 096 | The references emphasize the payment method. AI reads both as account maintenance. Python recognizes wallet linking but lacks the saved-card phrase, producing OTHER in 049, where all three labels differ. |
+| 066, 092 | Split shipments and a tracking location support DELIVERY. Python misses both phrasings and falls back to OTHER. Neither complaint establishes a late or lost parcel. |
+| 074, 084, 101 | Python lacks matches for display name, duplicate entries and language preference. AI and the reference favor ACCOUNT. Only the first two explicitly mention an account. |
+
+**Possible reasons for the 19 priority differences**
+
+| IDs | Evidence and interpretation |
+|---|---|
+| 025, 026, 071 | Python treats duplicate billing as HIGH. AI uses MODERATE throughout. The texts give no scale of financial harm. Original labels span LOW, MODERATE and HIGH, including the deliberate LOW in 025. |
+| 028, 037, 053, 056, 079, 090, 104 | Original HIGH may reflect the delay, failed replacement, damage, missing item, malfunction or misdelivery. Python and AI identify active problems at MODERATE. Critical disruption, serious loss or danger is unstated. |
+| 032, 049, 087, 096 | Original MODERATE may reflect the need for intervention. Python and AI read the address, card, authentication and wallet requests as routine LOW assistance without an active failure. |
+| 044, 047 | Python treats a blocked download and expiry as MODERATE. AI distinguishes inability to obtain an invoice (MODERATE, original LOW) from a missed coupon opportunity (LOW, matching the reference). |
+| 066, 092 | Python uses MODERATE for “waiting for” and provisionally for 092 without an impact match. The references also use MODERATE. AI infers LOW status inquiries. The excerpts do not establish urgency or rule out a problem. |
+| 109 | AI treats failed device removal as a HIGH security concern. Python matches “cannot remove” at MODERATE, agreeing with the original. A returning device warrants investigation but does not prove unauthorized access. |
+
+### Evidence and reply quality
+
+- 034 and 061 distinguish an unfamiliar charge from a purchase the customer denies authorizing. Neither proves fraud. In 036 and 098, a request to change contact information or notifications gives no evidence of a breach. The 098 draft offers to check what can be adjusted.
+- 043 retains both failed resets. In 046 the missed estimate supports investigation even though Python found no impact phrase and used provisional MODERATE. In 059 the expired label obstructs the return. In 062 incorrect advice does not establish a delivery failure.
+- All 32 expectations use “likely”. The customer never explicitly asks for an exchange in 035 or an alternative promotion in 047. Both are plausible inferences. The 035 summary calls this a fulfillment discrepancy, but the complaint alone cannot show whether the wrong size was ordered or supplied.
+- The drafts acknowledge each issue and offer a next step. No fixed deadlines, guaranteed compensation, claims of completed staff actions or requests for credentials or financial details were apparent. The participant flagged “can prioritize” in 034, 061 and 109 as an unsupported commitment. In 109 “keeps reappearing” implies repetition beyond the single return described.
+- The participant wanted explicit ownership checks in 11 of the 13 flagged drafts. This included changes to account or order details and access to an invoice. A LOW priority can still call for identity checks. Four of eight full agreements had a flagged draft, so reviewing discrepancies alone would have missed them.
+
+**Refinement targets.** Focus on conditional next steps, ownership checks and avoiding unsupported promises or assumptions about available settings. Keep reports separate from inferred causes, preserve uncertainty about repeated events and explain escalation judgments using stated impact. The three duplicate charges illustrate a consistent gap between the participant’s assessment and v1. The original prompt, classifications and rules remain fixed for this benchmark.
+
 ## Baseline preparation — 2026-12-28
 
 Python 3.14.4 passed 8 focused preparation tests and all 38 discovery tests. `python main.py prepare` succeeded without eligibility warnings. The 29 represented customers have 32 complaints spanning seven original categories, three channels, ratings 1–5 and both resolution states. Original priorities (10 HIGH, 13 MODERATE, 9 LOW) showed no severe imbalance. Two provisional Python priorities remain for later review.
 
 The [v1 snapshot](../ai/stage_1/v1/input.json) matched the working JSON byte for byte. Its parsed content matched all original ID and text pairs in ID order, including whitespace, with no extra fields. Inspection found repeated issues, mixed requests and ambiguous wording. No embedded identities, contact details, order identifiers, amounts or credentials were apparent. The [prompt](../ai/stage_1/v1/prompt.md) contains no example answers or classification rules specific to Python.
 
-The participant confirmed inspection and a fresh ChatGPT conversation using GPT-6.3 Astra with Medium reasoning for independent baseline `v1` on 2026-12-28. The participant saved the [raw response](../ai/stage_1/v1/response.txt) unchanged (23,783 bytes). No retries were reported. Git preserves the three files' original line endings. All 6 focused Stage 1 fixture tests and all 38 discovery tests passed after capture. These tests do not validate the genuine findings. Comparison and contextual checks remain pending.
+The participant confirmed inspection and a fresh ChatGPT conversation using GPT-6.3 Astra with Medium reasoning for independent baseline `v1` on 2026-12-28. The participant saved the [raw response](../ai/stage_1/v1/response.txt) unchanged (23,783 bytes). No retries were reported. Git preserves the three files' original line endings. All 6 focused Stage 1 fixture tests and all 38 discovery tests passed after capture. These tests do not validate the genuine findings. See the baseline audit above for the subsequent comparison.
 
 ## Comparison exports
 

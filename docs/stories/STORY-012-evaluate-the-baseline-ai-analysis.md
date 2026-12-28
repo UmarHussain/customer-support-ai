@@ -13,7 +13,7 @@ So that I can identify evidence-based refinement goals.
 ## Classification
 
 - HITL · Part 2 · 35 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED · 2026-12-28 · [v1 benchmark and participant decisions](../VALIDATION.md). All 32 IDs reviewed. Passed 13 focused and 38 total tests.
 
 ## Assessment References
 
@@ -52,9 +52,9 @@ Interpret Python agreement denominators and detect plausible but unsupported AI 
 
 ## Acceptance Criteria
 
-- [ ] Structural failures stop contextual checks and remain recorded until replacement passes.
-- [ ] Every ID including agreements has been checked. Explain discrepancies, quotation warnings and unsupported or unsafe drafts.
-- [ ] Preserve date, ID, coverage, six metrics, discrepancy and warning counts, contextual observations and reply quality before another comparison.
+- [x] Structural failures stop contextual checks and remain recorded until replacement passes. The saved v1 passed without a replacement.
+- [x] Every ID including agreements has been checked. Explain discrepancies, quotation warnings and unsupported or unsafe drafts.
+- [x] Preserve date, ID, coverage, six metrics, discrepancy and warning counts, contextual observations and reply quality before another comparison.
 
 ## Testing and Verification
 
