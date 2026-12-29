@@ -1,0 +1,374 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISS001",
+      "issue": "Duplicate billing",
+      "category": "PAYMENT",
+      "description": "Three customers reported being charged twice. Two reports concern order billing, while one specifically concerns shipping insurance. One customer also reported a delayed order.",
+      "supporting_complaint_ids": [
+        "C-120025",
+        "C-120026",
+        "C-120071"
+      ],
+      "customer_expectation": "Customers likely expect duplicate charges to be investigated and any confirmed excess payment to be corrected.",
+      "potential_business_impact": "Duplicate billing could lead to payment disputes, additional support workload and reduced customer trust."
+    },
+    {
+      "issue_id": "ISS002",
+      "issue": "Delivery delays",
+      "category": "DELIVERY",
+      "description": "Two customers reported deliveries missing their expected dates. One described a package as two weeks late, while the other reported that the estimated delivery date was missed.",
+      "supporting_complaint_ids": [
+        "C-120028",
+        "C-120046"
+      ],
+      "customer_expectation": "Customers likely expect accurate delivery estimates, timely updates about delays and assistance locating overdue shipments.",
+      "potential_business_impact": "Delivery delays could increase cancellation requests, repeat enquiries and customer dissatisfaction."
+    },
+    {
+      "issue_id": "ISS003",
+      "issue": "Delivery address change",
+      "category": "DELIVERY",
+      "description": "One customer requested an update to the delivery address. The shipment stage was not specified.",
+      "supporting_complaint_ids": [
+        "C-120032"
+      ],
+      "customer_expectation": "The customer likely expects assistance changing the delivery address or clarification of available options.",
+      "potential_business_impact": "Difficulty updating an address could result in misdelivery, additional shipping costs or customer frustration."
+    },
+    {
+      "issue_id": "ISS004",
+      "issue": "Unrecognized charges and disputed purchase authorization",
+      "category": "PAYMENT",
+      "description": "Two customers raised concerns about transactions. One reported an unknown statement charge, while the other explicitly denied authorizing a purchase from their account. The unknown charge alone does not establish unauthorized activity.",
+      "supporting_complaint_ids": [
+        "C-120034",
+        "C-120061"
+      ],
+      "customer_expectation": "Customers likely expect prompt transaction clarification, investigation of disputed purchases and appropriate guidance on protecting their accounts.",
+      "potential_business_impact": "Unresolved transaction concerns could expose customers to financial loss and the business to payment disputes, security risks and reputational damage."
+    },
+    {
+      "issue_id": "ISS005",
+      "issue": "Incorrect item size received",
+      "category": "OTHER",
+      "description": "One customer reported receiving an item in the wrong size. The report does not establish whether the delivered size differed from the order or was unsuitable for the customer.",
+      "supporting_complaint_ids": [
+        "C-120035"
+      ],
+      "customer_expectation": "The customer likely expects assistance obtaining a suitable size or understanding available exchange options.",
+      "potential_business_impact": "Size discrepancies could increase exchange requests, handling costs and customer dissatisfaction."
+    },
+    {
+      "issue_id": "ISS006",
+      "issue": "Account profile information changes",
+      "category": "ACCOUNT",
+      "description": "Two customers requested changes to personal information associated with their accounts. One requested an email address update and the other requested a change to the displayed name.",
+      "supporting_complaint_ids": [
+        "C-120036",
+        "C-120074"
+      ],
+      "customer_expectation": "Customers likely expect a straightforward and secure way to update their profile information and confirm the changes.",
+      "potential_business_impact": "Difficulty maintaining accurate profile information could increase routine support enquiries and contribute to communication problems."
+    },
+    {
+      "issue_id": "ISS007",
+      "issue": "Missing orders despite delivery updates",
+      "category": "DELIVERY",
+      "description": "Two customers reported that expected orders had not arrived despite delivery information indicating completion. One explained that the delivered status referred to the original order rather than the missing replacement. The other reported that an order marked delivered had not been received.",
+      "supporting_complaint_ids": [
+        "C-120037",
+        "C-120056"
+      ],
+      "customer_expectation": "Customers likely expect support to verify the correct shipment, investigate nonreceipt and explain the available next steps.",
+      "potential_business_impact": "Discrepancies between delivery information and actual receipt could increase disputes, repeat contacts and replacement costs."
+    },
+    {
+      "issue_id": "ISS008",
+      "issue": "Products failing to function",
+      "category": "PRODUCT_DEFECT",
+      "description": "Two customers reported products that did not function as expected. One reported headphones with no sound despite two reset attempts. Another reported that an unspecified product stopped working after two weeks.",
+      "supporting_complaint_ids": [
+        "C-120043",
+        "C-120079"
+      ],
+      "customer_expectation": "Customers likely expect effective troubleshooting and appropriate repair, replacement or return guidance if the problem persists.",
+      "potential_business_impact": "Product malfunctions could increase technical support demand, return costs and dissatisfaction with product quality."
+    },
+    {
+      "issue_id": "ISS009",
+      "issue": "Invoice download failure",
+      "category": "OTHER",
+      "description": "One customer reported being unable to download the latest invoice. The reason for the failure was not provided.",
+      "supporting_complaint_ids": [
+        "C-120044"
+      ],
+      "customer_expectation": "The customer likely expects reliable access to the invoice or an alternative way to obtain it.",
+      "potential_business_impact": "Invoice access problems could increase administrative enquiries and inconvenience customers maintaining purchase records."
+    },
+    {
+      "issue_id": "ISS010",
+      "issue": "Coupon expired before use",
+      "category": "OTHER",
+      "description": "One customer reported that a coupon expired before they could use it. The report does not establish whether the expiration occurred earlier than advertised.",
+      "supporting_complaint_ids": [
+        "C-120047"
+      ],
+      "customer_expectation": "The customer may expect clarification of the expiration terms and information about any available alternatives.",
+      "potential_business_impact": "Unmet promotional expectations could discourage purchases and reduce confidence in future promotions."
+    },
+    {
+      "issue_id": "ISS011",
+      "issue": "Changing a saved payment card",
+      "category": "ACCOUNT",
+      "description": "One customer requested assistance changing the payment card saved on their account.",
+      "supporting_complaint_ids": [
+        "C-120049"
+      ],
+      "customer_expectation": "The customer likely expects clear guidance on securely updating the saved payment method.",
+      "potential_business_impact": "Difficulty updating payment methods could interrupt purchases and increase support enquiries."
+    },
+    {
+      "issue_id": "ISS012",
+      "issue": "Damaged contents received in wet packaging",
+      "category": "PRODUCT_DEFECT",
+      "description": "One customer reported that the packaging arrived wet and the contents were damaged. The report does not establish when or how the damage occurred.",
+      "supporting_complaint_ids": [
+        "C-120053"
+      ],
+      "customer_expectation": "The customer likely expects assistance addressing the damaged contents and clarification of available remedies.",
+      "potential_business_impact": "Damaged deliveries could generate replacement expenses, return requests and reduced confidence in product handling."
+    },
+    {
+      "issue_id": "ISS013",
+      "issue": "VAT invoice request",
+      "category": "OTHER",
+      "description": "One customer requested a VAT invoice for a recent purchase.",
+      "supporting_complaint_ids": [
+        "C-120057"
+      ],
+      "customer_expectation": "The customer likely expects guidance on obtaining the appropriate purchase documentation.",
+      "potential_business_impact": "Difficulty obtaining VAT documentation could inconvenience customers and increase administrative support demand."
+    },
+    {
+      "issue_id": "ISS014",
+      "issue": "Expired return label",
+      "category": "RETURN_REFUND",
+      "description": "One customer reported that a return label expired before it could be used.",
+      "supporting_complaint_ids": [
+        "C-120059"
+      ],
+      "customer_expectation": "The customer likely expects guidance on obtaining a usable return label or another available return method.",
+      "potential_business_impact": "Expired return labels could delay returns, generate additional enquiries and increase dissatisfaction."
+    },
+    {
+      "issue_id": "ISS015",
+      "issue": "Incorrect delivery information from a support agent",
+      "category": "CUSTOMER_SERVICE",
+      "description": "One customer reported receiving incorrect delivery information from a customer service agent. The specific information and circumstances were not described.",
+      "supporting_complaint_ids": [
+        "C-120062"
+      ],
+      "customer_expectation": "The customer likely expects accurate delivery information and correction of any misleading guidance.",
+      "potential_business_impact": "Incorrect support information could cause unnecessary follow-up contacts and reduce confidence in customer service."
+    },
+    {
+      "issue_id": "ISS016",
+      "issue": "Waiting for an order divided into multiple shipments",
+      "category": "DELIVERY",
+      "description": "One customer reported waiting for an order split across several shipments. The report does not establish whether any shipment was overdue or missing.",
+      "supporting_complaint_ids": [
+        "C-120066"
+      ],
+      "customer_expectation": "The customer may expect visibility into the status and anticipated arrival of each shipment.",
+      "potential_business_impact": "Uncertainty about split shipments could generate avoidable tracking enquiries and concern about incomplete orders."
+    },
+    {
+      "issue_id": "ISS017",
+      "issue": "Duplicate account entries",
+      "category": "ACCOUNT",
+      "description": "One customer requested that duplicate entries within their account be merged. The type of entries was not specified.",
+      "supporting_complaint_ids": [
+        "C-120084"
+      ],
+      "customer_expectation": "The customer likely expects duplicate information to be consolidated without losing valid account data.",
+      "potential_business_impact": "Duplicate entries could create customer confusion, inconsistent records and additional administrative work."
+    },
+    {
+      "issue_id": "ISS018",
+      "issue": "Changing the two-factor authentication method",
+      "category": "ACCOUNT",
+      "description": "One customer requested an update to their two-factor authentication method. No account lockout or unauthorized access was reported.",
+      "supporting_complaint_ids": [
+        "C-120087"
+      ],
+      "customer_expectation": "The customer likely expects a secure way to change authentication methods while retaining account access.",
+      "potential_business_impact": "Difficulty changing authentication methods could lead to access problems and increased account recovery enquiries."
+    },
+    {
+      "issue_id": "ISS019",
+      "issue": "Missing power adapter in a replacement order",
+      "category": "DELIVERY",
+      "description": "One customer reported that a replacement item was missing a power adapter and that another cable had been supplied instead.",
+      "supporting_complaint_ids": [
+        "C-120090"
+      ],
+      "customer_expectation": "The customer likely expects assistance obtaining the correct power adapter and completing the replacement.",
+      "potential_business_impact": "Incomplete replacements could increase fulfilment costs, repeat complaints and customer frustration."
+    },
+    {
+      "issue_id": "ISS020",
+      "issue": "Unexpected parcel location shown in tracking",
+      "category": "DELIVERY",
+      "description": "One customer reported that tracking showed their parcel in another city. The report does not establish whether this was an incorrect routing event or part of the expected journey.",
+      "supporting_complaint_ids": [
+        "C-120092"
+      ],
+      "customer_expectation": "The customer likely expects clarification of the parcel's location and whether delivery remains on schedule.",
+      "potential_business_impact": "Unexplained tracking locations could increase customer uncertainty and shipment enquiries."
+    },
+    {
+      "issue_id": "ISS021",
+      "issue": "Linking an account to a payment wallet",
+      "category": "ACCOUNT",
+      "description": "One customer requested assistance linking a store account to a payment wallet. No specific technical failure was reported.",
+      "supporting_complaint_ids": [
+        "C-120096"
+      ],
+      "customer_expectation": "The customer likely expects clear instructions for securely connecting a supported payment wallet.",
+      "potential_business_impact": "Difficulty connecting payment wallets could discourage purchases and increase support demand."
+    },
+    {
+      "issue_id": "ISS022",
+      "issue": "Disabling account recovery notifications",
+      "category": "ACCOUNT",
+      "description": "One customer requested that account recovery notifications be disabled. The reason for the request was not provided.",
+      "supporting_complaint_ids": [
+        "C-120098"
+      ],
+      "customer_expectation": "The customer likely expects clarification of which notifications can be controlled and the implications of changing those settings.",
+      "potential_business_impact": "Unclear notification controls could cause frustration, while disabling important alerts could reduce awareness of unexpected recovery activity."
+    },
+    {
+      "issue_id": "ISS023",
+      "issue": "Communication language preference change",
+      "category": "ACCOUNT",
+      "description": "One customer requested a change to their preferred communication language.",
+      "supporting_complaint_ids": [
+        "C-120101"
+      ],
+      "customer_expectation": "The customer likely expects future communications to use their preferred language where available.",
+      "potential_business_impact": "Language preference difficulties could contribute to misunderstandings, reduced engagement and additional support enquiries."
+    },
+    {
+      "issue_id": "ISS024",
+      "issue": "Parcel delivered to the wrong address",
+      "category": "DELIVERY",
+      "description": "One customer reported that their parcel was left at the wrong address. The circumstances of the reported misdelivery were not provided.",
+      "supporting_complaint_ids": [
+        "C-120104"
+      ],
+      "customer_expectation": "The customer likely expects the reported misdelivery to be investigated and assistance obtaining their parcel.",
+      "potential_business_impact": "Misdelivery could result in lost goods, replacement expenses, privacy concerns and reduced customer confidence."
+    },
+    {
+      "issue_id": "ISS025",
+      "issue": "Linked device reappearing after removal",
+      "category": "ACCOUNT",
+      "description": "One customer reported that a linked device reappeared after the account indicated it had been removed. The report does not establish whether the device retained access or whether unauthorized activity occurred.",
+      "supporting_complaint_ids": [
+        "C-120109"
+      ],
+      "customer_expectation": "The customer likely expects device removal to persist and confirmation that unwanted device access has ended.",
+      "potential_business_impact": "Unreliable device removal could create account security concerns, increase technical support demand and undermine trust in account controls."
+    }
+  ],
+  "recommendations": [
+    {
+      "recommendation_id": "REC001",
+      "issue_id": "ISS001",
+      "recommendation": "Introduce a standardized duplicate billing investigation process covering both order charges and additional charges such as shipping insurance.",
+      "rationale": "The reports concern duplicate charges across different billing components. Reviewing individual transaction records and charge types would help agents distinguish confirmed duplicates from other billing situations and identify the appropriate corrective action."
+    },
+    {
+      "recommendation_id": "REC002",
+      "issue_id": "ISS002",
+      "recommendation": "Establish proactive monitoring and customer communication for shipments that exceed their estimated delivery dates.",
+      "rationale": "Both customers reported missed delivery expectations. Identifying overdue shipments and communicating verified information could reduce uncertainty and the need for customers to initiate follow-up enquiries."
+    },
+    {
+      "recommendation_id": "REC003",
+      "issue_id": "ISS004",
+      "recommendation": "Create a transaction dispute procedure that distinguishes unrecognized charges from explicitly unauthorized purchases and provides appropriate escalation routes.",
+      "rationale": "The reports express different levels of certainty about transaction authorization. Separate investigation paths would help agents clarify unfamiliar charges while directing explicit authorization disputes to appropriate payment and security specialists."
+    },
+    {
+      "recommendation_id": "REC004",
+      "issue_id": "ISS006",
+      "recommendation": "Provide clear, secure guidance for updating account email addresses and displayed names, including confirmation of successful changes.",
+      "rationale": "Both customers requested routine profile changes. Accessible instructions and appropriate verification steps could make these changes easier while protecting account information."
+    },
+    {
+      "recommendation_id": "REC005",
+      "issue_id": "ISS007",
+      "recommendation": "Introduce a missing-delivery investigation checklist that verifies the relevant shipment and distinguishes original orders from replacement orders.",
+      "rationale": "A delivery update may refer to a different shipment or conflict with the customer's reported receipt. Checking shipment identity and available delivery evidence would help agents investigate the correct order before recommending further action."
+    },
+    {
+      "recommendation_id": "REC006",
+      "issue_id": "ISS008",
+      "recommendation": "Develop a product malfunction support procedure that records symptoms, accounts for troubleshooting already attempted and defines when specialist assessment is appropriate.",
+      "rationale": "The reports describe functional failures under different circumstances. Recording symptoms and previous troubleshooting would help agents avoid unnecessary repetition and select appropriate next steps."
+    }
+  ],
+  "action_plan": [
+    {
+      "action_id": "ACT001",
+      "recommendation_id": "REC001",
+      "action": "Create a billing review checklist covering transaction amounts, charge types, payment status and duplicate transaction evidence. Pilot it with support agents and document escalation steps for confirmed discrepancies.",
+      "proposed_owner": "Payment Operations Team",
+      "timeframe": "Within two weeks of approval",
+      "expected_outcome": "More consistent duplicate billing investigations. Check completed case reviews for documented transaction comparisons, appropriate escalation and repeat contacts about the same charge."
+    },
+    {
+      "action_id": "ACT002",
+      "recommendation_id": "REC002",
+      "action": "Introduce a daily review of shipments past their estimated delivery dates. Prepare update templates that communicate verified shipment information, acknowledge uncertainty and explain the next available support step.",
+      "proposed_owner": "Delivery Operations Team",
+      "timeframe": "Within three weeks of approval",
+      "expected_outcome": "Earlier communication about overdue shipments. Compare the proportion of overdue shipments receiving updates and the frequency of repeat delivery enquiries before and after the pilot."
+    },
+    {
+      "action_id": "ACT003",
+      "recommendation_id": "REC003",
+      "action": "Develop separate support decision paths for unfamiliar charges and explicitly disputed authorization. Define escalation criteria, secure investigation channels and guidance that avoids collecting sensitive payment credentials.",
+      "proposed_owner": "Payment Risk and Account Security Team",
+      "timeframe": "Within two weeks of approval",
+      "expected_outcome": "More appropriate routing of transaction concerns. Audit sampled cases for correct classification, documented escalation decisions and time taken to refer explicit authorization disputes."
+    },
+    {
+      "action_id": "ACT004",
+      "recommendation_id": "REC004",
+      "action": "Review the available profile editing process, publish step-by-step guidance for email and displayed-name changes, and test that customers can identify whether an update succeeded.",
+      "proposed_owner": "Account Support Team",
+      "timeframe": "Within three weeks of approval",
+      "expected_outcome": "Customers should find routine profile changes easier to complete. Check task completion during usability testing and compare repeat profile-update enquiries before and after publication."
+    },
+    {
+      "action_id": "ACT005",
+      "recommendation_id": "REC005",
+      "action": "Add a shipment verification checklist to the support workflow. Require agents to distinguish original and replacement shipments, review available delivery evidence and document unresolved discrepancies for investigation.",
+      "proposed_owner": "Fulfilment Support Team",
+      "timeframe": "Within two weeks of approval",
+      "expected_outcome": "More accurate investigation of missing orders. Review sampled cases for correct shipment identification, documented delivery checks and repeat contacts caused by unresolved tracking discrepancies."
+    },
+    {
+      "action_id": "ACT006",
+      "recommendation_id": "REC006",
+      "action": "Create troubleshooting guides and a case-recording template covering product symptoms, when the failure began, steps already attempted and criteria for referral to specialist support. Test the procedure using representative malfunction scenarios.",
+      "proposed_owner": "Technical Support Team",
+      "timeframe": "Within four weeks of approval",
+      "expected_outcome": "More consistent troubleshooting and fewer unnecessary repeated steps. Audit sampled cases for recorded symptoms, recognition of previous troubleshooting, appropriate referrals and repeat contacts about the same malfunction."
+    }
+  ]
+}

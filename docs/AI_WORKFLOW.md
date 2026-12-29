@@ -33,3 +33,11 @@ On 2026-12-29 the participant agreed with the [findings for all 32 complaints](V
 Python and AI agreed on one fewer category and one more priority. The extra priority match came from a device that reappeared after removal. All three sources now say MODERATE, although a failed security control warrants escalation. One run per prompt and differences in how the reviews were conducted limit what we can attribute to the new paragraph.
 
 Run `python main.py compare --stage1 v2` to reproduce the selected comparison. Both attempts remain intact. This selection leaves final reporting decisions open. No replies were sent.
+
+## Stage 2 business analysis
+
+On 2026-12-29, Codex prepared the [v1 prompt](../ai/stage_2/v1/prompt.md) and [input snapshot](../ai/stage_2/v1/input.json) from the selected comparison. The purpose is to identify recurring support problems, infer expectations and possible impacts, and propose linked improvements. Python counts rule-based predictions. Several complaints can share a category while describing different problems, so the prompt asks for one primary issue per complaint and allows singletons.
+
+On 2026-12-29, the participant inspected both files, submitted them together in a fresh ChatGPT Temporary Chat using GPT-6.3 Astra with High reasoning and saved the [entire reply](../ai/stage_2/v1/response.txt) unchanged. There were no retries. The participant created the [incomplete review](../ai/review.json) for Stage 1 `v2` and Stage 2 `v1`. Preserve failed attempts under their own IDs and start a fresh incomplete review whenever either selection changes.
+
+To trace a proposed action, find its `recommendation_id` in `recommendations`, follow that entry’s `issue_id` to `issues`, then look up every `supporting_complaint_ids` entry in the original CSV. Those links let the participant check whether a proposal addresses the reported concern. Its expected outcome remains a prediction.

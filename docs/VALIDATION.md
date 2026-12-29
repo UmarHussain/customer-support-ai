@@ -1,5 +1,17 @@
 # Validation
 
+## Stage 2 input inspection
+
+On 2026-12-29, Codex ran `python main.py compare --stage1 v2` with Python 3.14.4. The three comparison CSVs and working input had no Git content changes. The [v1 snapshot](../ai/stage_2/v1/input.json) matched the working input byte for byte. All 32 unique IDs were in order. Original text, including spacing, and resolution flags matched the source CSV. The flags gave 13 resolved and 19 unresolved complaints.
+
+Recounting rule-based predictions gave 11 OTHER, 6 DELIVERY, 5 ACCOUNT, 5 PAYMENT, 3 PRODUCT_DEFECT, 1 CUSTOMER_SERVICE and 1 RETURN_REFUND. Priorities were 5 HIGH, 17 MODERATE and 10 LOW. Each distribution matched the exported counts and totaled 32.
+
+The input passed exact field and type checks. Inspection of the prompt and all complaint texts found no sensitive details, rankings, original labels or Stage 1 interpretations.
+
+On 2026-12-29, the participant confirmed inspection and one fresh ChatGPT Temporary Chat using GPT-6.3 Astra with High reasoning to identify recurring issues, expectations, potential impacts and linked actions. The participant saved the [raw Stage 2 v1 response](../ai/stage_2/v1/response.txt) unchanged (23,800 bytes) and reported no retries.
+
+Both attempt directories contained a nonempty UTF-8 prompt, snapshot and response. The [participant’s draft](../ai/review.json) selects Stage 1 `v2` and Stage 2 `v1` with `review_completed` set to `false` and empty exclusion and reply lists. After capture, 18 focused tests across `test_compare`, `test_ai_stage2` and `test_validate_only` passed, along with all 53 discovery tests. Structural validation and contextual review of the genuine Stage 2 response remain pending.
+
 ## Read-only evidence validation
 
 On 2026-12-29, Python 3.14.4 passed all 6 [validation command tests](../tests/test_validate_only.py) and all 53 tests in discovery. With only two attempt IDs and no outputs directory, both stages covered 2/2 synthetic complaints. The command returned zero while warning about sample size, empty and unmatched quotations, repeated membership, mixed categories and empty recommendation and action lists.

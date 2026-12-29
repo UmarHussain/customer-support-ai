@@ -5,3 +5,9 @@ ai/stage_1/v1/response.txt -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,
 ai/stage_1/v2/prompt.md -text
 ai/stage_1/v2/input.json -text
 ai/stage_1/v2/response.txt -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+
+# Preserve the Stage 2 attempt and participant-authored review as saved.
+ai/stage_2/v1/prompt.md -text
+ai/stage_2/v1/input.json -text
+ai/stage_2/v1/response.txt -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+ai/review.json -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab

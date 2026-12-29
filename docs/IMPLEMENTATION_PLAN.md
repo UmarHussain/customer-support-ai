@@ -1,6 +1,6 @@
 # Implementation roadmap and progress tracker
 
-**STORY-001 through STORY-016 completed.** STORY-017 is next.
+**STORY-001 through STORY-017 completed.** STORY-018 is next.
 
 ## Execution order
 
@@ -28,7 +28,7 @@ Follow the rows in order, one requested story at a time. Every ID in **Requires*
 | [014 Audit revision and select](stories/STORY-014-evaluate-the-refinement-and-select-stage-1-evidence.md) | Astra High | 013 | HITL | 2 | 40 | P2 1–3,5–6 · AI 2,4–5 · P3 6–7 | COMPLETED | 2026-12-29 · Participant [selected v2](AI_WORKFLOW.md#stage-1-evidence-selection). [Audit](VALIDATION.md#stage-1-revision-audit) covered 32 IDs, 23 discrepancies, zero quotation warnings and six flagged drafts. Passed 13 focused and 38 total tests. Four exports reproduced. |
 | [015 Validate business links](stories/STORY-015-validate-ai-issue-groups-recommendations-and-actions.md) | Astra Medium | 010 | AFK | 3 | 35 | P3 5,8,10 · P2 4,6–7 | COMPLETED | 2026-12-29 · [Structural checks](VALIDATION.md#stage-2-structural-checks) passed 9 focused and 47 total tests. Synthetic groups covered 3 distinct complaints. All four v2 exports reproduced. About 5 minutes of Part 3 time through verification and notes. |
 | [016 Validate draft selections](stories/STORY-016-validate-selected-evidence-without-final-approval.md) | Astra Medium | 015 | AFK | 3 | 30 | P3 5–7 · W 1,3–4 | COMPLETED | 2026-12-29 · [Read-only validation](VALIDATION.md#read-only-evidence-validation) passed 6 focused and 53 total tests. Both synthetic stages covered 2/2 with no file changes. About 3 minutes of Part 3 time through checks and notes. |
-| [017 Obtain business analysis](stories/STORY-017-conduct-the-stage-2-business-analysis.md) | Astra High | 014 | HITL | 2 | 20 | P2 4,6–7 · AI 1,3,6 · P3 5,10 | NOT_STARTED | — |
+| [017 Obtain business analysis](stories/STORY-017-conduct-the-stage-2-business-analysis.md) | Astra High | 014 | HITL | 2 | 20 | P2 4,6–7 · AI 1,3,6 · P3 5,10 | COMPLETED | 2026-12-29 · [Capture checks](VALIDATION.md#stage-2-input-inspection) reconciled 32 complaints. Participant archived Stage 2 v1 and paired it with Stage 1 v2 in an incomplete review. Passed 18 focused and 53 total tests. About 26 minutes of Part 2 time from preparation through capture, including the participant pause. |
 | [018 Audit business findings](stories/STORY-018-verify-business-findings-against-original-complaints.md) | Astra High | 016, 017 | HITL | 2 | 35 | P2 4,6–7 · AI 4–5 · P3 8,10 | NOT_STARTED | — |
 | [019 Enforce exclusions](stories/STORY-019-enforce-review-decisions-and-exclusion-rules.md) | Astra High | 016 | AFK | 3 | 35 | P3 5,9–10 · W 3–4 | NOT_STARTED | — |
 | [020 Rank issues and check readiness](stories/STORY-020-rank-verified-issues-and-enforce-reporting-prerequisites.md) | Astra Medium | 019 | AFK | 3 | 30 | P3 8–10,15–17 | NOT_STARTED | — |

@@ -45,10 +45,14 @@ Inspect `ai/stage_2/current_input.json` before sharing. It contains complaint ID
 
 The [v1 benchmark](docs/VALIDATION.md#agreement-on-v1) preserves all six rates and 24 discrepancies. The v2 comparison has 23 discrepancies. Even with full label agreement, C-120109 raised a security concern and its draft overstated the number of times the device returned. See the [selection rationale](docs/AI_WORKFLOW.md#stage-1-evidence-selection) and [review criteria](docs/SPEC.md).
 
+## Stage 2 business analysis
+
+The [business analysis prompt](ai/stage_2/v1/prompt.md) asks for primary issues, inferred expectations, possible impacts and linked actions. Check the [snapshot](ai/stage_2/v1/input.json) against the working input and follow the [manual capture steps](docs/AI_WORKFLOW.md#stage-2-business-analysis). The [input checks](docs/VALIDATION.md#stage-2-input-inspection) reconcile the Python counts.
+
 ## Stage 2 structural checks
 
 The [validator](customer_support/ai_validation.py) checks that every complaint belongs to one primary issue and traces actions through recommendations to those issues. It counts repeated references within a group once and flags them for review, along with mixed Python categories and empty proposal lists. A change in resolution status requires fresh Stage 2 evidence.
 
-Once both attempts are saved, enter their exact directory names in `ai/review.json` under `stage_1_version` and `stage_2_version`. These two keys alone are sufficient for `python main.py report --validate-only`. It rebuilds both inputs from the original CSVs, shows coverage and warnings, and leaves all files unchanged.
+The [draft review](ai/review.json) pairs Stage 1 `v2` with the [Stage 2 v1 response](ai/stage_2/v1/response.txt). The business findings await verification. If either attempt changes, start a fresh incomplete review. The two selection keys alone are sufficient for `python main.py report --validate-only`. It rebuilds both inputs from the original CSVs, shows coverage and warnings, and leaves all files unchanged.
 
 Exit code 1 indicates a source, selection or evidence error. Check the named file and obtain fresh evidence for stale inputs. Exit code 0 means only that automated checks passed. [Synthetic runs](docs/VALIDATION.md#read-only-evidence-validation) show how warnings can remain. The participant must still check every finding against the original complaints before final reporting.
