@@ -35,7 +35,7 @@ Follow the [manual AI workflow](docs/AI_WORKFLOW.md) to inspect each prompt and 
 
 ## Compare a saved Stage 1 attempt
 
-The participant selected [v2](ai/stage_1/v2/response.txt) for its improved ownership checks and more cautious handling of urgent requests. The [revision audit](docs/VALIDATION.md#stage-1-revision-audit) covers all 32 complaints and flags six drafts. No replies have been selected for reporting or sent.
+The participant selected [v2](ai/stage_1/v2/response.txt) for its improved ownership checks and more cautious handling of urgent requests. The [revision audit](docs/VALIDATION.md#stage-1-revision-audit) covers all 32 complaints and flags six drafts.
 
 Run `python main.py compare --stage1 v2` to reproduce those files. Use `v1` to replay the baseline. Each attempt directory contains the exact `prompt.md`, `input.json` and `response.txt`. Substitute the exact retry ID when applicable. The command rebuilds both sources and checks the snapshot, response structure, labels and ID coverage before refreshing files. Missing or stale evidence leaves prior files unchanged.
 
@@ -53,11 +53,15 @@ The [business analysis prompt](ai/stage_2/v1/prompt.md) asks for primary issues,
 
 The [validator](customer_support/ai_validation.py) checks that every complaint belongs to one primary issue and traces actions through recommendations to those issues. It counts repeated references within a group once and flags them for review, along with mixed Python categories and empty proposal lists. A change in resolution status requires fresh Stage 2 evidence.
 
-The [draft review](ai/review.json) pairs Stage 1 `v2` with the [Stage 2 v1 response](ai/stage_2/v1/response.txt). If either attempt changes, start a fresh incomplete review. The two selection keys alone are sufficient for `python main.py report --validate-only`. It rebuilds both inputs from the original CSVs, shows coverage and warnings, and leaves all files unchanged.
+The [completed review](ai/review.json) pairs Stage 1 `v2` with the [Stage 2 v1 response](ai/stage_2/v1/response.txt). If either attempt changes, start a fresh incomplete review. The two selection keys alone are sufficient for `python main.py report --validate-only`. It rebuilds both inputs from the original CSVs, shows coverage and warnings, and leaves all files unchanged.
 
-On exit code 1, stop and check the named source, selection or evidence file. Obtain fresh evidence for stale inputs. Exit code 0 means only that automated checks passed. The [business findings audit](docs/VALIDATION.md#stage-2-business-findings-audit) traces 32 complaints to six recurring issues and 19 individual issues. It explains the mixed categories in ISS006 and checks all six proposed actions. The participant’s final review remains open.
+On exit code 1, stop and check the named source, selection or evidence file. Obtain fresh evidence for stale inputs. Exit code 0 means only that automated checks passed. The [business findings audit](docs/VALIDATION.md#stage-2-business-findings-audit) traces 32 complaints to six recurring issues and 19 individual issues. It explains the mixed categories in ISS006 and checks all six proposed actions.
 
 ## Apply review decisions
+
+The participant [excluded 15 fields](docs/VALIDATION.md#participant-review-and-reply-selection), including all six flagged drafts, and selected four unsent replies for C-120032, C-120043, C-120056 and C-120061. All 25 groups and six proposed actions remain supported.
+
+Only the participant edits [the review](ai/review.json). After checking both stages against the originals, record each excluded field or record with a reason and select distinct, supported draft IDs. Set `review_completed` to `true` last. This accepts all unlisted findings. See the [pair checks](docs/VALIDATION.md#participant-review-and-reply-selection).
 
 The internal [`apply_review` function](customer_support/ai_validation.py) checks the completed review against both validated attempt IDs. It returns filtered findings and selected drafts separately from the original comparisons. Rejecting an issue also removes its linked recommendations and actions. The [review tests](docs/VALIDATION.md#review-decisions-and-exclusions) use synthetic decisions. The validation-only command still accepts drafts and skips this step.
 
@@ -67,10 +71,10 @@ After review, [issue rankings](customer_support/complaint_stats.py) require exac
 
 After the participant completes the review and selects supported replies, run `python main.py report`. It rebuilds the baseline from both original CSVs, checks the selected evidence, applies exclusions and ranks verified issues. It refreshes only `outputs/management_report.md`. A failed prerequisite leaves prior files unchanged.
 
-The [report formatter](customer_support/reporting.py) separates frequent concerns from urgent ones and links proposed actions to recommendations. Selected replies remain unsent drafts. The current review is incomplete, so the command exits with code 1. [Report checks](docs/VALIDATION.md#management-report) used temporary synthetic evidence.
+The [report formatter](customer_support/reporting.py) separates frequent concerns from urgent ones and links proposed actions to recommendations. Selected replies remain unsent drafts. [Report checks](docs/VALIDATION.md#management-report) used temporary synthetic evidence.
 
 ## Reproduce everything offline
 
 After the same review checks pass, run `python main.py all`. It reads the originals and the saved attempts selected in `ai/review.json`. No previous exports, network access or new AI responses are needed. It prepares five CSVs, the management report and both stages’ `current_input.json` files in memory before writing.
 
-Failed prerequisites leave every file unchanged. A write failure stops the run and lists refreshed and unchanged files. Fix the write problem and rerun `all` before using the set. [Offline replay checks](docs/VALIDATION.md#offline-replay) used a synthetic completed review. The current participant review still blocks genuine replay.
+Failed prerequisites leave every file unchanged. A write failure stops the run and lists refreshed and unchanged files. Fix the write problem and rerun `all` before using the set. [Offline replay checks](docs/VALIDATION.md#offline-replay) used a synthetic completed review. The management report and replay with the participant's decisions still need verification.

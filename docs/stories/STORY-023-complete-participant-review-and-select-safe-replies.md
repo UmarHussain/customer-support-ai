@@ -13,7 +13,7 @@ So that I can ensure management receives supported findings and safe drafts.
 ## Classification
 
 - HITL · Part 3 · 25 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED · 2026-12-29 · Participant completed the [review](../../ai/review.json) for Stage 1 `v2` and Stage 2 `v1`.
 
 ## Assessment References
 
@@ -52,15 +52,17 @@ Explain why Python can check schema and ID consistency but cannot certify actual
 
 ## Acceptance Criteria
 
-- [ ] The exact pair passes `python main.py report --validate-only` first. Any changed selection resets completion and requires renewed checks.
-- [ ] Every rejection has a reason and appropriate field or whole-record scope. Unsupported groups require replacement, never reassignment.
-- [ ] Selected IDs are distinct, allowed and individually safe. Leave completion false when evidence or review is incomplete.
+- [x] The exact pair passes `python main.py report --validate-only` first. Any changed selection resets completion and requires renewed checks.
+- [x] Every rejection has a reason and appropriate field or whole-record scope. Unsupported groups require replacement, never reassignment.
+- [x] Selected IDs are distinct, allowed and individually safe. Leave completion false when evidence or review is incomplete.
 
 ## Testing and Verification
 
 Cross-check all decisions with originals and warning notes. Use the 019 validator on the completed pair and check no excluded reply survives. Validation-only success alone is insufficient.
 
 Record only observed results. Run applicable focused checks and regression discovery where available.
+
+The [pair checks](../VALIDATION.md#participant-review-and-reply-selection) covered 32/32 complaints in both stages before review and after the participant saved the decisions. Python 3.14.4 passed 14 focused and 74 total tests. The initial draft correctly blocked `apply_review`. The completed review removed exactly 15 fields, including six replies. All four selected drafts matched the evidence and passed contextual review. All 25 groups retained their members and all six action links survived. No reply was sent.
 
 ## Participant Actions
 

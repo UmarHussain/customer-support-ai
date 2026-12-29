@@ -1,7 +1,103 @@
 {
   "stage_1_version": "v2",
   "stage_2_version": "v1",
-  "review_completed": false,
-  "excluded_findings": [],
-  "selected_response_ids": []
+  "review_completed": true,
+  "excluded_findings": [
+    {
+      "stage": "stage_1",
+      "record_id": "C-120037",
+      "field": "priority_evidence",
+      "reason": "The quotation describes the first delivery rather than the missing replacement."
+    },
+    {
+      "stage": "stage_1",
+      "record_id": "C-120049",
+      "field": "suggested_response",
+      "reason": "The reply assumes a secure card update process is available without confirmation."
+    },
+    {
+      "stage": "stage_1",
+      "record_id": "C-120053",
+      "field": "suggested_response",
+      "reason": "Only the packaging was reported wet. The contents were reported damaged."
+    },
+    {
+      "stage": "stage_1",
+      "record_id": "C-120074",
+      "field": "suggested_response",
+      "reason": "The feasibility of the name change should be checked before making any changes."
+    },
+    {
+      "stage": "stage_1",
+      "record_id": "C-120084",
+      "field": "suggested_response",
+      "reason": "The duplicate entries should be identified and confirmed before considering a merge."
+    },
+    {
+      "stage": "stage_1",
+      "record_id": "C-120087",
+      "field": "suggested_response",
+      "reason": "The availability of authentication update options has not been established."
+    },
+    {
+      "stage": "stage_1",
+      "record_id": "C-120090",
+      "field": "category",
+      "reason": "A missing power adapter establishes an incomplete replacement but does not establish product damage or malfunction."
+    },
+    {
+      "stage": "stage_1",
+      "record_id": "C-120109",
+      "field": "priority",
+      "reason": "Failed device removal raises a security concern that warrants HIGH priority even without confirmed unauthorized access."
+    },
+    {
+      "stage": "stage_1",
+      "record_id": "C-120109",
+      "field": "suggested_response",
+      "reason": "The reply describes repeated device reappearances when the customer reported only one recurrence."
+    },
+    {
+      "stage": "stage_2",
+      "record_id": "ISS001",
+      "field": "description",
+      "reason": "C-120026 reports duplicate billing and a delayed order without specifying which charge was duplicated."
+    },
+    {
+      "stage": "stage_2",
+      "record_id": "ISS006",
+      "field": "description",
+      "reason": "C-120036 requests an email address update without explicitly identifying an account profile."
+    },
+    {
+      "stage": "stage_2",
+      "record_id": "REC004",
+      "field": "rationale",
+      "reason": "Only one of the two supporting complaints explicitly identifies an account profile change."
+    },
+    {
+      "stage": "stage_2",
+      "record_id": "ISS019",
+      "field": "category",
+      "reason": "Missing package contents establish an incomplete replacement but do not establish a shipment or delivery problem."
+    },
+    {
+      "stage": "stage_2",
+      "record_id": "ACT002",
+      "field": "expected_outcome",
+      "reason": "The expected outcome references a pilot whose scope is not defined in the proposed action."
+    },
+    {
+      "stage": "stage_2",
+      "record_id": "ACT005",
+      "field": "expected_outcome",
+      "reason": "Repeat contact counts alone cannot establish that unresolved tracking discrepancies caused those contacts."
+    }
+  ],
+  "selected_response_ids": [
+    "C-120032",
+    "C-120043",
+    "C-120056",
+    "C-120061"
+  ]
 }

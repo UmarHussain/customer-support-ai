@@ -1,5 +1,27 @@
 # Validation
 
+## Participant review and reply selection
+
+2026-12-29 · Before contextual review, `python main.py report --validate-only` returned 0 for Stage 1 `v2` and Stage 2 `v1`, each covering 32/32 complaints. Python 3.14.4 passed 14 focused tests with `python -m unittest tests.test_review tests.test_validate_only` and all 74 with `python -m unittest discover -s tests`. The initial [review](../ai/review.json) had empty lists and completion false. As expected, `apply_review` blocked it. Validation alone checks neither decisions nor reply safety.
+
+Git showed no changes to the originals, selected attempts or comparison exports since their respective audits. Codex rechecked the [32 Stage 1 results](#independent-review-of-all-32-v2-results) against the [original complaints](../data/complaints.csv), including all nine full agreements. Both quotations matched for every ID. The other 23 IDs matched the discrepancy export. The original priority mix of 10 HIGH, 13 MODERATE and 9 LOW raised no severe imbalance concern.
+
+The [Stage 2 audit](#stage-2-business-findings-audit) still accounts for every complaint once across six recurring issues and 19 singletons. All six actions trace through recommendations to recurring issues. ISS006 again raised the only mixed-category warning. Both requests concern changing personal details. No group needs replacement. The email request does not identify a profile, which affects both the ISS006 description and the REC004 rationale. In ISS001, C-120026 mentions a delayed order alongside double billing without identifying the duplicated charge.
+
+### Participant decisions
+
+The participant confirmed the 15 field exclusions, four draft selections and remaining findings, then saved the completed [review](../ai/review.json) for the same pair. Each exclusion has a reason. The original labels, evidence and comparison exports remain unchanged.
+
+- The participant excluded all six drafts flagged in the [revision audit](#independent-review-of-all-32-v2-results). C-120049 and C-120087 assume options exist, C-120053 blurs wet packaging with damaged contents, C-120074 and C-120084 need checks before changes, and C-120109 overstates recurrence.
+- The other Stage 1 exclusions were C-120037 `priority_evidence` (first shipment), C-120090 `category` (no damage or malfunction established) and C-120109 `priority` (failed device removal raises a security concern despite full agreement). The last exclusion does not change the Python priority used for statistics.
+- Stage 2 exclusions were ISS001 and ISS006 `description` and REC004 `rationale` for the assumptions above, ISS019 `category` (missing contents alone), ACT002 `expected_outcome` (undefined pilot) and ACT005 `expected_outcome` (repeat contact counts cannot establish cause).
+
+The participant selected four drafts for unresolved complaints. C-120032 checks ownership before assessing an address change. C-120043 acknowledges both headphone resets and checks further options. C-120056 investigates nonreceipt without declaring the shipment lost. C-120061 treats the disputed purchase as potentially unauthorized and offers to check urgent review options. The drafts acknowledge each request or concern and give a practical next step. None asks for private data, invents a policy, claims action already taken or promises compensation, a deadline or a result. No reply was sent.
+
+After the save, validation again covered 32/32 in each stage with the same ISS006 warning. All 14 focused and 74 discovery tests passed again. Applying [`apply_review`](../customer_support/ai_validation.py) directly removed exactly nine Stage 1 and six Stage 2 fields. All remaining fields matched the validated evidence. No rejected reply survived. The four distinct selected texts matched the archived drafts exactly. All 32 assignments, 25 groups, six recommendations and six linked actions remained intact.
+
+Python can check types, IDs, links and exclusions. It cannot establish who read the originals or whether a draft accurately reflects a customer's situation. Final report generation and offline replay with these decisions remain unverified.
+
 ## Offline replay
 
 2026-12-29 · Python 3.14.4 passed 6 tests with `python -m unittest discover -s tests -p test_report.py` and 74 with `python -m unittest discover -s tests`.

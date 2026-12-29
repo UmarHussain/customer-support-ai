@@ -1,6 +1,6 @@
 # Implementation roadmap and progress tracker
 
-**STORY-001 through STORY-022 completed.** STORY-023 is next.
+**STORY-001 through STORY-023 completed.** STORY-024 is next.
 
 ## Execution order
 
@@ -34,7 +34,7 @@ Follow the rows in order, one requested story at a time. Every ID in **Requires*
 | [020 Rank issues and check readiness](stories/STORY-020-rank-verified-issues-and-enforce-reporting-prerequisites.md) | Astra Medium | 019 | AFK | 3 | 30 | P3 8–10,15–17 | COMPLETED | 2026-12-29 · [Ranking and readiness](VALIDATION.md#issue-ranking-and-reporting-readiness) passed 7 focused and 68 total tests. Five synthetic issues reconciled to 20 complaints. Genuine review remains open. About 4 minutes of Part 3 time through checks and notes. |
 | [021 Generate report](stories/STORY-021-generate-the-verified-management-report.md) | Astra Medium | 020 | AFK | 3 | 35 | P3 8–17 · S5 | COMPLETED | 2026-12-29 · [Report checks](VALIDATION.md#management-report) passed 3 focused and 71 total tests. Five sections verified on temporary fixtures. Genuine report blocked by open review. About 5 minutes of Part 3 time through checks and notes. |
 | [022 Replay offline](stories/STORY-022-reproduce-the-complete-system-offline.md) | Astra Medium | 021 | AFK | 3 | 30 | P3 1–17 · W 1–2 | COMPLETED | 2026-12-29 · [Offline replay](VALIDATION.md#offline-replay) passed 6 focused and 74 total tests. Eight synthetic files matched repeated and individual runs. Genuine review remains open. About 4 minutes of Part 3 time through checks and notes. |
-| [023 Complete review and select replies](stories/STORY-023-complete-participant-review-and-select-safe-replies.md) | Astra High | 018, 019 | HITL | 3 | 25 | P3 5,9–10 · W 3–4 | NOT_STARTED | — |
+| [023 Complete review and select replies](stories/STORY-023-complete-participant-review-and-select-safe-replies.md) | Astra High | 018, 019 | HITL | 3 | 25 | P3 5,9–10 · W 3–4 | COMPLETED | 2026-12-29 · Participant completed [v2/v1 review](VALIDATION.md#participant-review-and-reply-selection). Verified 15 field exclusions, four unsent drafts and all 32 assignments. Passed 14 focused and 74 total tests. Active review time unknown across the participant pause. |
 | [024 Consolidate documentation](stories/STORY-024-complete-evaluator-documentation-and-reliability-guidance.md) | Astra Light / Sol Light | 014, 018, 022 | AFK | 3 | 30 | W 1–5 · S4,6 | NOT_STARTED | — |
 | [025 Verify and explain submission](stories/STORY-025-verify-the-final-submission-and-explain-the-solution.md) | Astra High | 022, 023, 024 | HITL | 3 | 40 | P3 1–17 · W 1–5 · S1–6 | NOT_STARTED | — |
 

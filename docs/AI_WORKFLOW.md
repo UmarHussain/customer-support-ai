@@ -32,7 +32,7 @@ On 2026-12-29 the participant agreed with the [findings for all 32 complaints](V
 
 Python and AI agreed on one fewer category and one more priority. The extra priority match came from a device that reappeared after removal. All three sources now say MODERATE, although a failed security control warrants escalation. One run per prompt and differences in how the reviews were conducted limit what we can attribute to the new paragraph.
 
-Run `python main.py compare --stage1 v2` to reproduce the selected comparison. Both attempts remain intact. This selection leaves final reporting decisions open. No replies were sent.
+Run `python main.py compare --stage1 v2` to reproduce the selected comparison. Both attempts remain intact. The participant decided which replies to include during the paired review.
 
 ## Stage 2 business analysis
 
@@ -49,3 +49,5 @@ Trace each action through its `recommendation_id` and the recommendation’s `is
 Follow the [review rules in §8](SPEC.md#8-validation-comparison-and-review). Give a reason for each exclusion. Use JSON `null` in `field` to reject a whole record. For example, an unsupported impact can be omitted while keeping the issue and its members. If membership is unsupported, reject the group and obtain fresh evidence. Select only drafts personally checked against the original complaints. Only the participant can mark the review complete.
 
 If either attempt or the context behind a decision changes, reset completion and repeat the relevant checks. Matching IDs and input snapshots cannot detect every in-place edit to a prompt, response or review, or prove that a person checked the content. Preserve each attempt unchanged.
+
+On 2026-12-29 the participant completed [the review](../ai/review.json) for Stage 1 `v2` and Stage 2 `v1`, accepting the remaining findings after 15 field exclusions. The [decision checks](VALIDATION.md#participant-review-and-reply-selection) explain why six replies were excluded and four were selected as unsent drafts.
