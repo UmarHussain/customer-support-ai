@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from .models import CategoryResult, Complaint, PriorityResult
+from .models import CategoryResult, Complaint, PriorityResult, ReviewedFindings
 from .validation import CATEGORIES, CHANNELS, PRIORITIES
 
 
@@ -74,3 +74,70 @@ def calculate_summary(
         priority_percentages=distribution_percentages(priorities, total),
         channel_percentages=distribution_percentages(channels, total),
     )
+
+
+@dataclass
+class IssueCounts:
+    issue_id: str
+    name: str
+    frequency: int
+    high: int
+    unresolved_high: int
+
+
+@dataclass
+class IssueRankings:
+    by_frequency: list[IssueCounts]
+    critical: list[IssueCounts]
+
+
+def rank_issues(
+    records: list[tuple[Complaint, CategoryResult, PriorityResult]],
+    reviewed: ReviewedFindings,
+) -> IssueRankings:
+    """Rank only a complete partition of the validated complaints."""
+    source = {
+        complaint.complaint_id: (priority.python_priority, complaint.is_resolved)
+        for complaint, _, priority in records
+    }
+    assigned = {}
+    counts = []
+    for key, issue in reviewed.issues.items():
+        members = set(issue["supporting_complaint_ids"])
+        if not members:
+            raise ValueError(f"Issue {key} has no supporting complaints")
+        high = unresolved = 0
+        for identifier in sorted(members):
+            if identifier not in source:
+                raise ValueError(f"Issue {key}: unknown complaint {identifier}")
+            if identifier in assigned:
+                raise ValueError(
+                    f"{identifier} belongs to both "
+                    f"{assigned[identifier]} and {key}"
+                )
+            assigned[identifier] = key
+            priority, resolved = source[identifier]
+            if priority == "HIGH":
+                high += 1
+                if not resolved:
+                    unresolved += 1
+        counts.append(IssueCounts(
+            key, issue["issue"], len(members), high, unresolved,
+        ))
+
+    missing = sorted(source.keys() - assigned.keys())
+    if missing:
+        raise ValueError(
+            f"Missing verified assignments for {', '.join(missing)}. "
+            "Obtain replacement Stage 2 evidence and review it again."
+        )
+    if assigned != reviewed.complaint_issues:
+        raise ValueError("Reviewed assignments disagree with issue membership")
+
+    frequency = sorted(counts, key=lambda row: (
+        -row.frequency, row.name, row.issue_id,
+    ))
+    critical = sorted(counts, key=lambda row: (
+        -row.unresolved_high, -row.high, -row.frequency, row.name, row.issue_id,
+    ))
+    return IssueRankings(frequency, critical[:3])

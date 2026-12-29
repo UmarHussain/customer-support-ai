@@ -1,5 +1,8 @@
-from .models import ReviewedFindings, Stage2Result
-from .validation import CATEGORIES, PRIORITIES
+from .complaint_stats import IssueRankings, rank_issues
+from .models import (
+    CategoryResult, Complaint, PriorityResult, ReviewedFindings, Stage2Result,
+)
+from .validation import CATEGORIES, PRIORITIES, assess_complaints
 
 STAGE1_FIELDS = (
     "complaint_id", "category", "priority", "issue_summary",
@@ -304,3 +307,37 @@ def apply_review(
     return ReviewedFindings(
         complaints, selected, issues, recommendations, actions, assignments,
     )
+
+
+def require_reporting_ready(
+    records: list[tuple[Complaint, CategoryResult, PriorityResult]],
+    reviewed: ReviewedFindings,
+) -> IssueRankings:
+    """Run final checks after evidence validation and apply_review."""
+    ranks = rank_issues(records, reviewed)
+    gaps, _ = assess_complaints([complaint for complaint, _, _ in records])
+    if len(ranks.critical) < 3:
+        gaps.append(f"Only {len(ranks.critical)} verified issues, need 3")
+    recurring = {
+        row.issue_id for row in ranks.by_frequency if row.frequency >= 2
+    }
+    if not recurring:
+        gaps.append("Need a recurring issue with two distinct complaints")
+    if not reviewed.recommendations:
+        gaps.append("Need an accepted recommendation")
+    recurring_proposals = {
+        key for key, proposal in reviewed.recommendations.items()
+        if proposal["issue_id"] in recurring
+    }
+    if not any(
+        action["recommendation_id"] in recurring_proposals
+        and "proposed_owner" in action and "timeframe" in action
+        for action in reviewed.actions.values()
+    ):
+        gaps.append("Need an accepted action with owner and timeframe "
+                    "for a recurring issue")
+    if not reviewed.selected_responses:
+        gaps.append("Select at least one accepted reply in review.json")
+    if gaps:
+        raise ValueError("Reporting blocked. " + ". ".join(gaps))
+    return ranks

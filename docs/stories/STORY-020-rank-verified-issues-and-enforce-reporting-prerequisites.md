@@ -13,7 +13,7 @@ So that I can distinguish frequent problems from urgent risks.
 ## Classification
 
 - AFK · Part 3 · 30 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED
 
 ## Assessment References
 
@@ -51,12 +51,14 @@ Compare Python tuple sorting with Java Comparator chaining. Explain association 
 
 ## Acceptance Criteria
 
-- [ ] Group counts sum to complaint total. Two distinct IDs establish recurrence. A singleton can lead criticality.
-- [ ] Tie cases follow unresolved HIGH, HIGH, frequency, name and ID for criticality and count, name and ID for frequency.
-- [ ] Empty analysis returns no ranks. Fewer than three yields a shortfall and blocks final use.
-- [ ] Block inadequate sample, lost or overlapping coverage, no recurrence, no supported recommendation or recurring action, or missing accepted replies.
+- [x] Group counts sum to complaint total. Two distinct IDs establish recurrence. A singleton can lead criticality.
+- [x] Tie cases follow unresolved HIGH, HIGH, frequency, name and ID for criticality and count, name and ID for frequency.
+- [x] Empty analysis returns no ranks. Fewer than three yields a shortfall and blocks final use.
+- [x] Block inadequate sample, lost or overlapping coverage, no recurrence, no supported recommendation or recurring action, or missing accepted replies.
 
 ## Testing and Verification
+
+[Observed results](../VALIDATION.md#issue-ranking-and-reporting-readiness) cover the hand ranking, ties, exclusions and reporting prerequisites.
 
 Hand-rank shuffled fixtures with equal counts, repeated support and resolved HIGH cases. Independently remove each prerequisite and assert the failure reason.
 

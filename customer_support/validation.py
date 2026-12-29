@@ -176,12 +176,16 @@ def validate_records(
 def assess_sample(
     records: list[tuple[Customer, Complaint]],
 ) -> tuple[list[str], str]:
+    return assess_complaints([complaint for _, complaint in records])
+
+
+def assess_complaints(complaints: list[Complaint]) -> tuple[list[str], str]:
     """Return submission gaps separately from the participant's mix review."""
     represented = set()
     categories = set()
     counts = dict.fromkeys(PRIORITIES, 0)
-    for customer, complaint in records:
-        represented.add(customer.customer_id)
+    for complaint in complaints:
+        represented.add(complaint.customer_id)
         categories.add(complaint.original_category)
         counts[complaint.original_priority] += 1
 

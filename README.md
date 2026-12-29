@@ -60,3 +60,5 @@ On exit code 1, stop and check the named source, selection or evidence file. Obt
 ## Apply review decisions
 
 The internal [`apply_review` function](customer_support/ai_validation.py) checks the completed review against both validated attempt IDs. It returns filtered findings and selected drafts separately from the original comparisons. Rejecting an issue also removes its linked recommendations and actions. The [review tests](docs/VALIDATION.md#review-decisions-and-exclusions) use synthetic decisions. The validation-only command still accepts drafts and skips this step.
+
+After review, [issue rankings](customer_support/complaint_stats.py) require exactly one accepted group per complaint. Frequency counts distinct complaints. Criticality prioritizes unresolved Python HIGH cases, then all HIGH cases, then frequency. Both use name and ID to settle ties. The internal `require_reporting_ready` check also requires an eligible sample, three issues, an accepted recommendation with an action for a recurring issue, and a selected draft. See the [fixture results](docs/VALIDATION.md#issue-ranking-and-reporting-readiness). Final report generation is pending.

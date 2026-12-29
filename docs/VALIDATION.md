@@ -1,5 +1,15 @@
 # Validation
 
+## Issue ranking and reporting readiness
+
+On 2026-12-29 with Python 3.14.4, `python -m unittest discover -s tests -p test_reporting_readiness.py` passed 7 tests. Full discovery passed all 68 tests.
+
+In the [synthetic review](../tests/test_reporting_readiness.py), E, D, C, B and A accounted for 10, 4, 3, 2 and 1 complaints respectively, totaling 20. A led criticality with one unresolved HIGH. B followed with two resolved HIGH cases, then C with one resolved HIGH. Reversing input order and repeating A’s supporting ID preserved both rankings. Equal severity and count tests confirmed name and ID ordering. These counts describe association with urgency in the sample and cannot establish a cause.
+
+Missing or overlapping assignments blocked ranking. Empty and two-group analyses returned zero and two critical issues respectively and failed final checks. Repeating a single ID did not establish recurrence. The tests also blocked each sample eligibility gap, excluded recommendations or actions, actions linked only to a singleton and absent reply selections. A usable action requires a retained owner and timeframe so management can see who would act and when.
+
+The genuine `python main.py report --validate-only` run exited 0 with 32/32 complaints in both stages and the existing ISS006 mixed-category warning. Git showed no changes under `data/`, `ai/` or `outputs/`. The participant review remains incomplete. Only synthetic findings passed the final checks.
+
 ## Review decisions and exclusions
 
 On 2026-12-29 with Python 3.14.4, `python -m unittest discover -s tests -p test_review.py` passed 8 tests and `python -m unittest discover -s tests` passed all 61.

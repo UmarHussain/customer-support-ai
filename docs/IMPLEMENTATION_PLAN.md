@@ -1,6 +1,6 @@
 # Implementation roadmap and progress tracker
 
-**STORY-001 through STORY-019 completed.** STORY-020 is next.
+**STORY-001 through STORY-020 completed.** STORY-021 is next.
 
 ## Execution order
 
@@ -31,7 +31,7 @@ Follow the rows in order, one requested story at a time. Every ID in **Requires*
 | [017 Obtain business analysis](stories/STORY-017-conduct-the-stage-2-business-analysis.md) | Astra High | 014 | HITL | 2 | 20 | P2 4,6–7 · AI 1,3,6 · P3 5,10 | COMPLETED | 2026-12-29 · [Capture checks](VALIDATION.md#stage-2-input-inspection) reconciled 32 complaints. Participant archived Stage 2 v1 and paired it with Stage 1 v2 in an incomplete review. Passed 18 focused and 53 total tests. About 26 minutes of Part 2 time from preparation through capture, including the participant pause. |
 | [018 Audit business findings](stories/STORY-018-verify-business-findings-against-original-complaints.md) | Astra High | 016, 017 | HITL | 2 | 35 | P2 4,6–7 · AI 4–5 · P3 8,10 | COMPLETED | 2026-12-29 · Participant [checked all findings](VALIDATION.md#stage-2-business-findings-audit) and retained Stage 1 v2 and Stage 2 v1 with caveats. Reconciled 32 complaints, 25 issues and six actions. Passed 21 focused and 53 total tests. |
 | [019 Enforce exclusions](stories/STORY-019-enforce-review-decisions-and-exclusion-rules.md) | Astra High | 016 | AFK | 3 | 35 | P3 5,9–10 · W 3–4 | COMPLETED | 2026-12-29 · [Synthetic review checks](VALIDATION.md#review-decisions-and-exclusions) passed 8 focused and 61 total tests. Comparisons and all 19 tracked data, AI and output files stayed unchanged. About 5 minutes of Part 3 time through checks and notes. |
-| [020 Rank issues and check readiness](stories/STORY-020-rank-verified-issues-and-enforce-reporting-prerequisites.md) | Astra Medium | 019 | AFK | 3 | 30 | P3 8–10,15–17 | NOT_STARTED | — |
+| [020 Rank issues and check readiness](stories/STORY-020-rank-verified-issues-and-enforce-reporting-prerequisites.md) | Astra Medium | 019 | AFK | 3 | 30 | P3 8–10,15–17 | COMPLETED | 2026-12-29 · [Ranking and readiness](VALIDATION.md#issue-ranking-and-reporting-readiness) passed 7 focused and 68 total tests. Five synthetic issues reconciled to 20 complaints. Genuine review remains open. About 4 minutes of Part 3 time through checks and notes. |
 | [021 Generate report](stories/STORY-021-generate-the-verified-management-report.md) | Astra Medium | 020 | AFK | 3 | 35 | P3 8–17 · S5 | NOT_STARTED | — |
 | [022 Replay offline](stories/STORY-022-reproduce-the-complete-system-offline.md) | Astra Medium | 021 | AFK | 3 | 30 | P3 1–17 · W 1–2 | NOT_STARTED | — |
 | [023 Complete review and select replies](stories/STORY-023-complete-participant-review-and-select-safe-replies.md) | Astra High | 018, 019 | HITL | 3 | 25 | P3 5,9–10 · W 3–4 | NOT_STARTED | — |
