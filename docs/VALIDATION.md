@@ -1,5 +1,22 @@
 # Validation
 
+## Evaluator checks
+
+**2026-12-29 · The participant completed the [paired review](#participant-review-and-reply-selection). Verification of the genuine management report and full offline replay is pending.** Earlier entries record conditions at the time of each check. The [report](#management-report) and [replay](#offline-replay) commands initially stopped on an incomplete review. The successful eight-file replay used synthetic evidence.
+
+| Evidence | What the checks established |
+|---|---|
+| [Stage 1 v1](#agreement-on-v1) | 32 results, 24 discrepancies and 13 flagged drafts. The [discrepancy analysis](#interpreting-the-v1-discrepancies) separates missing rule phrases from different readings of urgency. |
+| [Stage 1 v2](#stage-1-revision-audit) | 32 results, 23 discrepancies and six flagged drafts. [Ownership checks improved](#reply-wording-and-evidence), but the priority excerpt weakened for C-120037 and [full agreement hid an escalation risk](#what-changed) for C-120109. |
+| [Stage 2 v1](#stage-2-business-findings-audit) | Six recurring issues and 19 singletons cover 32 complaints. The [action review](#recommendations-and-actions) traces proposals to complaints and explains limits on causal claims. |
+| [Participant decisions](#participant-decisions) | The participant excluded 15 fields, including all six flagged drafts, and selected four unsent replies. [Synthetic failures](#read-only-evidence-validation) illustrate why passing automated checks alone cannot certify these decisions. |
+
+For the [evaluator instructions](../README.md), Python 3.14.4 displayed help for the entry point and all four subcommands. `python main.py report --validate-only` returned 0 with 32/32 coverage at each stage, 25 issues, six recommendations and six actions. It displayed the original priority mix and the previously reviewed ISS006 warning. No genuine report or full replay was run during this documentation check.
+
+An independent read of the original labels, processed predictions and archived responses reproduced [all six agreement counts per version](#agreement-and-coverage), both discrepancy totals and the v2 discrepancy IDs. All 64 quotations per version matched literally. The Stage 2 memberships matched the source IDs exactly once each. The saved review still selects Stage 1 `v2` and Stage 2 `v1`.
+
+On Python 3.14.4, `python -m unittest tests.test_prepare tests.test_compare tests.test_validate_only tests.test_report` passed 23 focused tests. `python -m unittest discover -s tests` passed all 74. The checks used the existing environment. Environment creation and activation were not repeated. All 110 local links in the README, workflow and validation notes resolved, including 38 heading references.
+
 ## Participant review and reply selection
 
 2026-12-29 · Before contextual review, `python main.py report --validate-only` returned 0 for Stage 1 `v2` and Stage 2 `v1`, each covering 32/32 complaints. Python 3.14.4 passed 14 focused tests with `python -m unittest tests.test_review tests.test_validate_only` and all 74 with `python -m unittest discover -s tests`. The initial [review](../ai/review.json) had empty lists and completion false. As expected, `apply_review` blocked it. Validation alone checks neither decisions nor reply safety.

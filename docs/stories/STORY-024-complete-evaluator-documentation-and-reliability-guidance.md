@@ -13,7 +13,7 @@ So that I can understand and reproduce the participant’s solution.
 ## Classification
 
 - AFK · Part 3 · 30 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED · 2026-12-29 · [Evaluator checks](../VALIDATION.md#evaluator-checks) cover the documented commands, links and evidence. Genuine report and replay verification remain pending.
 
 ## Assessment References
 
@@ -53,9 +53,9 @@ Explain how a future Python callable client could propose AI drafts for staff re
 
 ## Acceptance Criteria
 
-- [ ] README covers environment creation, activation, actually tested version, all commands, tests, implementation, limitations and working links.
-- [ ] Workflow covers processing through reporting, controlled refinement, accuracy checks, privacy, risks and staff assistance.
-- [ ] Validation traces attempts, failures, warnings, metrics, discrepancy reasons, regressions and contextual checks. Explicitly distinguish pending genuine replay from observed results.
+- [x] README covers environment creation, activation, actually tested version, all commands, tests, implementation, limitations and working links.
+- [x] Workflow covers processing through reporting, controlled refinement, accuracy checks, privacy, risks and staff assistance.
+- [x] Validation traces attempts, failures, warnings, metrics, discrepancy reasons, regressions and contextual checks. Explicitly distinguish pending genuine replay from observed results.
 
 ## Testing and Verification
 
