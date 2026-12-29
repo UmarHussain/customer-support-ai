@@ -25,3 +25,11 @@ The participant chose one additional paragraph in the [v2 prompt](../ai/stage_1/
 The [v2 input](../ai/stage_1/v2/input.json) repeats the same complaints in the same order. The labels, definitions, eight output fields, reference data and Python rules stay fixed. This lets us check the same cases again. Unlike replaying a saved Python test fixture, a fresh model run can vary even with identical instructions. Differences between runs alone cannot establish what caused them.
 
 On 2026-12-29 the participant inspected both files, submitted them together once in a fresh, unpersonalized ChatGPT Temporary Chat and saved the [full v2 response](../ai/stage_1/v2/response.txt) unchanged. GPT-6.3 Astra with Medium reasoning matched the baseline settings. The [capture checks](VALIDATION.md) leave both versions available for review.
+
+## Stage 1 evidence selection
+
+On 2026-12-29 the participant agreed with the [findings for all 32 complaints](VALIDATION.md#independent-review-of-all-32-v2-results) and selected **`v2`**. It addresses all 11 previously missed ownership checks and replaces three offers of priority handling with checks on available options. These safety improvements outweigh the weaker priority excerpt in C-120037 and the disputed labels in C-120090 and C-120109. Six drafts still warrant revision.
+
+Python and AI agreed on one fewer category and one more priority. The extra priority match came from a device that reappeared after removal. All three sources now say MODERATE, although a failed security control warrants escalation. One run per prompt and differences in how the reviews were conducted limit what we can attribute to the new paragraph.
+
+Run `python main.py compare --stage1 v2` to reproduce the selected comparison. Both attempts remain intact. This selection leaves final reporting decisions open. No replies were sent.

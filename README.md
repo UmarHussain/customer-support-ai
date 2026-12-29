@@ -35,12 +35,12 @@ Follow the [manual AI workflow](docs/AI_WORKFLOW.md) to inspect each prompt and 
 
 ## Compare a saved Stage 1 attempt
 
-The [v2 response](ai/stage_1/v2/response.txt) passed structural checks. Its findings still need contextual review. The current comparison exports cover v1.
+The participant selected [v2](ai/stage_1/v2/response.txt) for its improved ownership checks and more cautious handling of urgent requests. The [revision audit](docs/VALIDATION.md#stage-1-revision-audit) covers all 32 complaints and flags six drafts. No replies have been selected for reporting or sent.
 
-Run `python main.py compare --stage1 v1` once `ai/stage_1/v1/` contains the exact `prompt.md`, `input.json` and `response.txt`. Substitute the exact retry ID when applicable. The command rebuilds both sources and checks the snapshot, response structure, labels and ID coverage before refreshing files. Missing or stale evidence leaves prior files unchanged.
+Run `python main.py compare --stage1 v2` to reproduce those files. Use `v1` to replay the baseline. Each attempt directory contains the exact `prompt.md`, `input.json` and `response.txt`. Substitute the exact retry ID when applicable. The command rebuilds both sources and checks the snapshot, response structure, labels and ID coverage before refreshing files. Missing or stale evidence leaves prior files unchanged.
 
 The [comparison](customer_support/comparison.py) displays six pairwise agreement percentages for category and priority. Under `outputs/`, inspect `classification_comparison.csv` for all labels and quotation warnings, `discrepancies.csv` for disagreements and evidence, and `agreement_summary.csv` for counts and percentages. Preserve each attempt’s metrics and observations before rerunning. Check agreements too. The sample contains intentional inconsistencies and agreement cannot establish accuracy.
 
 Inspect `ai/stage_2/current_input.json` before sharing. It contains complaint IDs, original text, resolution flags, rule-based Python predictions and counts. Changing Stage 1 predictions alone leaves this input unchanged.
 
-The participant reviewed all 32 [Stage 1 baseline](ai/stage_1/v1/) results. The [v1 benchmark](docs/VALIDATION.md) preserves the six metrics, explanations for 24 discrepancies and decisions on all 32 drafts. Four of the eight complaints with full label agreement still had a flagged draft. No reply was sent. See the [technical specification](docs/SPEC.md) for the review criteria.
+The [v1 benchmark](docs/VALIDATION.md#agreement-on-v1) preserves all six rates and 24 discrepancies. The v2 comparison has 23 discrepancies. Even with full label agreement, C-120109 raised a security concern and its draft overstated the number of times the device returned. See the [selection rationale](docs/AI_WORKFLOW.md#stage-1-evidence-selection) and [review criteria](docs/SPEC.md).

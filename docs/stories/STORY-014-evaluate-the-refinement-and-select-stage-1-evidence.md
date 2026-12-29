@@ -13,7 +13,7 @@ So that I can retain safe findings and explain disagreements.
 ## Classification
 
 - HITL · Part 2 · 40 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED · 2026-12-29 · The participant accepted the [32 findings](../VALIDATION.md#independent-review-of-all-32-v2-results) and [selected v2](../AI_WORKFLOW.md#stage-1-evidence-selection).
 
 ## Assessment References
 
@@ -51,15 +51,15 @@ Explain Python comparison outcomes, uncertainty and limits of attributing change
 
 ## Acceptance Criteria
 
-- [ ] Confirm baseline notes exist first. Block stale or invalid revisions before contextual review.
-- [ ] Every result including agreements is checked for interpretation, evidence, expectations, labels and reply safety. Explain each discrepancy or grouped pattern.
-- [ ] Record the same §7 measurements as baseline, including warnings and unsupported claims. Justify selection even if tied or worse.
+- [x] Confirm baseline notes exist first. Block stale or invalid revisions before contextual review.
+- [x] Every result including agreements is checked for interpretation, evidence, expectations, labels and reply safety. Explain each discrepancy or grouped pattern.
+- [x] Record the same §7 measurements as baseline, including warnings and unsupported claims. Justify selection even if tied or worse.
 
 ## Testing and Verification
 
 Reconcile all six rates, coverage and differences against preserved baseline observations. Preserve revised observations before rerunning compare for a different selected ID.
 
-Record only observed results. Run applicable focused checks and regression discovery where available.
+The [revision audit](../VALIDATION.md#stage-1-revision-audit) reconciled all six rates, 23 discrepancies and nine full agreements. All 64 excerpts matched. The selected v2 replay reproduced four files exactly. Python 3.14.4 passed 13 focused tests and 38 discovery tests.
 
 ## Participant Actions
 

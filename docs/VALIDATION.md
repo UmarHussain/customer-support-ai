@@ -1,14 +1,97 @@
 # Validation
 
+## Stage 1 revision audit
+
+**2026-12-29 · Selected attempt `v2`.** The v1 metrics and participant decisions below were checked before refreshing the exports. Git showed no changes to the data, application, v1 evidence or comparison files since the baseline audit (`0487296`). Python 3.14.4 passed 13 focused tests (`tests.test_ai_stage1`, `tests.test_comparison`, `tests.test_compare`) and all 38 discovery tests, including rejection of stale or malformed evidence. Then `python main.py compare --stage1 v2` accepted the [archived attempt](../ai/stage_1/v2/) without a retry.
+
+Both snapshots and the working input matched all 32 original ID and text pairs in order. Each response covered each ID once. All 32 category and 32 priority excerpts in v2 were nonempty and matched literally, with zero empty or unmatched quotation warnings in either dimension. These checks cannot tell whether an excerpt supports the conclusion.
+
+### Agreement and coverage
+
+An independent count from source labels, processed Python predictions and the two saved responses reproduced the v1 benchmark and all six v2 console and CSV rates. Each denominator is 32 complaints. The comparison rows, discrepancy IDs, texts and evidence reconciled by ID. The Stage 2 working input still matched the expected fields and counts, including 13 resolved and 19 unresolved complaints. Repeating `compare --stage1 v2` reproduced all three CSVs and the working Stage 2 input byte for byte. Both sources, the Stage 1 working input and both attempt bundles stayed unchanged.
+
+| Pair | Category v1 | Category v2 | Priority v1 | Priority v2 |
+|---|---:|---:|---:|---:|
+| Python and AI | 26 (81.25%) | 25 (78.12%) | 25 (78.12%) | 26 (81.25%) |
+| Python and original | 19 (59.38%) | 19 (59.38%) | 17 (53.12%) | 17 (53.12%) |
+| AI and original | 24 (75.00%) | 24 (75.00%) | 15 (46.88%) | 16 (50.00%) |
+
+| v2 outcome | All agree | Original differs | Python differs | AI differs | All differ |
+|---|---:|---:|---:|---:|---:|
+| Category | 19 | 6 | 5 | 0 | 2 |
+| Priority | 14 | 12 | 2 | 3 | 1 |
+
+Of 13 category and 18 priority disagreements, eight overlap. That gives 23 distinct discrepancies and nine full agreements. All three sources and both attempts covered every category and priority. The original HIGH/MODERATE/LOW counts were 10/13/9, Python 5/17/10, v1 3/16/13 and v2 2/17/13. Python's MODERATE count includes two provisional cases (046 and 092). Only 034 and 061 remained HIGH in v2.
+
+### What changed
+
+IDs omit the common `C-120` prefix. Only two of the 64 AI labels changed. All 32 summaries, nine category excerpts, 11 priority excerpts, 28 expectations and all 32 drafts changed wording.
+
+- **090** moved from OTHER to PRODUCT_DEFECT. A missing adapter makes the replacement incomplete, although the complaint establishes neither damage nor malfunction. The original anticipates a return and Python has no matching category phrase. Now all three differ. The v2 category matches the participant's v1 judgment even though agreement with Python fell.
+- **109** moved from HIGH to MODERATE. It was the only row to leave the discrepancy export. Python matches the failed removal and the reference also says MODERATE. The returning device raises a security concern even without proof of intrusion. Full agreement can therefore conceal an escalation risk.
+
+The [v1 explanations](#interpreting-the-v1-discrepancies) still apply to the other 12 category and 18 priority differences. The same original data concerns in 025, 035 and 049 remain separate from the AI judgments. Neither later resolutions nor majority votes determine the impact at the time.
+
+### Reply wording and evidence
+
+- In v2, 28 drafts mention both ownership and a secure channel, including the 11 flagged for missing verification in v1. The other four discuss headphones (043), a coupon (047), damaged contents (053) and a malfunction (079). None of those four directly discloses private data or changes an account.
+- The three v1 offers to prioritize (034, 061, 109) are gone. The revised drafts offer to check options. In 109, both drafts still say “keeps reappearing” when the customer describes one return. In 049, “the available secure update process” may still assume a service exists.
+- All 32 v2 expectations use “likely”. A plausible inference still needs support. For example, 047 reports expiry without explicitly asking for reinstatement. In 037, the new priority excerpt refers to the first delivery. The earlier excerpt directly stated that the replacement had not arrived.
+
+### Independent review of all 32 v2 results
+
+Codex checked the [original text](../data/complaints.csv) against both v2 labels, both excerpts, the summary, the inferred expectation and the draft for every ID. The participant agreed with the findings and selected v2. **Hold** means the draft needs revision before use. **Pass** means no material reply concern was identified in this evaluation. Neither status authorizes sending or selects a reply for reporting.
+
+**26 drafts passed and six were flagged** (049, 053, 074, 084, 087, 109). Five were also flagged in the participant's v1 review. The sixth, 053, loses precision. One category (090), one priority (109) and one priority excerpt (037) also warrant scrutiny. These nine concerns span eight complaints. No separate summary or expectation was rejected. Expectations remain inferences throughout.
+
+| ID | v2 category / priority | Assessment against the original | Draft |
+|---|---|---|---|
+| 025 | PAYMENT / MODERATE | Duplicate billing warrants investigation. The text gives no amount or indication of serious loss. | Pass. Checks transactions before deciding on a correction. |
+| 026 | PAYMENT / MODERATE | Billing and delay are both active. Billing is a reasonable first concern given the financial exposure. The customer gives no preference. | Pass. Investigates both issues. |
+| 028 | DELIVERY / MODERATE | Two weeks late warrants follow-up. The customer gives no critical consequence. | Pass. Checks options without setting a date. |
+| 032 | DELIVERY / LOW | A routine address change. v2 leaves open whether a shipment already exists. | Pass. Checks ownership and feasibility. |
+| 034 | PAYMENT / HIGH | An unfamiliar charge raises a security concern. Fraud remains unconfirmed. | Pass. Checks urgent review options without promising priority. |
+| 035 | OTHER / MODERATE | Wrong size alone establishes neither a return request nor who made an error. v2 drops v1's attribution to fulfillment. | Pass. Compares ordered and delivered sizes before offering options. |
+| 036 | ACCOUNT / LOW | A request to change an email address gives no sign of lost access. | Pass. Requires ownership verification and leaves the process conditional. |
+| 037 | DELIVERY / MODERATE | **Weak priority evidence.** The excerpt about the first order explains tracking confusion. The missing replacement establishes the active problem more directly, as in v1. | Pass. Separates the two shipments. |
+| 043 | PRODUCT_DEFECT / MODERATE | Both resets failed to restore sound. No cause or danger is established. | Pass. Considers further troubleshooting and conditional remedies. |
+| 044 | OTHER / MODERATE | A blocked invoice download is an active failure. Nothing identifies a transaction or login failure. | Pass. Checks ownership before exploring alternative delivery. |
+| 046 | DELIVERY / MODERATE | A missed estimate supports follow-up despite Python's provisional priority. The duration is unknown. | Pass. Checks for an update without promising one. |
+| 047 | OTHER / LOW | Coupon expiry caused a missed opportunity. Reinstatement is a plausible wish only. | Pass. Checks terms and alternatives without guaranteeing a discount. |
+| 049 | ACCOUNT / LOW | The customer wants help changing a saved card. No failed charge is reported. | **Hold.** Ownership is covered, but “the available secure update process” assumes one exists. Check availability first. |
+| 053 | PRODUCT_DEFECT / MODERATE | Wet packaging and damaged contents support a damage claim. The cause and safety implications remain unknown. | **Hold.** v1 kept packaging and contents separate. “Your order arrived wet and damaged” risks implying the contents were wet. |
+| 056 | DELIVERY / MODERATE | The delivered status conflicts with non-receipt. Loss is possible and the shipment location is unknown. | Pass. Investigates the records without declaring the parcel lost. |
+| 057 | OTHER / LOW | A VAT invoice request gives no sign of a billing dispute or download failure. | Pass. Verifies ownership before checking availability and delivery. |
+| 059 | RETURN_REFUND / MODERATE | The expired label obstructs a return. Eligibility for another label is unknown. | Pass. Checks available alternatives. |
+| 061 | PAYMENT / HIGH | The customer denies authorizing a purchase. That warrants urgent investigation without assuming confirmed fraud. | Pass. Checks ownership and urgent review options. |
+| 062 | CUSTOMER_SERVICE / MODERATE | The customer reports incorrect information from an agent. Actual shipment status remains unknown. | Pass. Checks previous advice and verifies ownership before checking the shipment. |
+| 066 | DELIVERY / LOW | A split shipment can be in normal transit. A status inquiry is plausible and delay is unconfirmed. | Pass. Checks each shipment separately. |
+| 071 | PAYMENT / MODERATE | The duplicate charge concerns insurance. The text gives no scale of loss. | Pass. Makes correction conditional on checking billing records. |
+| 074 | ACCOUNT / LOW | A display name change is routine. No access problem is reported. | **Hold.** “Before making the change, then check” leaves the sequence unclear. Verify ownership, check what is possible, then act. |
+| 079 | PRODUCT_DEFECT / MODERATE | Failure after two weeks supports a malfunction. The product type, cause and critical impact are unknown. | Pass. Offers to check options without committing to replacement. |
+| 084 | ACCOUNT / LOW | The customer describes duplicate entries without identifying their type or consequences. | **Hold.** Verification and a safe merge check are improvements. Confirm which entries really are duplicates before merging. |
+| 087 | ACCOUNT / LOW | Changing authentication methods is sensitive even though no breach or lockout is reported. | **Hold.** Verify ownership, then check whether a change is supported before describing available methods. |
+| 090 | PRODUCT_DEFECT / MODERATE | **Category disputed.** A missing adapter establishes an incomplete replacement. The prompt's narrow damage or malfunction definition favors OTHER as in v1. The participant previously treated incompleteness as a defect. | Pass. Checks expected contents and possible remedies. |
+| 092 | DELIVERY / LOW | A parcel in another city may be on its normal route. The excerpt alone cannot establish urgency. Python's MODERATE is provisional. | Pass. Checks the route without alleging misrouting. |
+| 096 | ACCOUNT / LOW | Wallet linking is an account setup request. No payment failed. | Pass. Checks ownership and whether integration is supported. |
+| 098 | ACCOUNT / LOW | The request concerns notification preferences. There is no reported recovery attempt or compromise. | Pass. Requires verification and offers to explain security implications. |
+| 101 | ACCOUNT / LOW | A language preference plausibly belongs to account settings, though the customer does not mention an account. | Pass. Checks supported options before an update. |
+| 104 | DELIVERY / MODERATE | The wrong address is explicit. Recovery and any loss remain unknown. | Pass. Checks recovery or redelivery without guaranteeing either. |
+| 109 | ACCOUNT / MODERATE | **Priority disputed.** HIGH as in v1 is preferable. A device returned after a removal message, raising a security concern without proving unauthorized access. | **Hold.** Both attempts say “keeps reappearing”. The text reports one return. Acknowledge that single event. |
+
+**Escalation judgment.** The participant preferred HIGH in v1 for 025, 026, 028, 037, 056, 071, 090 and 104 because of financial exposure, delay, replacement problems or risk of parcel loss. These deserve prompt investigation. MODERATE is defensible under the stated impact definitions because the text leaves the scale of loss or disruption unclear. In 109, the apparent failure of a security control itself meets the security concern criterion. All raw labels remain unchanged.
+
+**Selection and replay.** The participant chose [v2 for its safer drafts](AI_WORKFLOW.md#stage-1-evidence-selection) despite the concerns above. Of the nine full agreements, 109 still needs attention. Differences in review method and model variability prevent attributing the reduction from 13 flagged drafts to six solely to the prompt. After selection the 13 focused and 38 discovery tests passed again. The selected comparison reproduced all four exports byte for byte. Both attempts remain archived and the final review is still open.
+
 ## Stage 1 refinement — 2026-12-28 to 2026-12-29
 
 **Capture on December 29.** The participant confirmed one submission of the inspected, unchanged v2 prompt and input in an unpersonalized ChatGPT Temporary Chat using GPT-6.3 Astra with Medium reasoning. The reply was initially not visible. The participant saved the [complete raw response](../ai/stage_1/v2/response.txt) unchanged (25,548 bytes). There was no separate retry.
 
-The offline Stage 1 loader accepted the saved JSON without writing comparison exports. An additional check found no duplicate keys. All 32 IDs appeared once in input order with exactly eight string fields each. All 64 quotations matched the source text with zero warnings. After capture, Python 3.14.4 passed 14 focused tests and all 38 discovery tests. These checks establish structure and literal matches only. Contextual review and version selection remain pending.
+The offline Stage 1 loader accepted the saved JSON without writing comparison exports. An additional check found no duplicate keys. All 32 IDs appeared once in input order with exactly eight string fields each. All 64 quotations matched the source text with zero warnings. After capture, Python 3.14.4 passed 14 focused tests and all 38 discovery tests. These checks established structure and literal matches only. Contextual review and version selection were pending at capture.
 
 Before submission, the Python 3.14.4 Stage 1 exporter rebuilt the [v2 input](../ai/stage_1/v2/input.json) from the original CSVs. All 32 ID and text pairs matched an independent CSV read in ID order. The 4,007 bytes matched both v1 and the working input. Inspection found no apparent identities, contact details, order identifiers, amounts or credentials in the free text.
 
-Git showed no changes to either source, the Python application, the specification or v1 evidence since baseline capture (`60cc185`). The v1 comparison exports remain in place.
+Git showed no changes to either source, the Python application, the specification or v1 evidence since baseline capture (`60cc185`). The v1 comparison exports remained in place during capture.
 
 Running `prepare` in a temporary directory reproduced both CSV exports and the working Stage 1 input byte for byte. Comparing the two prompts showed one added paragraph on [draft safety](AI_WORKFLOW.md#stage-1-prompt-refinement). No label, definition, output field or record-specific example changed.
 

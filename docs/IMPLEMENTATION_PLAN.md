@@ -1,6 +1,6 @@
 # Implementation roadmap and progress tracker
 
-**STORY-001 through STORY-013 completed.** STORY-014 is next.
+**STORY-001 through STORY-014 completed.** STORY-015 is next.
 
 ## Execution order
 
@@ -25,7 +25,7 @@ Follow the rows in order, one requested story at a time. Every ID in **Requires*
 | [011 Obtain baseline](stories/STORY-011-conduct-the-initial-independent-ai-analysis.md) | Astra Medium | 001, 007 | HITL | 2 | 20 | P2 1–3,5–6 · AI 1,3,6 · S3 | COMPLETED | 2026-12-28 · [Baseline v1](AI_WORKFLOW.md) archived after participant inspection. [Checks](VALIDATION.md) matched all 32 inputs and passed 38 tests. |
 | [012 Audit baseline](stories/STORY-012-evaluate-the-baseline-ai-analysis.md) | Astra High | 010, 011 | HITL | 2 | 35 | P2 1–3,5–6 · AI 4–5 · P3 6–7 | COMPLETED | 2026-12-28 · [v1 audit](VALIDATION.md) recorded 32 participant decisions, six metrics, 24 discrepancies, zero quotation warnings and 13 flagged drafts. Passed 13 focused and 38 total tests. All four exports reproduced. |
 | [013 Refine prompt](stories/STORY-013-conduct-a-genuine-prompt-refinement-experiment.md) | Astra Medium | 012 | HITL | 2 | 20 | AI 1–3,6 · S3 | COMPLETED | 2026-12-29 · [v2 refinement](AI_WORKFLOW.md#stage-1-prompt-refinement) archived on identical inputs. [Checks](VALIDATION.md) passed for 32 IDs and 64 quotations, 14 focused and 38 total tests. |
-| [014 Audit revision and select](stories/STORY-014-evaluate-the-refinement-and-select-stage-1-evidence.md) | Astra High | 013 | HITL | 2 | 40 | P2 1–3,5–6 · AI 2,4–5 · P3 6–7 | NOT_STARTED | — |
+| [014 Audit revision and select](stories/STORY-014-evaluate-the-refinement-and-select-stage-1-evidence.md) | Astra High | 013 | HITL | 2 | 40 | P2 1–3,5–6 · AI 2,4–5 · P3 6–7 | COMPLETED | 2026-12-29 · Participant [selected v2](AI_WORKFLOW.md#stage-1-evidence-selection). [Audit](VALIDATION.md#stage-1-revision-audit) covered 32 IDs, 23 discrepancies, zero quotation warnings and six flagged drafts. Passed 13 focused and 38 total tests. Four exports reproduced. |
 | [015 Validate business links](stories/STORY-015-validate-ai-issue-groups-recommendations-and-actions.md) | Astra Medium | 010 | AFK | 3 | 35 | P3 5,8,10 · P2 4,6–7 | NOT_STARTED | — |
 | [016 Validate draft selections](stories/STORY-016-validate-selected-evidence-without-final-approval.md) | Astra Medium | 015 | AFK | 3 | 30 | P3 5–7 · W 1,3–4 | NOT_STARTED | — |
 | [017 Obtain business analysis](stories/STORY-017-conduct-the-stage-2-business-analysis.md) | Astra High | 014 | HITL | 2 | 20 | P2 4,6–7 · AI 1,3,6 · P3 5,10 | NOT_STARTED | — |
@@ -56,6 +56,8 @@ Full scope needs a 22% reduction in estimated time. Feasibility is unproven. Pro
 After 006, all six Part 1 stories are complete. The remaining estimates are 170 minutes for Part 2 and 410 minutes for Part 3 (580 minutes total). Recorded Part 1 durations are incomplete, so an exact remaining overall budget cannot yet be calculated. The remaining estimates still require reductions to meet the ten-hour limit.
 
 After 010, remaining estimates total 460 minutes (170 for Part 2 and 290 for Part 3). This fits ten hours only if work through 010 took at most 140 minutes. Actual durations are incomplete. STORY-010 took about 5 minutes of Part 3 time including checks and notes.
+
+After 014, remaining estimates total 345 minutes (55 for Part 2 and 290 for Part 3). This fits ten hours if work through 014 took at most 255 minutes. Earlier durations are incomplete. STORY-014 took about 21 minutes of elapsed Part 2 time through selection and replay, including review pauses.
 
 - **Part 1** — Skip exact frequency balancing. Use plain display, compact rules and one reusable summary.
 - **Part 2** — Use one interaction per version when reliable. Focus the revision on one observed weakness and group repeated explanations after checking every finding.
