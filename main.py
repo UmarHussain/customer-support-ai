@@ -5,7 +5,8 @@ from functools import partial
 from pathlib import Path
 
 from customer_support.ai_io import (
-    load_request, stage1_content, stage2_content, stage2_input,
+    load_request, read_json_object, selected_attempt, stage1_content,
+    stage2_content, stage2_input,
 )
 from customer_support.ai_provider import AIProvider, read_saved_response
 from customer_support.ai_validation import validate_stage1, validate_stage2
@@ -209,6 +210,56 @@ def compare(project: Path, evidence_id: str) -> int:
     return refresh(project, outputs, "compare", 2)
 
 
+def validate_only(project: Path) -> int:
+    ai_dir = project / "ai"
+    try:
+        records = load_sample(project)
+    except ValueError as error:
+        print(f"Cannot validate: {error}\nCorrect the indicated file and retry. "
+              "No files changed.", file=sys.stderr)
+        return 1
+    try:
+        review = read_json_object(ai_dir / "review.json")
+    except ValueError as error:
+        print(f"{error}\nProvide ai/review.json with stage_1_version and "
+              "stage_2_version. No files changed.", file=sys.stderr)
+        return 1
+
+    failed = False
+    try:
+        first = selected_attempt(ai_dir, review, "stage_1")
+        results, warnings = load_stage1(project, first, records)
+        print(f"Stage 1 {first} coverage: {len(results)}/{len(records)} complaints")
+        for identifier in sorted(warnings):
+            for warning in warnings[identifier]:
+                print(f"Stage 1 {identifier}: {warning}", file=sys.stderr)
+    except ValueError as error:
+        print(f"Cannot validate Stage 1: {error}", file=sys.stderr)
+        failed = True
+
+    try:
+        second = selected_attempt(ai_dir, review, "stage_2")
+        graph = load_stage2(project, second, records)
+        print(f"Stage 2 {second} coverage: "
+              f"{len(graph.complaint_issues)}/{len(records)} complaints, "
+              f"{len(graph.issues)} issues, "
+              f"{len(graph.recommendations)} recommendations, "
+              f"{len(graph.actions)} actions")
+        for warning in graph.warnings:
+            print(warning, file=sys.stderr)
+    except ValueError as error:
+        print(f"Cannot validate Stage 2: {error}", file=sys.stderr)
+        failed = True
+
+    if failed:
+        print("Check ai/review.json and select valid saved attempts or obtain "
+              "fresh evidence. No files changed.", file=sys.stderr)
+        return 1
+    print("Automated checks passed only. Participant review and submission "
+          "readiness were not checked. No files changed.")
+    return 0
+
+
 def refresh(
     project: Path, outputs: dict[str, str], command: str, stage: int,
 ) -> int:
@@ -235,8 +286,13 @@ def main() -> int:
     commands.add_parser("prepare", help="Display complaints and prepare exports")
     comparison = commands.add_parser("compare", help="Compare saved Stage 1 labels")
     comparison.add_argument("--stage1", required=True, help="Stage 1 attempt ID")
+    report = commands.add_parser("report", help="Check selected AI evidence")
+    report.add_argument("--validate-only", action="store_true", required=True,
+                        help="Check both attempts without writing files")
     args = parser.parse_args()
     project = Path(__file__).resolve().parent
+    if args.command == "report":
+        return validate_only(project)
     if args.command == "compare":
         return compare(project, args.stage1)
     return prepare(project)

@@ -1,5 +1,13 @@
 # Validation
 
+## Read-only evidence validation
+
+On 2026-12-29, Python 3.14.4 passed all 6 [validation command tests](../tests/test_validate_only.py) and all 53 tests in discovery. With only two attempt IDs and no outputs directory, both stages covered 2/2 synthetic complaints. The command returned zero while warning about sample size, empty and unmatched quotations, repeated membership, mixed categories and empty recommendation and action lists.
+
+Completed and unfinished review fixtures also passed with unusable working exports. Invalid sources, missing or malformed reviews, invalid IDs, stale snapshots and an invalid Stage 2 response returned 1. A valid stage still showed coverage when the other failed. Directory entries and file bytes matched before and after each fixture run, including a seeded report.
+
+In the project, `python main.py report --validate-only` returned 1 for missing `ai/review.json`. No genuine Stage 2 attempt was available. These checks establish neither factual accuracy nor submission readiness.
+
 ## Stage 2 structural checks
 
 On 2026-12-29, Python 3.14.4 passed all 9 tests in `python -m unittest discover -s tests -p test_ai_stage2.py` and all 47 in `python -m unittest discover -s tests`. In a temporary project copy, `python main.py compare --stage1 v2` reproduced the three comparison CSVs and Stage 2 input byte for byte.

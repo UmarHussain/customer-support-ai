@@ -49,4 +49,6 @@ The [v1 benchmark](docs/VALIDATION.md#agreement-on-v1) preserves all six rates a
 
 The [validator](customer_support/ai_validation.py) checks that every complaint belongs to one primary issue and traces actions through recommendations to those issues. It counts repeated references within a group once and flags them for review, along with mixed Python categories and empty proposal lists. A change in resolution status requires fresh Stage 2 evidence.
 
-These checks are available in Python and covered by [synthetic tests](docs/VALIDATION.md#stage-2-structural-checks). There is no Stage 2 command yet. The participant still needs to check each grouping and proposal against the original complaints.
+Once both attempts are saved, enter their exact directory names in `ai/review.json` under `stage_1_version` and `stage_2_version`. These two keys alone are sufficient for `python main.py report --validate-only`. It rebuilds both inputs from the original CSVs, shows coverage and warnings, and leaves all files unchanged.
+
+Exit code 1 indicates a source, selection or evidence error. Check the named file and obtain fresh evidence for stale inputs. Exit code 0 means only that automated checks passed. [Synthetic runs](docs/VALIDATION.md#read-only-evidence-validation) show how warnings can remain. The participant must still check every finding against the original complaints before final reporting.

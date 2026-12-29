@@ -13,7 +13,7 @@ So that I can resolve invalid evidence without changing deliverables.
 ## Classification
 
 - AFK · Part 3 · 30 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED
 
 ## Assessment References
 
@@ -51,11 +51,13 @@ Separate Python command status from factual AI verification and final readiness.
 
 ## Acceptance Criteria
 
-- [ ] Valid IDs alone or a completed review pass automated checks with no new files. State the limited meaning of success.
-- [ ] Missing or blank IDs, malformed selections, stale inputs or invalid attempts return nonzero with corrective details.
-- [ ] Show both stages’ warnings and coverage, including small-sample warnings and empty proposal diagnostics without enforcing final gates.
+- [x] Valid IDs alone or a completed review pass automated checks with no new files. State the limited meaning of success.
+- [x] Missing or blank IDs, malformed selections, stale inputs or invalid attempts return nonzero with corrective details.
+- [x] Show both stages’ warnings and coverage, including small-sample warnings and empty proposal diagnostics without enforcing final gates.
 
 ## Testing and Verification
+
+[Observed results](../VALIDATION.md#read-only-evidence-validation) cover temporary selections, directory and byte comparisons, and the missing project review.
 
 Run with temporary draft and completed fixtures, missing output directories and seeded files. Compare directory contents and bytes before and after success and failure.
 

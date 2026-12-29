@@ -85,6 +85,25 @@ def read_json_object(path: Path) -> dict:
     return value
 
 
+def selected_attempt(ai_dir: Path, review: dict, stage: str) -> str:
+    """Match the exact directory name even on case-insensitive filesystems."""
+    key = f"{stage}_version"
+    evidence_id = review.get(key)
+    if not isinstance(evidence_id, str) or not evidence_id.strip():
+        raise ValueError(f"review.json: {key} needs a nonblank evidence ID")
+    try:
+        directory = attempt_path(ai_dir, stage, evidence_id)
+    except ValueError as error:
+        raise ValueError(f"review.json: {key}: {error}") from error
+    try:
+        for entry in directory.parent.iterdir():
+            if entry.name == evidence_id and entry.is_dir():
+                return evidence_id
+    except OSError as error:
+        raise ValueError(f"Cannot read {directory.parent}: {error}") from error
+    raise ValueError(f"review.json: {key} has no exact match at {directory}")
+
+
 def check_stage2_types(snapshot: dict, path: Path) -> None:
     """After equality, distinguish JSON booleans, integers and floats."""
     for row in snapshot["complaints"]:
