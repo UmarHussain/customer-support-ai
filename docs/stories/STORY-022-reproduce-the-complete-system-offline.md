@@ -13,7 +13,7 @@ So that I can inspect consistent outputs from saved evidence.
 ## Classification
 
 - AFK · Part 3 · 30 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED
 
 ## Assessment References
 
@@ -51,11 +51,13 @@ Compare orchestration with a Java application service. Separate deterministic fi
 
 ## Acceptance Criteria
 
-- [ ] An empty output area produces exactly six outputs and two inputs matching individual commands. Repeated runs are byte-stable.
-- [ ] Stale evidence, incomplete review or final shortfalls fail before any replacement, without partial fallback.
-- [ ] An injected write failure identifies refreshed and untouched files and preserves the failing old file. Originals, evidence, decisions and docs remain unchanged.
+- [x] An empty output area produces exactly six outputs and two inputs matching individual commands. Repeated runs are byte-stable.
+- [x] Stale evidence, incomplete review or final shortfalls fail before any replacement, without partial fallback.
+- [x] An injected write failure identifies refreshed and untouched files and preserves the failing old file. Originals, evidence, decisions and docs remain unchanged.
 
 ## Testing and Verification
+
+[Observed results](../VALIDATION.md#offline-replay) cover synthetic replay, failure handling and the genuine incomplete-review stop.
 
 Run temporary fixture integration from another directory with no network or prior exports. Seed old files, change stage context, simulate write errors and compare contents and exit codes.
 

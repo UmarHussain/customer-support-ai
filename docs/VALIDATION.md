@@ -1,5 +1,15 @@
 # Validation
 
+## Offline replay
+
+2026-12-29 · Python 3.14.4 passed 6 tests with `python -m unittest discover -s tests -p test_report.py` and 74 with `python -m unittest discover -s tests`.
+
+From outside a temporary synthetic project with socket creation disabled and no exports, `all` loaded, classified and summarized once. It created exactly five CSVs, one Markdown report and two working inputs. All eight matched a second run and the individual `prepare`, `compare --stage1 fixture` and `report` commands byte for byte.
+
+Changed complaint text, changed resolution status, incomplete review and missing reply selections each returned 1 before any replacement. A simulated lock on `classification_comparison.csv` returned 1 after both dataset exports and the Stage 1 working input were refreshed. The command listed all five unchanged files, including the locked original. File comparisons also confirmed that sources, saved attempts, decisions and authored notes stayed intact.
+
+With genuine evidence, `python main.py all` covered 32/32 complaints in Stage 1 v2 and Stage 2 v1, reported mixed Python categories in ISS006 and stopped at the incomplete participant review with exit code 1. No files changed. Successful replay with genuine decisions remains unverified.
+
 ## Management report
 
 2026-12-29 · Python 3.14.4 passed 3 focused tests with `python -m unittest discover -s tests -p test_report.py` and 71 tests with `python -m unittest discover -s tests`.

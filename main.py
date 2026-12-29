@@ -13,7 +13,7 @@ from customer_support.ai_validation import (
     apply_review, require_reporting_ready, validate_stage1, validate_stage2,
 )
 from customer_support.classification import classify_category, classify_priority
-from customer_support.comparison import compare_classifications
+from customer_support.comparison import ComparisonResult, compare_classifications
 from customer_support.complaint_stats import ComplaintSummary, calculate_summary
 from customer_support.data_io import (
     AGREEMENT_FIELDS, COMPARISON_FIELDS, DISCREPANCY_FIELDS, comparison_row,
@@ -157,19 +157,29 @@ def prepare(project: Path) -> int:
         )
         return 1
 
+    processed = classify_records(records)
+    for (customer, complaint), (_, category, priority) in zip(
+        records, processed, strict=True
+    ):
+        display_record(customer, complaint, category, priority)
+    display_summary(calculate_summary(processed))
+    return refresh(project, preparation_outputs(records, processed), "prepare", 1)
+
+
+def preparation_outputs(
+    records: list[tuple[Customer, Complaint]],
+    processed: list[tuple[Complaint, CategoryResult, PriorityResult]],
+) -> dict[str, str]:
     originals = [
         original_row(customer, complaint) for customer, complaint in records
     ]
-    exported = []
-    processed = []
-    for (customer, complaint), original in zip(records, originals, strict=True):
-        result = classify_category(complaint.complaint_text)
-        priority = classify_priority(complaint.complaint_text)
-        display_record(customer, complaint, result, priority)
-        processed.append((complaint, result, priority))
-        exported.append(processed_row(original, result, priority))
-    display_summary(calculate_summary(processed))
-    outputs = {
+    exported = [
+        processed_row(original, category, priority)
+        for original, (_, category, priority) in zip(
+            originals, processed, strict=True
+        )
+    ]
+    return {
         "outputs/original_customer_complaints.csv": csv_content(
             ORIGINAL_FIELDS, originals
         ),
@@ -178,7 +188,6 @@ def prepare(project: Path) -> int:
         ),
         "ai/stage_1/current_input.json": stage1_content(records),
     }
-    return refresh(project, outputs, "prepare", 1)
 
 
 def compare(project: Path, evidence_id: str) -> int:
@@ -204,7 +213,16 @@ def compare(project: Path, evidence_id: str) -> int:
         measure = format_measure(row["agreement_percentage"], "%")
         print(f"{row['comparison']} {row['dimension']}: {measure}")
 
-    outputs = {
+    outputs = comparison_outputs(result, processed, calculate_summary(processed))
+    return refresh(project, outputs, "compare", 2)
+
+
+def comparison_outputs(
+    result: ComparisonResult,
+    processed: list[tuple[Complaint, CategoryResult, PriorityResult]],
+    summary: ComplaintSummary,
+) -> dict[str, str]:
+    return {
         "outputs/classification_comparison.csv": csv_content(
             COMPARISON_FIELDS, [comparison_row(r) for r in result.comparisons]
         ),
@@ -214,14 +232,11 @@ def compare(project: Path, evidence_id: str) -> int:
         "outputs/agreement_summary.csv": csv_content(
             AGREEMENT_FIELDS, [comparison_row(r) for r in result.agreement_summary]
         ),
-        "ai/stage_2/current_input.json": stage2_content(
-            processed, calculate_summary(processed)
-        ),
+        "ai/stage_2/current_input.json": stage2_content(processed, summary),
     }
-    return refresh(project, outputs, "compare", 2)
 
 
-def report(project: Path, validate_only: bool) -> int:
+def report(project: Path, validate_only: bool, *, replay: bool = False) -> int:
     ai_dir = project / "ai"
     try:
         records = load_sample(project)
@@ -283,9 +298,15 @@ def report(project: Path, validate_only: bool) -> int:
         print(f"Cannot generate report: {error}\nCheck the sample, evidence "
               "and ai/review.json. No files changed.", file=sys.stderr)
         return 1
-    content = management_report(summary, ranks, reviewed)
-    outputs = {"outputs/management_report.md": content}
-    return refresh(project, outputs, "report")
+    outputs = {}
+    if replay:
+        comparison = compare_classifications(processed, results, warnings)
+        outputs.update(preparation_outputs(records, processed))
+        outputs.update(comparison_outputs(comparison, processed, summary))
+    outputs["outputs/management_report.md"] = management_report(
+        summary, ranks, reviewed
+    )
+    return refresh(project, outputs, "all" if replay else "report")
 
 
 def refresh(
@@ -315,6 +336,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Customer support records")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("prepare", help="Display complaints and prepare exports")
+    commands.add_parser("all", help="Reproduce all outputs offline after review")
     comparison = commands.add_parser("compare", help="Compare saved Stage 1 labels")
     comparison.add_argument("--stage1", required=True, help="Stage 1 attempt ID")
     reporting = commands.add_parser("report", help="Write management report")
@@ -322,6 +344,8 @@ def main() -> int:
                            help="Check both attempts without writing files")
     args = parser.parse_args()
     project = Path(__file__).resolve().parent
+    if args.command == "all":
+        return report(project, validate_only=False, replay=True)
     if args.command == "report":
         return report(project, args.validate_only)
     if args.command == "compare":

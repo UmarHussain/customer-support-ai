@@ -68,3 +68,9 @@ After review, [issue rankings](customer_support/complaint_stats.py) require exac
 After the participant completes the review and selects supported replies, run `python main.py report`. It rebuilds the baseline from both original CSVs, checks the selected evidence, applies exclusions and ranks verified issues. It refreshes only `outputs/management_report.md`. A failed prerequisite leaves prior files unchanged.
 
 The [report formatter](customer_support/reporting.py) separates frequent concerns from urgent ones and links proposed actions to recommendations. Selected replies remain unsent drafts. The current review is incomplete, so the command exits with code 1. [Report checks](docs/VALIDATION.md#management-report) used temporary synthetic evidence.
+
+## Reproduce everything offline
+
+After the same review checks pass, run `python main.py all`. It reads the originals and the saved attempts selected in `ai/review.json`. No previous exports, network access or new AI responses are needed. It prepares five CSVs, the management report and both stages’ `current_input.json` files in memory before writing.
+
+Failed prerequisites leave every file unchanged. A write failure stops the run and lists refreshed and unchanged files. Fix the write problem and rerun `all` before using the set. [Offline replay checks](docs/VALIDATION.md#offline-replay) used a synthetic completed review. The current participant review still blocks genuine replay.

@@ -2,7 +2,7 @@ import io
 import json
 import sys
 import unittest
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import chdir, redirect_stderr, redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -14,7 +14,7 @@ from customer_support.data_io import load_records
 from customer_support.reporting import baseline
 
 
-class ReportTests(unittest.TestCase):
+class ReviewedProject(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -109,22 +109,30 @@ class ReportTests(unittest.TestCase):
     def snapshot(self):
         return {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
 
-    def run_report(self, expected):
-        path = self.root / "ai/review.json"
-        path.write_bytes(json.dumps(self.review).encode())
-        before = self.snapshot()
+    def run_command(self, expected, *args):
         err = io.StringIO()
         with (
+            chdir(self.root.parent),
             patch.object(main, "__file__", str(self.root / "main.py")),
-            patch.object(sys, "argv", ["main.py", "report"]),
+            patch.object(sys, "argv", ["main.py", *args]),
+            patch("socket.socket", side_effect=AssertionError("Offline only")),
             redirect_stdout(io.StringIO()), redirect_stderr(err),
         ):
             status = main.main()
         self.assertEqual(status, expected, err.getvalue())
+        return err.getvalue()
+
+
+class ReportTests(ReviewedProject):
+    def run_report(self, expected):
+        path = self.root / "ai/review.json"
+        path.write_bytes(json.dumps(self.review).encode())
+        before = self.snapshot()
+        message = self.run_command(expected, "report")
         if not expected:
             before[self.report] = self.report.read_bytes()
         self.assertEqual(self.snapshot(), before)
-        return err.getvalue()
+        return message
 
     def test_report_only_from_sources_and_reviewed_attempts(self):
         self.run_report(0)
@@ -177,3 +185,105 @@ class ReportTests(unittest.TestCase):
         lines = baseline(calculate_summary([]))
         self.assertIn("- EMAIL — 0 (N/A)", lines)
         self.assertIn("Resolved — 0 (N/A)", "\n".join(lines))
+
+
+class OfflineReplayTests(ReviewedProject):
+    files = (
+        "outputs/original_customer_complaints.csv",
+        "outputs/processed_complaints.csv",
+        "ai/stage_1/current_input.json",
+        "outputs/classification_comparison.csv",
+        "outputs/discrepancies.csv",
+        "outputs/agreement_summary.csv",
+        "ai/stage_2/current_input.json",
+        "outputs/management_report.md",
+    )
+
+    def setUp(self):
+        super().setUp()
+        self.decisions = self.root / "ai/review.json"
+        self.decisions.write_bytes(json.dumps(self.review).encode())
+        (self.root / "docs").mkdir()
+        (self.root / "docs/VALIDATION.md").write_bytes(b"Author notes")
+
+    def seed_old_files(self):
+        self.report.parent.mkdir(exist_ok=True)
+        for name in self.files:
+            (self.root / name).write_bytes(b"old")
+
+    def test_clean_replay_matches_repeat_and_individual_commands(self):
+        before = self.snapshot()
+        with (
+            patch.object(main, "load_records", wraps=load_records) as load,
+            patch.object(
+                main, "calculate_summary", wraps=calculate_summary
+            ) as stats,
+            patch.object(
+                main, "classify_records", wraps=main.classify_records
+            ) as classify,
+        ):
+            self.run_command(0, "all")
+        for operation in (load, stats, classify):
+            operation.assert_called_once()
+        replay = self.snapshot()
+        self.assertEqual(replay.keys() - before.keys(),
+                         {self.root / name for name in self.files})
+        for path, content in before.items():
+            self.assertEqual(replay[path], content)
+        self.run_command(0, "all")
+        self.assertEqual(self.snapshot(), replay)
+        self.seed_old_files()
+        self.run_command(0, "prepare")
+        self.run_command(0, "compare", "--stage1", "fixture")
+        self.run_command(0, "report")
+        self.assertEqual(self.snapshot(), replay)
+
+    def test_preflight_preserves_all_files(self):
+        self.seed_old_files()
+        complaints = self.root / "data/complaints.csv"
+        source = complaints.read_bytes()
+        draft = dict(self.review, review_completed=False)
+        no_replies = dict(self.review, selected_response_ids=[])
+        cases = [
+            (complaints, source.replace(b"SECRET", b"Changed"), "Stage 1"),
+            (complaints, source.replace(b"true,ORD9,34.56,Fixed", b"false,,,"),
+             "Stage 2"),
+            (self.decisions, json.dumps(draft).encode(), "review_completed"),
+            (self.decisions, json.dumps(no_replies).encode(), "accepted reply"),
+        ]
+        for path, changed, reason in cases:
+            with self.subTest(reason=reason):
+                original = path.read_bytes()
+                path.write_bytes(changed)
+                before = self.snapshot()
+                with patch.object(main, "replace_file") as write:
+                    message = self.run_command(1, "all")
+                write.assert_not_called()
+                self.assertIn(reason, message)
+                if path == complaints:
+                    self.assertIn(f"Cannot validate {reason}", message)
+                    self.assertIn("stale input", message)
+                self.assertEqual(self.snapshot(), before)
+                path.write_bytes(original)
+
+    def test_failed_replacement_preserves_old_file_and_lists_progress(self):
+        self.run_command(0, "all")
+        complete = self.snapshot()
+        self.seed_old_files()
+        expected = self.snapshot()
+        replace = Path.replace
+
+        def fail_on_comparison(temporary, destination):
+            if destination == self.root / self.files[3]:
+                raise PermissionError("Locked")
+            return replace(temporary, destination)
+
+        with patch.object(Path, "replace", fail_on_comparison):
+            message = self.run_command(1, "all")
+        for name in self.files[:3]:
+            expected[self.root / name] = complete[self.root / name]
+        self.assertEqual(self.snapshot(), expected)
+        lines = message.splitlines()
+        self.assertIn("Refreshed: " + ", ".join(self.files[:3]), lines)
+        self.assertIn("Unchanged: " + ", ".join(self.files[3:]), lines)
+        self.assertIn(f"Cannot write {self.files[3]}: Locked", message)
