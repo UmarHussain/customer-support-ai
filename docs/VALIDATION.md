@@ -1,5 +1,15 @@
 # Validation
 
+## Management report
+
+2026-12-29 · Python 3.14.4 passed 3 focused tests with `python -m unittest discover -s tests -p test_report.py` and 71 tests with `python -m unittest discover -s tests`.
+
+Inspected all five sections from a temporary reviewed fixture without generated inputs. Its 20 customers made 20 CHAT complaints with a mean rating of 3.00. One case was resolved (5.00%). Of two HIGH cases, one remained open. All 18 MODERATE cases were open, including one provisional decision. LOW was zero. An empty baseline displayed N/A for undefined measures.
+
+Double billing led criticality with one unresolved HIGH, followed by delay and an unclear request. Delays led frequency with 17 complaints, followed by two double charges. The singleton appeared only in the critical ranking. Checked the inferred expectation, potential impact, tracking proposal, action, owner, timeframe, outcome and single selected draft. Excluded impact, rejected proposal and linked action, unselected drafts and private source fields were absent. Repeat generation matched. Incomplete review, missing selections and stale evidence preserved all fixture files.
+
+On genuine Stage 1 v2 and Stage 2 v1, `report --validate-only` covered 32/32 at both stages with the ISS006 mixed-category warning. `report` exited 1 on the incomplete review. No genuine report was written. Fixture checks cannot establish factual support or reply safety for the genuine sample.
+
 ## Issue ranking and reporting readiness
 
 On 2026-12-29 with Python 3.14.4, `python -m unittest discover -s tests -p test_reporting_readiness.py` passed 7 tests. Full discovery passed all 68 tests.

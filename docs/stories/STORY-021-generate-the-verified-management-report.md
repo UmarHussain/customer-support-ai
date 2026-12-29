@@ -13,7 +13,7 @@ So that I can decide which issues and responses need attention.
 ## Classification
 
 - AFK · Part 3 · 35 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED
 
 ## Assessment References
 
@@ -51,11 +51,13 @@ Separate Python presentation from calculation and label AI inferences and draft 
 
 ## Acceptance Criteria
 
-- [ ] Check all five sections, baseline numbers, three supported rankings, recurrence, accepted expectations and potential impacts.
-- [ ] Recommendations connect to actions with owners, timeframes and outcomes. Only selected supported drafts appear.
-- [ ] Excluded claims and private fields are absent. Failed gates preserve an existing report and other artifacts.
+- [x] Check all five sections, baseline numbers, three supported rankings, recurrence, accepted expectations and potential impacts.
+- [x] Recommendations connect to actions with owners, timeframes and outcomes. Only selected supported drafts appear.
+- [x] Excluded claims and private fields are absent. Failed gates preserve an existing report and other artifacts.
 
 ## Testing and Verification
+
+[Observed results](../VALIDATION.md#management-report) cover synthetic report generation and the genuine incomplete-review stop.
 
 Run temporary reviewed fixtures without generated inputs. Assert key values and headings, zero and unavailable formatting, unsafe excluded content absence and nonzero failures without whole-document snapshots.
 

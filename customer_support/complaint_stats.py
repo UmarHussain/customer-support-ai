@@ -13,13 +13,17 @@ class ComplaintSummary:
     channels: dict[str, int]
     resolved: int
     unresolved: int
-    unresolved_high: int
+    unresolved_priorities: dict[str, int]
     provisional: int
     mean_rating: float | None
     resolution_rate: float | None
     category_percentages: dict[str, float | None]
     priority_percentages: dict[str, float | None]
     channel_percentages: dict[str, float | None]
+
+    @property
+    def unresolved_high(self) -> int:
+        return self.unresolved_priorities["HIGH"]
 
 
 def percentage(count: int, total: int) -> float | None:
@@ -39,7 +43,8 @@ def calculate_summary(
     categories = dict.fromkeys(CATEGORIES, 0)
     priorities = dict.fromkeys(PRIORITIES, 0)
     channels = dict.fromkeys(CHANNELS, 0)
-    resolved = unresolved_high = provisional = rating_total = 0
+    unresolved_priorities = dict.fromkeys(PRIORITIES, 0)
+    resolved = provisional = rating_total = 0
 
     for complaint, category, priority in records:
         customers.add(complaint.customer_id)
@@ -49,8 +54,8 @@ def calculate_summary(
         rating_total += complaint.customer_rating
         if complaint.is_resolved:
             resolved += 1
-        elif priority.python_priority == "HIGH":
-            unresolved_high += 1
+        else:
+            unresolved_priorities[priority.python_priority] += 1
         if priority.priority_review_required:
             provisional += 1
 
@@ -66,7 +71,7 @@ def calculate_summary(
         channels=channels,
         resolved=resolved,
         unresolved=total - resolved,
-        unresolved_high=unresolved_high,
+        unresolved_priorities=unresolved_priorities,
         provisional=provisional,
         mean_rating=rating_total / total if total else None,
         resolution_rate=percentage(resolved, total),
