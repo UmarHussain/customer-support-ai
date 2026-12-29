@@ -18,7 +18,7 @@ class ReviewedProject(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name)
+        self.root = Path(temp.name).resolve()
         self.report = self.root / "outputs/management_report.md"
         data = self.root / "data"
         data.mkdir()

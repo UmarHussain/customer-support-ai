@@ -10,6 +10,8 @@ Changed complaint text, changed resolution status, incomplete review and missing
 
 With genuine evidence, `python main.py all` covered 32/32 complaints in Stage 1 v2 and Stage 2 v1, reported mixed Python categories in ISS006 and stopped at the incomplete participant review with exit code 1. No files changed. Successful replay with genuine decisions remains unverified.
 
+A repeat check exposed a fixture path mismatch on Windows. The temporary directory used a short name while the CLI resolved its full path, so the simulated lock missed the destination. Resolving the fixture root fixed the test. All 6 focused and 74 total tests passed in both environments.
+
 ## Management report
 
 2026-12-29 · Python 3.14.4 passed 3 focused tests with `python -m unittest discover -s tests -p test_report.py` and 71 tests with `python -m unittest discover -s tests`.
