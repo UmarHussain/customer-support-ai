@@ -13,7 +13,7 @@ So that I can avoid rejected claims and unsafe replies.
 ## Classification
 
 - AFK · Part 3 · 35 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED
 
 ## Assessment References
 
@@ -51,11 +51,13 @@ Use Python dictionaries, None and strict Boolean checks to model AI review decis
 
 ## Acceptance Criteria
 
-- [ ] Reject missing, incomplete, mismatched or mistyped review, blank reasons, unknown stages/IDs/fields, repeated selections and excluded replies.
-- [ ] Stage 1 field exclusions leave raw comparisons intact. Stage 2 narrative omission preserves a supported group. Reject attempts to edit membership.
-- [ ] Whole issue rejection removes descendants. Essential proposal rejection drops that item and its descendants only. Siblings and parents survive.
+- [x] Reject missing, incomplete, mismatched or mistyped review, blank reasons, unknown stages/IDs/fields, repeated selections and excluded replies.
+- [x] Stage 1 field exclusions leave raw comparisons intact. Stage 2 narrative omission preserves a supported group. Reject attempts to edit membership.
+- [x] Whole issue rejection removes descendants. Essential proposal rejection drops that item and its descendants only. Siblings and parents survive.
 
 ## Testing and Verification
+
+[Observed results](../VALIDATION.md#review-decisions-and-exclusions) cover synthetic decisions, original comparisons, saved file integrity and read-only validation of the genuine draft.
 
 Use isolated review fixtures for null field, false versus string flags, direct and whole-record conflicts and cascades. Compare original evidence and decisions before and after.
 

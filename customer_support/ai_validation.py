@@ -1,4 +1,4 @@
-from .models import Stage2Result
+from .models import ReviewedFindings, Stage2Result
 from .validation import CATEGORIES, PRIORITIES
 
 STAGE1_FIELDS = (
@@ -165,4 +165,142 @@ def validate_stage2(
 
     return Stage2Result(
         issues, recommendations, actions, assignments, warnings,
+    )
+
+
+def _check_review(
+    review: dict, stage_1_version: str, stage_2_version: str,
+) -> None:
+    if not isinstance(review, dict):
+        raise ValueError("review.json: expected a review object")
+    for key, expected in (
+        ("stage_1_version", stage_1_version),
+        ("stage_2_version", stage_2_version),
+    ):
+        value = review.get(key)
+        if (not isinstance(value, str) or not value.strip()
+                or value != expected):
+            raise ValueError(
+                f"review.json: {key} must match {expected} exactly. "
+                "Review the new pair if either selection changed."
+            )
+    if review.get("review_completed") is not True:
+        raise ValueError(
+            "review.json: participant must set review_completed to true "
+            "after checking this pair"
+        )
+    for key in ("excluded_findings", "selected_response_ids"):
+        if not isinstance(review.get(key), list):
+            raise ValueError(f"review.json: {key} must be an array")
+
+
+def _index_exclusions(
+    exclusions: list, stage1: dict, stage2: Stage2Result,
+) -> tuple[dict[str, set[str | None]], dict[str, set[str | None]]]:
+    """Check against the original rows so decision order never matters."""
+    protected = {
+        "complaint_id", "issue_id", "recommendation_id", "action_id",
+        "supporting_complaint_ids",
+    }
+    business = stage2.issues | stage2.recommendations | stage2.actions
+    excluded = {"stage_1": {}, "stage_2": {}}
+    for index, entry in enumerate(exclusions):
+        location = f"review.json: excluded_findings[{index}]"
+        if not isinstance(entry, dict):
+            raise ValueError(f"{location}: expected an object")
+        stage = entry.get("stage")
+        if stage not in ("stage_1", "stage_2"):
+            raise ValueError(f"{location}: unknown stage {stage}")
+        rows = stage1 if stage == "stage_1" else business
+        key = entry.get("record_id")
+        if not isinstance(key, str) or key not in rows:
+            raise ValueError(f"{location}: unknown {stage} record_id {key}")
+        reason = entry.get("reason")
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError(f"{location}: {key} needs a nonblank reason")
+        if "field" not in entry:
+            raise ValueError(f"{location}: specify field or null for {key}")
+        field = entry["field"]
+        if field is not None:
+            if not isinstance(field, str) or field not in rows[key]:
+                raise ValueError(
+                    f"{location}: unknown field {field} for {key}"
+                )
+            if field in protected:
+                raise ValueError(
+                    f"{location}: cannot exclude {field} from {key}. "
+                    "Use null to reject the whole record."
+                )
+        excluded[stage].setdefault(key, set()).add(field)
+    return excluded["stage_1"], excluded["stage_2"]
+
+
+def _selected_responses(
+    ids: list, stage1: dict, accepted: dict,
+) -> dict[str, str]:
+    selected = {}
+    for key in ids:
+        if not isinstance(key, str) or key not in stage1:
+            raise ValueError(f"review.json: unknown selected reply ID {key}")
+        if key in selected:
+            raise ValueError(f"review.json: duplicate selected reply {key}")
+        if key not in accepted or "suggested_response" not in accepted[key]:
+            raise ValueError(
+                f"review.json: remove excluded reply {key} from selection"
+            )
+        selected[key] = accepted[key]["suggested_response"]
+    return selected
+
+
+def _accepted_fields(row: dict, excluded: set) -> dict:
+    return {key: value for key, value in row.items() if key not in excluded}
+
+
+def apply_review(
+    review: dict, stage1: dict[str, dict[str, str]], stage2: Stage2Result,
+    *, stage_1_version: str, stage_2_version: str,
+) -> ReviewedFindings:
+    """Match the review against the IDs used to load both validated stages."""
+    _check_review(review, stage_1_version, stage_2_version)
+    first, second = _index_exclusions(
+        review["excluded_findings"], stage1, stage2,
+    )
+
+    complaints = {}
+    for key, row in stage1.items():
+        fields = first.get(key, set())
+        if None not in fields:
+            complaints[key] = _accepted_fields(row, fields)
+    selected = _selected_responses(
+        review["selected_response_ids"], stage1, complaints,
+    )
+
+    issues = {}
+    assignments = {}
+    for key, row in stage2.issues.items():
+        fields = second.get(key, set())
+        if None in fields or "issue" in fields:
+            continue
+        issues[key] = _accepted_fields(row, fields)
+        members = list(row["supporting_complaint_ids"])
+        issues[key]["supporting_complaint_ids"] = members
+        for complaint_id in members:
+            assignments[complaint_id] = key
+
+    recommendations = {}
+    for key, row in stage2.recommendations.items():
+        fields = second.get(key, set())
+        if (row["issue_id"] in issues and None not in fields
+                and "recommendation" not in fields):
+            recommendations[key] = _accepted_fields(row, fields)
+
+    actions = {}
+    for key, row in stage2.actions.items():
+        fields = second.get(key, set())
+        if (row["recommendation_id"] in recommendations and None not in fields
+                and "action" not in fields):
+            actions[key] = _accepted_fields(row, fields)
+
+    return ReviewedFindings(
+        complaints, selected, issues, recommendations, actions, assignments,
     )

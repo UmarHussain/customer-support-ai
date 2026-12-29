@@ -56,3 +56,7 @@ The [validator](customer_support/ai_validation.py) checks that every complaint b
 The [draft review](ai/review.json) pairs Stage 1 `v2` with the [Stage 2 v1 response](ai/stage_2/v1/response.txt). If either attempt changes, start a fresh incomplete review. The two selection keys alone are sufficient for `python main.py report --validate-only`. It rebuilds both inputs from the original CSVs, shows coverage and warnings, and leaves all files unchanged.
 
 On exit code 1, stop and check the named source, selection or evidence file. Obtain fresh evidence for stale inputs. Exit code 0 means only that automated checks passed. The [business findings audit](docs/VALIDATION.md#stage-2-business-findings-audit) traces 32 complaints to six recurring issues and 19 individual issues. It explains the mixed categories in ISS006 and checks all six proposed actions. The participant’s final review remains open.
+
+## Apply review decisions
+
+The internal [`apply_review` function](customer_support/ai_validation.py) checks the completed review against both validated attempt IDs. It returns filtered findings and selected drafts separately from the original comparisons. Rejecting an issue also removes its linked recommendations and actions. The [review tests](docs/VALIDATION.md#review-decisions-and-exclusions) use synthetic decisions. The validation-only command still accepts drafts and skips this step.

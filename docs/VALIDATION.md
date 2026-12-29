@@ -1,5 +1,15 @@
 # Validation
 
+## Review decisions and exclusions
+
+On 2026-12-29 with Python 3.14.4, `python -m unittest discover -s tests -p test_review.py` passed 8 tests and `python -m unittest discover -s tests` passed all 61.
+
+The [synthetic review tests](../tests/test_review.py) used temporary attempts and decisions. Missing keys, incorrect types (including `1` and `"true"` for completion), mismatched versions, blank reasons, invalid references, protected fields and duplicate or excluded replies blocked use. The tests checked both direct reply rejection and rejection through the entire complaint. Saved files remained byte-identical on success and conflict.
+
+Removing a Stage 1 label, quotation and another whole result left the original comparisons, discrepancies and agreement measures unchanged. Omitting Stage 2 narrative retained the group and its links. Rejecting an issue removed its assignments and descendants. Rejecting a recommendation or action removed only that branch. The tests covered both whole records and essential fields (`issue`, `recommendation`, `action`).
+
+With the genuine draft, `python main.py report --validate-only` exited 0. Both stages covered 32/32 complaints. Stage 2 had 25 issues, six recommendations and six actions. The ISS006 mixed-category warning remained. All 19 tracked files under `data/`, `ai/` and `outputs/` matched byte for byte before and after the checks. The draft remains incomplete. These tests establish neither factual support nor final reporting readiness.
+
 ## Stage 2 business findings audit
 
 **2026-12-29 · Stage 1 `v2` and Stage 2 `v1`.** Codex ran `python main.py report --validate-only` before reading the findings in context. Python 3.14.4 returned 0 with 32/32 complaints in each stage. All 21 focused tests (`tests.test_ai_stage1`, `tests.test_ai_stage2`, `tests.test_validate_only`) and all 53 discovery tests passed. The [failure tests](#read-only-evidence-validation) cover invalid selections and stale evidence. Stop on a nonzero exit, even when one stage shows full coverage.

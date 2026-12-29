@@ -43,3 +43,9 @@ On 2026-12-29, the participant inspected both files, submitted them together in 
 Run `python main.py report --validate-only` first. Stop if either stage fails. After success, check every member against the [original wording](../data/complaints.csv), including singletons and groups with matching Python labels. Record warning decisions in the [audit](VALIDATION.md#stage-2-business-findings-audit). If membership fails, obtain replacement evidence and repeat validation and review for the new pair. Keep the original attempt intact.
 
 Trace each action through its `recommendation_id` and the recommendation’s `issue_id` to every `supporting_complaint_ids` entry. For example, ACT005 leads through REC005 to ISS007. C-120037 refers to the wrong shipment's delivery update, while C-120056 disputes receipt. Checking shipment identity helps distinguish the two cases. Whether that check reduces repeat contacts would need separate evidence.
+
+## Record review decisions
+
+Follow the [review rules in §8](SPEC.md#8-validation-comparison-and-review). Give a reason for each exclusion. Use JSON `null` in `field` to reject a whole record. For example, an unsupported impact can be omitted while keeping the issue and its members. If membership is unsupported, reject the group and obtain fresh evidence. Select only drafts personally checked against the original complaints. Only the participant can mark the review complete.
+
+If either attempt or the context behind a decision changes, reset completion and repeat the relevant checks. Matching IDs and input snapshots cannot detect every in-place edit to a prompt, response or review, or prove that a person checked the content. Preserve each attempt unchanged.

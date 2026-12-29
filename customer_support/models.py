@@ -59,3 +59,15 @@ class Stage2Result:
     actions: dict[str, dict]
     complaint_issues: dict[str, str]
     warnings: list[str]
+
+
+@dataclass
+class ReviewedFindings:
+    """Accepted content only. Exclusions can leave gaps in coverage."""
+
+    complaints: dict[str, dict[str, str]]
+    selected_responses: dict[str, str]
+    issues: dict[str, dict]
+    recommendations: dict[str, dict]
+    actions: dict[str, dict]
+    complaint_issues: dict[str, str]
