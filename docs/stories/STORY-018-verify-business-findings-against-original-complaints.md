@@ -13,7 +13,7 @@ So that I can keep unsupported conclusions out of management use.
 ## Classification
 
 - HITL · Part 2 · 35 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED · 2026-12-29 · The participant checked every finding and retained Stage 2 v1 with the [documented caveats](../VALIDATION.md#stage-2-business-findings-audit).
 
 ## Assessment References
 
@@ -52,15 +52,17 @@ Distinguish set coverage in Python from semantic coherence of AI groups.
 
 ## Acceptance Criteria
 
-- [ ] Failed automated checks halt contextual use. After success check every member including singletons and mixed categories.
-- [ ] Record repeated-ID and other warning dispositions, unsupported claims, causal overreach and questionable owners or commitments.
-- [ ] Trace each action to complaints. If membership fails, preserve the attempt, obtain a replacement, reset review and repeat checks before acceptance.
+- [x] Failed automated checks halt contextual use. After success check every member including singletons and mixed categories.
+- [x] Record repeated-ID and other warning dispositions, unsupported claims, causal overreach and questionable owners or commitments.
+- [x] Trace each action to complaints. If membership fails, preserve the attempt, obtain a replacement, reset review and repeat checks before acceptance.
 
 ## Testing and Verification
 
 Reconcile distinct IDs to originals, inspect all descriptions and proposals and verify a supported recurring problem has actionable recommendations. Record shortfalls explicitly.
 
 Record only observed results. Run applicable focused checks and regression discovery where available.
+
+Python 3.14.4 passed validation for Stage 1 `v2` and Stage 2 `v1`, 21 focused tests and 53 discovery tests. Codex reconciled 32 distinct IDs across 25 groups and traced six actions to six recurring issues. The participant agreed that ISS006 groups two personal detail changes despite mixed Python categories. No membership failed or required replacement. The [draft](../../ai/review.json) remains incomplete.
 
 ## Participant Actions
 

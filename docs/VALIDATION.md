@@ -1,5 +1,69 @@
 # Validation
 
+## Stage 2 business findings audit
+
+**2026-12-29 · Stage 1 `v2` and Stage 2 `v1`.** Codex ran `python main.py report --validate-only` before reading the findings in context. Python 3.14.4 returned 0 with 32/32 complaints in each stage. All 21 focused tests (`tests.test_ai_stage1`, `tests.test_ai_stage2`, `tests.test_validate_only`) and all 53 discovery tests passed. The [failure tests](#read-only-evidence-validation) cover invalid selections and stale evidence. Stop on a nonzero exit, even when one stage shows full coverage.
+
+An independent count of the [raw response](../ai/stage_2/v1/response.txt) matched the [original CSV](../data/complaints.csv) exactly. All 32 references were distinct, each original appeared once and all snapshot texts and resolution flags matched. One group of three and five pairs cover 13 complaints. The other 19 are singletons. Each recurring group also had distinct customers. Later resolution does not change what was reported.
+
+**Warning dispositions.** Original priorities (10 HIGH, 13 MODERATE, 9 LOW) show no severe imbalance. No Stage 1 quotation, repeated ID or empty proposal warnings occurred. The only mixed Python categories were in ISS006. The shared request to change personal details supports keeping both members together, with the qualification below. A set of IDs can establish coverage. Only reading both requests explains why they belong together.
+
+### Recurring issues
+
+Codex compared every issue, category and description with the original wording. Complaint numbers below omit the common `C-120` prefix. The last two columns summarize plausible inferences and risks. Neither customer intent beyond the text nor business outcomes were independently measured.
+
+| Issue | Original reports and limits | Likely need | Possible impact |
+|---|---|---|---|
+| ISS001 | 025 reports an order billed twice. 026 reports double billing and a late order. The charge type is unclear, but billing is a defensible primary concern and the delay is secondary. 071 specifies shipping insurance charged twice. | Investigate and correct confirmed excess charges | Disputes, extra work and lost trust |
+| ISS002 | 028 is two weeks late. 046 missed an estimate by an unspecified interval. Both report delay. | Updated estimates and help tracing shipments | Cancellations, follow-ups and dissatisfaction |
+| ISS004 | 034 questions an unfamiliar charge. 061 explicitly denies authorization. Both need transaction clarification, with different levels of certainty. Neither proves fraud. | Investigate and advise on protection | Financial exposure, disputes and loss of confidence |
+| ISS006 | 036 requests an email change (Python ACCOUNT) without naming the account. 074 requests a displayed account name change (Python OTHER). Both concern updating personal details. | Secure changes and confirmation | Extra enquiries or missed communications |
+| ISS007 | 037 awaits a replacement while the delivery update concerns the first order. 056 directly disputes receipt of the parcel marked delivered. Both require checking the shipment behind the update. | Verify shipment identity and investigate nonreceipt | Disputes, repeat contacts and replacement expense |
+| ISS008 | 043 reports silent headphones after two resets. 079 reports failure after two weeks. Both describe loss of function. Product and cause may differ. | Troubleshooting and conditional remedy options | Support demand, returns and dissatisfaction |
+
+### Individual issues
+
+Each row supports a separate issue. The sample gives no basis for counting any of these as recurring on its own.
+
+| Issue | Complaint and evidence limit | Likely need | Possible impact |
+|---|---|---|---|
+| ISS003 | 032 requests a delivery address change. Shipment stage unknown. | Check options | Misdelivery or extra cost |
+| ISS005 | 035 reports wrong size. Fit and dispatch error remain alternatives. | Sizing or exchange help | Exchanges and handling costs |
+| ISS009 | 044 cannot download the latest invoice. Cause unknown. | Access or another delivery method | Record-keeping difficulty and enquiries |
+| ISS010 | 047 reports coupon expiry before use. No evidence of premature expiry. | Clarify terms and options | Lost sales or trust |
+| ISS011 | 049 wants to change a card on an account. No failed charge. | Secure update guidance | Interrupted purchases |
+| ISS012 | 053 reports wet packaging and damaged contents. Neither wet contents nor a cause is established. | Check remedies | Returns, replacement costs and lost trust |
+| ISS013 | 057 asks for a VAT invoice. No download problem reported. | Obtain documentation | Administrative work |
+| ISS014 | 059 reports an expired return label. Eligibility for another is unknown. | Check return options | Return delays and enquiries |
+| ISS015 | 062 reports incorrect delivery advice from an agent. Shipment status unknown. | Correct the advice | Follow-ups and lost confidence |
+| ISS016 | 066 awaits split shipments. No missed date or loss stated. | See each shipment's progress | Tracking enquiries |
+| ISS017 | 084 wants duplicate account entries merged. Entry type unspecified. | Preserve valid data during consolidation | Confusion and inconsistent records |
+| ISS018 | 087 requests a two-factor method change. No lockout or breach reported. | Retain access securely | Recovery enquiries |
+| ISS019 | 090 reports a missing adapter and another cable in a replacement. DELIVERY is a fulfilment interpretation. The text establishes incomplete contents only. | Obtain the correct adapter | Further contact and fulfilment costs |
+| ISS020 | 092 sees another city in tracking. The route may be normal. | Check location and schedule | Uncertainty and enquiries |
+| ISS021 | 096 requests wallet linking help. No failure stated. | Check support and setup steps | Purchase friction and support demand |
+| ISS022 | 098 asks to disable recovery alerts. Reason unknown. | Check controls and consequences | Reduced awareness if important alerts stop |
+| ISS023 | 101 requests a communication language change. ACCOUNT is plausible, though the setting's location is unspecified. | Use preferred language if available | Misunderstanding and extra contacts |
+| ISS024 | 104 reports a parcel left at the wrong address. Loss is unconfirmed. | Investigate recovery | Loss, replacement cost or privacy concerns |
+| ISS025 | 109 reports one device return after removal. Continued access and intrusion are unconfirmed. | Persistent removal and access confirmation | Security concerns and lost trust |
+
+### Recommendations and actions
+
+All six recurring issues have a recommendation and a testable action. Each rationale addresses the reports shown. The suggested roles fit the work, but the sample establishes no team structure, staffing, access or delivery commitments. All timeframes run from hypothetical approval. The checks below would require new observations.
+
+| Action → recommendation → issue | Complaint IDs | Proposed response and rationale | Proposed owner and window | How to check the outcome |
+|---|---|---|---|---|
+| ACT001 → REC001 → ISS001 | 025, 026, 071 | Pilot a checklist comparing charge types, amounts and status in authorized records before escalating duplicates. Include insurance. | Payment Operations, 2 weeks | Audit comparisons, escalation decisions and repeat contacts |
+| ACT002 → REC002 → ISS002 | 028, 046 | Check overdue shipments daily and draft updates using verified information to reduce uncertainty. | Delivery Operations, 3 weeks | Compare update coverage and repeat enquiries before and after a pilot |
+| ACT003 → REC003 → ISS004 | 034, 061 | Separate unfamiliar charges from denied authorization so agents can escalate securely without collecting credentials. | Payment Risk and Account Security, 2 weeks | Sample routing, escalation decisions and referral times |
+| ACT004 → REC004 → ISS006 | 036, 074 | Confirm available editing and verification steps before publishing change instructions. Test whether users recognize success. | Account Support, 3 weeks | Check task completion and compare repeat enquiries |
+| ACT005 → REC005 → ISS007 | 037, 056 | Check original versus replacement shipment and record delivery discrepancies to avoid investigating the wrong parcel. | Fulfilment Support, 2 weeks | Audit shipment identification, evidence checks and documented reasons for repeat contacts |
+| ACT006 → REC006 → ISS008 | 043, 079 | Test a symptom, onset and prior troubleshooting template with referral criteria to avoid repeating failed steps. | Technical Support, 4 weeks | Review case notes, referrals and repeat contacts for the same fault |
+
+**Limits on interpretation.** ISS006 `description` assumes the email belongs to a profile. ISS019 `category` is debatable alongside the [Stage 1 assessment of 090](#independent-review-of-all-32-v2-results). ACT002 `expected_outcome` anticipates a pilot whose scope is unspecified. ACT005 `expected_outcome` refers to contacts “caused by” discrepancies. Attribution would require case evidence. Repeat counts alone cannot establish cause. No current policy, guaranteed result or specific organizational capability can be inferred from these proposals.
+
+**Participant decision.** On 2026-12-29 the participant confirmed checking every finding, agreed with the audit and its caveats, and chose to keep Stage 2 `v1` with Stage 1 `v2`. All 25 primary groups were supported. No membership repair or replacement was needed. The [draft](../ai/review.json) remains incomplete with empty decision lists. No rankings or final approvals were made.
+
 ## Stage 2 input inspection
 
 On 2026-12-29, Codex ran `python main.py compare --stage1 v2` with Python 3.14.4. The three comparison CSVs and working input had no Git content changes. The [v1 snapshot](../ai/stage_2/v1/input.json) matched the working input byte for byte. All 32 unique IDs were in order. Original text, including spacing, and resolution flags matched the source CSV. The flags gave 13 resolved and 19 unresolved complaints.
@@ -10,7 +74,7 @@ The input passed exact field and type checks. Inspection of the prompt and all c
 
 On 2026-12-29, the participant confirmed inspection and one fresh ChatGPT Temporary Chat using GPT-6.3 Astra with High reasoning to identify recurring issues, expectations, potential impacts and linked actions. The participant saved the [raw Stage 2 v1 response](../ai/stage_2/v1/response.txt) unchanged (23,800 bytes) and reported no retries.
 
-Both attempt directories contained a nonempty UTF-8 prompt, snapshot and response. The [participant’s draft](../ai/review.json) selects Stage 1 `v2` and Stage 2 `v1` with `review_completed` set to `false` and empty exclusion and reply lists. After capture, 18 focused tests across `test_compare`, `test_ai_stage2` and `test_validate_only` passed, along with all 53 discovery tests. Structural validation and contextual review of the genuine Stage 2 response remain pending.
+Both attempt directories contained a nonempty UTF-8 prompt, snapshot and response. The [participant’s draft](../ai/review.json) selects Stage 1 `v2` and Stage 2 `v1` with `review_completed` set to `false` and empty exclusion and reply lists. After capture, 18 focused tests across `test_compare`, `test_ai_stage2` and `test_validate_only` passed, along with all 53 discovery tests. See the subsequent [business findings audit](#stage-2-business-findings-audit).
 
 ## Read-only evidence validation
 
