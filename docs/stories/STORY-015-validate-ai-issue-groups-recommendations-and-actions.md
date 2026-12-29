@@ -13,7 +13,7 @@ So that I can detect missing coverage and invalid business links.
 ## Classification
 
 - AFK · Part 3 · 35 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED
 
 ## Assessment References
 
@@ -51,12 +51,14 @@ Use Python sets for distinct IDs and dictionary lookups for referential integrit
 
 ## Acceptance Criteria
 
-- [ ] Reject malformed fields, duplicate entities, dangling parents, empty supporting lists and unknown, missing or overlapping complaint assignments.
-- [ ] Repeated IDs within one issue warn and count once. Mixed categories warn. A singleton alone is valid.
-- [ ] Allow multiple children per parent. Diagnose empty recommendations or actions without granting submission readiness.
-- [ ] Changed resolution invalidates Stage 2 while leaving Stage 1 reusable.
+- [x] Reject malformed fields, duplicate entities, dangling parents, empty supporting lists and unknown, missing or overlapping complaint assignments.
+- [x] Repeated IDs within one issue warn and count once. Mixed categories warn. A singleton alone is valid.
+- [x] Allow multiple children per parent. Diagnose empty recommendations or actions without granting submission readiness.
+- [x] Changed resolution invalidates Stage 2 while leaving Stage 1 reusable.
 
 ## Testing and Verification
+
+[Observed results](../VALIDATION.md#stage-2-structural-checks) cover synthetic links, warning counts, evidence preservation and the v2 comparison replay.
 
 Use synthetic valid and broken graphs plus temporary snapshots. Verify repeated references preserve raw evidence and compare exact coverage totals.
 

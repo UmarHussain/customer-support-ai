@@ -1,5 +1,18 @@
 # Validation
 
+## Stage 2 structural checks
+
+On 2026-12-29, Python 3.14.4 passed all 9 tests in `python -m unittest discover -s tests -p test_ai_stage2.py` and all 47 in `python -m unittest discover -s tests`. In a temporary project copy, `python main.py compare --stage1 v2` reproduced the three comparison CSVs and Stage 2 input byte for byte.
+
+The [synthetic tests](../tests/test_ai_stage2.py) checked the following cases.
+
+- Four references across two groups covered three distinct complaints, split 2 + 1. The repeated ID and mixed Python categories each raised a warning on the first group. The singleton raised none. The provider result and saved response retained repeated IDs.
+- Three actions traced through two recommendations to one issue. Empty action and recommendation lists produced warnings. An action without its parent failed even when the recommendation list was empty.
+- Invalid arrays, fields, labels, duplicate IDs within or across arrays, broken links, empty support and unknown, missing or overlapping assignments failed validation.
+- A resolution change invalidated Stage 2 before the provider ran. The same Stage 1 attempt remained usable. The loader also rejected a changed prompt, fenced JSON and incorrect Boolean or count types that compare equal in Python.
+
+No genuine Stage 2 findings were evaluated. Structural coverage alone cannot establish that complaints share a problem, that a proposal is supported or that a report is ready.
+
 ## Stage 1 revision audit
 
 **2026-12-29 · Selected attempt `v2`.** The v1 metrics and participant decisions below were checked before refreshing the exports. Git showed no changes to the data, application, v1 evidence or comparison files since the baseline audit (`0487296`). Python 3.14.4 passed 13 focused tests (`tests.test_ai_stage1`, `tests.test_comparison`, `tests.test_compare`) and all 38 discovery tests, including rejection of stale or malformed evidence. Then `python main.py compare --stage1 v2` accepted the [archived attempt](../ai/stage_1/v2/) without a retry.

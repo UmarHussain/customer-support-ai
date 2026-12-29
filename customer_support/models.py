@@ -48,3 +48,14 @@ class AIRequest:
     evidence_id: str
     prompt: str
     input_data: dict
+
+
+@dataclass
+class Stage2Result:
+    """Structural checks only. Each complaint maps to one primary issue."""
+
+    issues: dict[str, dict]
+    recommendations: dict[str, dict]
+    actions: dict[str, dict]
+    complaint_issues: dict[str, str]
+    warnings: list[str]

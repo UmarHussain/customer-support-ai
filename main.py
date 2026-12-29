@@ -4,9 +4,11 @@ import sys
 from functools import partial
 from pathlib import Path
 
-from customer_support.ai_io import load_request, stage1_content, stage2_content
+from customer_support.ai_io import (
+    load_request, stage1_content, stage2_content, stage2_input,
+)
 from customer_support.ai_provider import AIProvider, read_saved_response
-from customer_support.ai_validation import validate_stage1
+from customer_support.ai_validation import validate_stage1, validate_stage2
 from customer_support.classification import classify_category, classify_priority
 from customer_support.comparison import compare_classifications
 from customer_support.complaint_stats import ComplaintSummary, calculate_summary
@@ -16,7 +18,7 @@ from customer_support.data_io import (
     original_row, processed_row, replace_file,
 )
 from customer_support.models import (
-    CategoryResult, Complaint, Customer, PriorityResult,
+    CategoryResult, Complaint, Customer, PriorityResult, Stage2Result,
 )
 from customer_support.validation import assess_sample
 
@@ -37,6 +39,37 @@ def load_stage1(
     texts = {complaint.complaint_id: complaint.complaint_text
              for _, complaint in records}
     return validate_stage1(response, texts)
+
+
+def classify_records(
+    records: list[tuple[Customer, Complaint]],
+) -> list[tuple[Complaint, CategoryResult, PriorityResult]]:
+    processed = []
+    for _, complaint in records:
+        category = classify_category(complaint.complaint_text)
+        priority = classify_priority(complaint.complaint_text)
+        processed.append((complaint, category, priority))
+    return processed
+
+
+def load_stage2(
+    project: Path, evidence_id: str, records: list[tuple[Customer, Complaint]],
+    provider: AIProvider | None = None, expected_prompt: str | None = None,
+) -> Stage2Result:
+    ai_dir = project / "ai"
+    processed = classify_records(records)
+    request = load_request(
+        ai_dir, "stage_2", evidence_id,
+        stage2_input(processed, calculate_summary(processed)), expected_prompt,
+    )
+    if provider is None:
+        provider = partial(read_saved_response, ai_dir=ai_dir)
+
+    categories = {
+        complaint.complaint_id: category.python_category
+        for complaint, category, _ in processed
+    }
+    return validate_stage2(provider(request), categories)
 
 
 def display_record(
@@ -148,11 +181,8 @@ def compare(project: Path, evidence_id: str) -> int:
         )
         return 1
 
-    processed = []
+    processed = classify_records(records)
     for _, complaint in records:
-        category = classify_category(complaint.complaint_text)
-        priority = classify_priority(complaint.complaint_text)
-        processed.append((complaint, category, priority))
         for warning in warnings[complaint.complaint_id]:
             print(f"{complaint.complaint_id}: {warning}", file=sys.stderr)
 

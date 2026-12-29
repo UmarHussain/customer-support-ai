@@ -44,3 +44,9 @@ The [comparison](customer_support/comparison.py) displays six pairwise agreement
 Inspect `ai/stage_2/current_input.json` before sharing. It contains complaint IDs, original text, resolution flags, rule-based Python predictions and counts. Changing Stage 1 predictions alone leaves this input unchanged.
 
 The [v1 benchmark](docs/VALIDATION.md#agreement-on-v1) preserves all six rates and 24 discrepancies. The v2 comparison has 23 discrepancies. Even with full label agreement, C-120109 raised a security concern and its draft overstated the number of times the device returned. See the [selection rationale](docs/AI_WORKFLOW.md#stage-1-evidence-selection) and [review criteria](docs/SPEC.md).
+
+## Stage 2 structural checks
+
+The [validator](customer_support/ai_validation.py) checks that every complaint belongs to one primary issue and traces actions through recommendations to those issues. It counts repeated references within a group once and flags them for review, along with mixed Python categories and empty proposal lists. A change in resolution status requires fresh Stage 2 evidence.
+
+These checks are available in Python and covered by [synthetic tests](docs/VALIDATION.md#stage-2-structural-checks). There is no Stage 2 command yet. The participant still needs to check each grouping and proposal against the original complaints.

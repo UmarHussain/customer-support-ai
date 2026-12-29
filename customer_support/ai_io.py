@@ -6,11 +6,11 @@ from .complaint_stats import ComplaintSummary
 from .models import AIRequest, CategoryResult, Complaint, Customer, PriorityResult
 
 
-def stage2_content(
+def stage2_input(
     records: list[tuple[Complaint, CategoryResult, PriorityResult]],
     summary: ComplaintSummary,
-) -> str:
-    """Export only source fields and rule-based predictions in ID order."""
+) -> dict:
+    """Build the same allowlisted context for export and evidence checks."""
     statistics = {
         "total_complaints": summary.complaints,
         "resolved_count": summary.resolved,
@@ -19,7 +19,9 @@ def stage2_content(
         "priority_counts": summary.priorities,
     }
     complaints = []
-    for complaint, category, priority in records:
+    for complaint, category, priority in sorted(
+        records, key=lambda record: record[0].complaint_id
+    ):
         complaints.append({
             "complaint_id": complaint.complaint_id,
             "complaint_text": complaint.complaint_text,
@@ -27,9 +29,15 @@ def stage2_content(
             "python_priority": priority.python_priority,
             "is_resolved": complaint.is_resolved,
         })
+    return {"statistics": statistics, "complaints": complaints}
+
+
+def stage2_content(
+    records: list[tuple[Complaint, CategoryResult, PriorityResult]],
+    summary: ComplaintSummary,
+) -> str:
     return json.dumps(
-        {"statistics": statistics, "complaints": complaints},
-        ensure_ascii=False, indent=2,
+        stage2_input(records, summary), ensure_ascii=False, indent=2,
     ) + "\n"
 
 
@@ -77,6 +85,17 @@ def read_json_object(path: Path) -> dict:
     return value
 
 
+def check_stage2_types(snapshot: dict, path: Path) -> None:
+    """After equality, distinguish JSON booleans, integers and floats."""
+    for row in snapshot["complaints"]:
+        if not isinstance(row["is_resolved"], bool):
+            raise ValueError(f"{path}: expected Boolean is_resolved")
+    for field, value in snapshot["statistics"].items():
+        counts = value.values() if isinstance(value, dict) else [value]
+        if any(type(count) is not int for count in counts):
+            raise ValueError(f"{path}: expected integer counts in {field}")
+
+
 def load_request(
     ai_dir: Path, stage: str, evidence_id: str, expected_input: dict,
     expected_prompt: str | None = None,
@@ -87,7 +106,10 @@ def load_request(
         raise ValueError(f"{directory / 'prompt.md'}: empty prompt")
     if expected_prompt is not None and prompt != expected_prompt:
         raise ValueError(f"{directory / 'prompt.md'}: prompt mismatch")
-    snapshot = read_json_object(directory / "input.json")
+    path = directory / "input.json"
+    snapshot = read_json_object(path)
     if snapshot != expected_input:
-        raise ValueError(f"{directory / 'input.json'}: stale input; obtain fresh evidence")
+        raise ValueError(f"{path}: stale input; obtain fresh evidence")
+    if stage == "stage_2":
+        check_stage2_types(snapshot, path)
     return AIRequest(stage, evidence_id, prompt, snapshot)

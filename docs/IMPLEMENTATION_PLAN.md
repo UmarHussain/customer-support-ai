@@ -1,6 +1,6 @@
 # Implementation roadmap and progress tracker
 
-**STORY-001 through STORY-014 completed.** STORY-015 is next.
+**STORY-001 through STORY-015 completed.** STORY-016 is next.
 
 ## Execution order
 
@@ -26,7 +26,7 @@ Follow the rows in order, one requested story at a time. Every ID in **Requires*
 | [012 Audit baseline](stories/STORY-012-evaluate-the-baseline-ai-analysis.md) | Astra High | 010, 011 | HITL | 2 | 35 | P2 1–3,5–6 · AI 4–5 · P3 6–7 | COMPLETED | 2026-12-28 · [v1 audit](VALIDATION.md) recorded 32 participant decisions, six metrics, 24 discrepancies, zero quotation warnings and 13 flagged drafts. Passed 13 focused and 38 total tests. All four exports reproduced. |
 | [013 Refine prompt](stories/STORY-013-conduct-a-genuine-prompt-refinement-experiment.md) | Astra Medium | 012 | HITL | 2 | 20 | AI 1–3,6 · S3 | COMPLETED | 2026-12-29 · [v2 refinement](AI_WORKFLOW.md#stage-1-prompt-refinement) archived on identical inputs. [Checks](VALIDATION.md) passed for 32 IDs and 64 quotations, 14 focused and 38 total tests. |
 | [014 Audit revision and select](stories/STORY-014-evaluate-the-refinement-and-select-stage-1-evidence.md) | Astra High | 013 | HITL | 2 | 40 | P2 1–3,5–6 · AI 2,4–5 · P3 6–7 | COMPLETED | 2026-12-29 · Participant [selected v2](AI_WORKFLOW.md#stage-1-evidence-selection). [Audit](VALIDATION.md#stage-1-revision-audit) covered 32 IDs, 23 discrepancies, zero quotation warnings and six flagged drafts. Passed 13 focused and 38 total tests. Four exports reproduced. |
-| [015 Validate business links](stories/STORY-015-validate-ai-issue-groups-recommendations-and-actions.md) | Astra Medium | 010 | AFK | 3 | 35 | P3 5,8,10 · P2 4,6–7 | NOT_STARTED | — |
+| [015 Validate business links](stories/STORY-015-validate-ai-issue-groups-recommendations-and-actions.md) | Astra Medium | 010 | AFK | 3 | 35 | P3 5,8,10 · P2 4,6–7 | COMPLETED | 2026-12-29 · [Structural checks](VALIDATION.md#stage-2-structural-checks) passed 9 focused and 47 total tests. Synthetic groups covered 3 distinct complaints. All four v2 exports reproduced. About 5 minutes of Part 3 time through verification and notes. |
 | [016 Validate draft selections](stories/STORY-016-validate-selected-evidence-without-final-approval.md) | Astra Medium | 015 | AFK | 3 | 30 | P3 5–7 · W 1,3–4 | NOT_STARTED | — |
 | [017 Obtain business analysis](stories/STORY-017-conduct-the-stage-2-business-analysis.md) | Astra High | 014 | HITL | 2 | 20 | P2 4,6–7 · AI 1,3,6 · P3 5,10 | NOT_STARTED | — |
 | [018 Audit business findings](stories/STORY-018-verify-business-findings-against-original-complaints.md) | Astra High | 016, 017 | HITL | 2 | 35 | P2 4,6–7 · AI 4–5 · P3 8,10 | NOT_STARTED | — |
