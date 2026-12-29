@@ -31,9 +31,11 @@ Both CSV exports omit email addresses and phone numbers. All three files are pre
 
 ## Obtain an independent analysis
 
-Follow the [manual AI workflow](docs/AI_WORKFLOW.md) to inspect the baseline prompt and input, submit them in a fresh conversation and preserve the exact reply. The application runs offline.
+Follow the [manual AI workflow](docs/AI_WORKFLOW.md) to inspect each prompt and input, submit them in a fresh conversation and preserve the exact reply. The [v2 prompt](ai/stage_1/v2/prompt.md) adds guidance on ownership checks and conditional offers to the [baseline](ai/stage_1/v1/prompt.md). Both use identical complaint data. The application runs offline.
 
 ## Compare a saved Stage 1 attempt
+
+The [v2 response](ai/stage_1/v2/response.txt) passed structural checks. Its findings still need contextual review. The current comparison exports cover v1.
 
 Run `python main.py compare --stage1 v1` once `ai/stage_1/v1/` contains the exact `prompt.md`, `input.json` and `response.txt`. Substitute the exact retry ID when applicable. The command rebuilds both sources and checks the snapshot, response structure, labels and ID coverage before refreshing files. Missing or stale evidence leaves prior files unchanged.
 

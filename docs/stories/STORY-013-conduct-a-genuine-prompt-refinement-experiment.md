@@ -13,7 +13,7 @@ So that I can assess whether observed weaknesses improve.
 ## Classification
 
 - HITL · Part 2 · 20 minutes including verification and notes
-- NOT_STARTED
+- COMPLETED · 2026-12-29 · [Capture and checks](../VALIDATION.md). The participant submitted v2 once and saved the complete reply.
 
 ## Assessment References
 
@@ -51,9 +51,9 @@ Compare controlled variables with repeatable Python fixtures and recognize model
 
 ## Acceptance Criteria
 
-- [ ] The prompt diff addresses a documented observation without revealing expected answers.
-- [ ] Input equality and unchanged rules are confirmed before sharing. Drift stops the experiment.
-- [ ] A genuine revised response is saved intact. A retry alone never counts as refinement.
+- [x] The [prompt change](../AI_WORKFLOW.md#stage-1-prompt-refinement) addresses documented draft safety concerns without revealing expected answers.
+- [x] Input equality and unchanged rules are confirmed before sharing. Drift stops the experiment.
+- [x] The [genuine revised response](../../ai/stage_1/v2/response.txt) is saved intact. No retry was used.
 
 ## Testing and Verification
 

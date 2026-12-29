@@ -1,0 +1,324 @@
+{
+  "complaints": [
+    {
+      "complaint_id": "C-120025",
+      "category": "PAYMENT",
+      "priority": "MODERATE",
+      "issue_summary": "The customer reports duplicate billing for an order. The amount and transaction status are unspecified.",
+      "category_evidence": "billed twice",
+      "priority_evidence": "My order has been billed twice",
+      "customer_expectation": "The customer likely wants the duplicate charge investigated and any incorrect billing reversed.",
+      "suggested_response": "I'm sorry you've experienced duplicate billing. Once we verify ownership through a secure channel, we can review the transactions and determine whether a billing correction is appropriate."
+    },
+    {
+      "complaint_id": "C-120026",
+      "category": "PAYMENT",
+      "priority": "MODERATE",
+      "issue_summary": "The customer reports duplicate billing and delayed delivery. Both concerns remain unresolved, with no explicit preference regarding which should be addressed first. The billing amount and delay duration are unspecified.",
+      "category_evidence": "I have been billed twice",
+      "priority_evidence": "billed twice and my order is delayed",
+      "customer_expectation": "The customer likely wants the duplicate charge corrected and the delayed order located and delivered.",
+      "suggested_response": "I'm sorry about the duplicate billing and delivery delay. After verifying ownership through a secure channel, we can investigate both the charges and shipment status and explain the available resolution options."
+    },
+    {
+      "complaint_id": "C-120028",
+      "category": "DELIVERY",
+      "priority": "MODERATE",
+      "issue_summary": "The customer's package is two weeks overdue. No critical consequences of the delay are stated.",
+      "category_evidence": "my package is  TWO weeks late",
+      "priority_evidence": "TWO weeks late",
+      "customer_expectation": "The customer likely wants the package located, an accurate delivery update and resolution of the delay.",
+      "suggested_response": "I'm sorry your package is two weeks overdue. After verifying ownership through a secure channel, we can investigate the shipment status and check the available delivery resolution options."
+    },
+    {
+      "complaint_id": "C-120032",
+      "category": "DELIVERY",
+      "priority": "LOW",
+      "issue_summary": "The customer requests a delivery address update. It is unclear whether the request concerns an existing shipment or a future delivery.",
+      "category_evidence": "update the   delivery address",
+      "priority_evidence": "i want to update the   delivery address",
+      "customer_expectation": "The customer likely wants deliveries directed to an updated address.",
+      "suggested_response": "I'd be happy to help with your delivery address update. We must first verify ownership through a secure channel, then check whether the requested address change is possible."
+    },
+    {
+      "complaint_id": "C-120034",
+      "category": "PAYMENT",
+      "priority": "HIGH",
+      "issue_summary": "The customer reports an unfamiliar charge that may indicate an unauthorised transaction. Its legitimacy and amount remain unconfirmed.",
+      "category_evidence": "An unknown charge appears on my statement",
+      "priority_evidence": "unknown charge",
+      "customer_expectation": "The customer likely wants the charge identified and appropriate action taken if it is unauthorised.",
+      "suggested_response": "I understand how concerning an unfamiliar charge can be. We must first verify ownership through a secure channel before investigating the transaction. We can also check available urgent review options. Please consider contacting your payment provider through its official channels."
+    },
+    {
+      "complaint_id": "C-120035",
+      "category": "OTHER",
+      "priority": "MODERATE",
+      "issue_summary": "The delivered item was the wrong size. This is an item mismatch rather than an explicitly reported product defect, and no return or refund has been requested.",
+      "category_evidence": "The item delivered was the wrong size",
+      "priority_evidence": "the wrong size",
+      "customer_expectation": "The customer likely wants the correct size or another suitable resolution.",
+      "suggested_response": "I'm sorry the item arrived in the wrong size. After verifying ownership through a secure channel, we can compare the order and delivered item and check the available correction or exchange options."
+    },
+    {
+      "complaint_id": "C-120036",
+      "category": "ACCOUNT",
+      "priority": "LOW",
+      "issue_summary": "The customer requests an email address update without reporting an access or security problem.",
+      "category_evidence": "update my email address",
+      "priority_evidence": "Please update my email address",
+      "customer_expectation": "The customer likely wants their associated email address changed.",
+      "suggested_response": "I'd be happy to help update your email address. For your security, we must first verify account ownership through a secure channel before proceeding with any available update process."
+    },
+    {
+      "complaint_id": "C-120037",
+      "category": "DELIVERY",
+      "priority": "MODERATE",
+      "issue_summary": "The replacement order has not arrived, and the customer indicates that the delivered status refers to the original order rather than the replacement.",
+      "category_evidence": "My replacement order has not arrived.",
+      "priority_evidence": "The update says delivered, but that was the FIRST order.",
+      "customer_expectation": "The customer likely wants the replacement shipment located, its tracking status clarified and delivery resolved.",
+      "suggested_response": "I'm sorry your replacement order hasn't arrived and the tracking update is confusing. After verifying ownership through a secure channel, we can review both shipments separately and check the available resolution options."
+    },
+    {
+      "complaint_id": "C-120043",
+      "category": "PRODUCT_DEFECT",
+      "priority": "MODERATE",
+      "issue_summary": "The delivered headphones produce no sound despite two reset attempts, indicating an unresolved malfunction.",
+      "category_evidence": "The delivered headphones have no sound.",
+      "priority_evidence": "tried the reset twice, still nothing.",
+      "customer_expectation": "The customer likely wants functioning headphones through further troubleshooting, repair, replacement or another suitable resolution.",
+      "suggested_response": "I'm sorry your headphones still have no sound after resetting them twice. We can review additional troubleshooting steps and check whether repair, replacement or other resolution options are available."
+    },
+    {
+      "complaint_id": "C-120044",
+      "category": "OTHER",
+      "priority": "MODERATE",
+      "issue_summary": "The customer cannot download the latest invoice. The cause is unknown, and no account access problem or payment error is explicitly reported.",
+      "category_evidence": "cannot download  the latest invoice",
+      "priority_evidence": "I cannot download  the latest invoice...",
+      "customer_expectation": "The customer likely wants access to a downloadable copy of the latest invoice.",
+      "suggested_response": "I'm sorry you're having trouble downloading your invoice. We can investigate the download issue and, after verifying ownership through a secure channel, check whether an alternative secure invoice delivery method is available."
+    },
+    {
+      "complaint_id": "C-120046",
+      "category": "DELIVERY",
+      "priority": "MODERATE",
+      "issue_summary": "The estimated delivery date has passed without being met. The length and consequences of the delay are unspecified.",
+      "category_evidence": "The estimated delivery date was not met",
+      "priority_evidence": "delivery date was not met",
+      "customer_expectation": "The customer likely wants an updated delivery estimate and resolution of the delay.",
+      "suggested_response": "I'm sorry your order missed its estimated delivery date. After verifying ownership through a secure channel, we can investigate the shipment status and check whether updated delivery information is available."
+    },
+    {
+      "complaint_id": "C-120047",
+      "category": "OTHER",
+      "priority": "LOW",
+      "issue_summary": "The customer's coupon expired before use. No incorrect charge, transaction failure or substantial financial loss is reported.",
+      "category_evidence": "The coupon expired before I could use it",
+      "priority_evidence": "expired before I could use it",
+      "customer_expectation": "The customer likely wants the coupon reinstated or an alternative promotional option considered.",
+      "suggested_response": "I'm sorry you missed the opportunity to use your coupon. We can review the applicable promotional terms and check whether an extension, replacement coupon or alternative offer is available."
+    },
+    {
+      "complaint_id": "C-120049",
+      "category": "ACCOUNT",
+      "priority": "LOW",
+      "issue_summary": "The customer requests assistance changing a saved payment card. No failed transaction or unauthorised charge is reported.",
+      "category_evidence": "changing the card on my saved account",
+      "priority_evidence": "I need help changing the card",
+      "customer_expectation": "The customer likely wants to update their saved payment method securely.",
+      "suggested_response": "I'd be happy to help with your saved payment method. We must first verify account ownership through a secure channel before assisting with any sensitive changes. We can then guide you through the available secure update process."
+    },
+    {
+      "complaint_id": "C-120053",
+      "category": "PRODUCT_DEFECT",
+      "priority": "MODERATE",
+      "issue_summary": "The packaging arrived wet, and the contents are damaged. The extent of the damage and any safety implications are unspecified.",
+      "category_evidence": "the contents are damaged",
+      "priority_evidence": "The packaging arrived wet and the contents are damaged",
+      "customer_expectation": "The customer likely wants the damaged contents assessed and a suitable replacement, return or other resolution.",
+      "suggested_response": "I'm sorry your order arrived wet and damaged. Please avoid using any item that appears unsafe. We can review the reported damage and check the available replacement, return or other resolution options."
+    },
+    {
+      "complaint_id": "C-120056",
+      "category": "DELIVERY",
+      "priority": "MODERATE",
+      "issue_summary": "The order is marked as delivered, but the customer reports not receiving it. The shipment's actual location and financial impact are unknown.",
+      "category_evidence": "My order is marked DELIVERED but it was NOT received!",
+      "priority_evidence": "it was NOT received",
+      "customer_expectation": "The customer likely wants the missing shipment located or an appropriate alternative resolution.",
+      "suggested_response": "I'm sorry your order is showing as delivered when you haven't received it. After verifying ownership through a secure channel, we can investigate the delivery records and check the available missing shipment resolution options."
+    },
+    {
+      "complaint_id": "C-120057",
+      "category": "OTHER",
+      "priority": "LOW",
+      "issue_summary": "The customer requests a VAT invoice for a recent purchase. No billing dispute or invoice retrieval failure is reported.",
+      "category_evidence": "I need a VAT invoice",
+      "priority_evidence": "I need a VAT invoice for a recent purchase",
+      "customer_expectation": "The customer likely wants a VAT invoice associated with their purchase.",
+      "suggested_response": "I'd be happy to help with your VAT invoice request. After verifying ownership through a secure channel, we can check whether a VAT invoice is available for your purchase and how it can be provided securely."
+    },
+    {
+      "complaint_id": "C-120059",
+      "category": "RETURN_REFUND",
+      "priority": "MODERATE",
+      "issue_summary": "The customer's return label expired before use, leaving the return process unresolved. Eligibility for another label is unknown.",
+      "category_evidence": "My return label has expired",
+      "priority_evidence": "expired before I could use it",
+      "customer_expectation": "The customer likely wants a valid replacement return label or another way to complete the return.",
+      "suggested_response": "I'm sorry your return label expired before you could use it. After verifying ownership through a secure channel, we can review the return status and check whether a replacement label or alternative return method is available."
+    },
+    {
+      "complaint_id": "C-120061",
+      "category": "PAYMENT",
+      "priority": "HIGH",
+      "issue_summary": "The customer explicitly denies authorising a purchase from their account, indicating a potential unauthorised transaction and account security concern.",
+      "category_evidence": "I did NOT authorize a purchase",
+      "priority_evidence": "I did NOT authorize a purchase from my account",
+      "customer_expectation": "The customer likely wants the unauthorised purchase investigated, any incorrect charge reversed and their account secured.",
+      "suggested_response": "I'm sorry you're dealing with a potentially unauthorised purchase. We must first verify account ownership through a secure channel before reviewing the transaction or making account changes. We can check available urgent security and transaction review options. Please consider contacting your payment provider through its official channels."
+    },
+    {
+      "complaint_id": "C-120062",
+      "category": "CUSTOMER_SERVICE",
+      "priority": "MODERATE",
+      "issue_summary": "The customer reports receiving incorrect delivery information from a customer service agent. The correct delivery status and consequences of the misinformation are unspecified.",
+      "category_evidence": "The customer service agent provided incorrect delivery information",
+      "priority_evidence": "incorrect delivery information",
+      "customer_expectation": "The customer likely wants accurate delivery information and the communication failure addressed.",
+      "suggested_response": "I'm sorry you received incorrect delivery information. We can review the previous communication and, after verifying ownership through a secure channel, check the shipment records to establish what delivery information is accurate."
+    },
+    {
+      "complaint_id": "C-120066",
+      "category": "DELIVERY",
+      "priority": "LOW",
+      "issue_summary": "The customer is waiting for an order divided into multiple shipments. No missed delivery date, missing shipment or confirmed tracking problem is stated.",
+      "category_evidence": "an order split into several shipments",
+      "priority_evidence": "I am waiting for an order split into several shipments",
+      "customer_expectation": "The customer likely wants shipment-specific tracking information and clarification of expected deliveries.",
+      "suggested_response": "I understand that keeping track of several shipments can be inconvenient. After verifying ownership through a secure channel, we can review each shipment and check what tracking information and delivery estimates are available."
+    },
+    {
+      "complaint_id": "C-120071",
+      "category": "PAYMENT",
+      "priority": "MODERATE",
+      "issue_summary": "The customer reports being charged twice for shipping insurance. The amount and transaction status are unspecified.",
+      "category_evidence": "The shipping insurance was charged twice",
+      "priority_evidence": "charged twice",
+      "customer_expectation": "The customer likely wants the duplicate shipping insurance charge investigated and corrected.",
+      "suggested_response": "I'm sorry about the reported duplicate shipping insurance charge. After verifying ownership through a secure channel, we can review the billing records and determine whether a correction is appropriate."
+    },
+    {
+      "complaint_id": "C-120074",
+      "category": "ACCOUNT",
+      "priority": "LOW",
+      "issue_summary": "The customer requests a change to the name displayed on their account. No access restriction or security incident is reported.",
+      "category_evidence": "change the name  shown on my account",
+      "priority_evidence": "please change the name  shown on my account",
+      "customer_expectation": "The customer likely wants their account display name updated.",
+      "suggested_response": "I'd be happy to help update the name shown on your account. We must first verify account ownership through a secure channel before making the change, then check the applicable update process."
+    },
+    {
+      "complaint_id": "C-120079",
+      "category": "PRODUCT_DEFECT",
+      "priority": "MODERATE",
+      "issue_summary": "The product stopped functioning after two weeks. The cause, product type and any critical consequences are unspecified.",
+      "category_evidence": "The product has stopped working",
+      "priority_evidence": "stopped working after two weeks",
+      "customer_expectation": "The customer likely wants the product restored to working condition or an appropriate replacement or other resolution.",
+      "suggested_response": "I'm sorry your product stopped working after only two weeks. We can review the reported malfunction and check available troubleshooting, repair, replacement or other resolution options."
+    },
+    {
+      "complaint_id": "C-120084",
+      "category": "ACCOUNT",
+      "priority": "LOW",
+      "issue_summary": "The customer requests that duplicate account entries be merged. The entry types and consequences of duplication are unspecified.",
+      "category_evidence": "merge the duplicate entries in my account",
+      "priority_evidence": "Please merge the duplicate entries in my account",
+      "customer_expectation": "The customer likely wants duplicate account records consolidated without losing relevant information.",
+      "suggested_response": "I'd be happy to help review the duplicate entries. We must first verify account ownership through a secure channel before making any changes, then check whether the entries can be merged safely."
+    },
+    {
+      "complaint_id": "C-120087",
+      "category": "ACCOUNT",
+      "priority": "LOW",
+      "issue_summary": "The customer requests an update to their two-factor authentication method. No account lockout, compromise or authentication failure is reported.",
+      "category_evidence": "update my two factor authentication method",
+      "priority_evidence": "I need to update my two factor authentication method",
+      "customer_expectation": "The customer likely wants to change their authentication method while maintaining account security.",
+      "suggested_response": "I'd be happy to help update your authentication method. For your protection, we must first verify account ownership through a secure channel before making security changes. We can then explain the available authentication update options."
+    },
+    {
+      "complaint_id": "C-120090",
+      "category": "PRODUCT_DEFECT",
+      "priority": "MODERATE",
+      "issue_summary": "The replacement product is incomplete because its power adapter is missing and another cable was supplied instead. This is classified as a product completeness issue; no physical damage or malfunction is explicitly confirmed.",
+      "category_evidence": "The replacement item is missing a power adapter",
+      "priority_evidence": "missing a power adapter!! They sent another cable instead.",
+      "customer_expectation": "The customer likely wants the correct power adapter supplied or another resolution that provides a complete product.",
+      "suggested_response": "I'm sorry your replacement arrived without the correct power adapter. After verifying ownership through a secure channel, we can review the expected package contents and check whether the correct adapter or another suitable resolution is available."
+    },
+    {
+      "complaint_id": "C-120092",
+      "category": "DELIVERY",
+      "priority": "LOW",
+      "issue_summary": "The customer reports that tracking shows the parcel in another city. It is unclear whether this indicates misrouting or normal transit, and no delay is confirmed.",
+      "category_evidence": "The tracking page says the parcel is in another city",
+      "priority_evidence": "the parcel is in another city",
+      "customer_expectation": "The customer likely wants clarification of the parcel's location and whether it is following the correct delivery route.",
+      "suggested_response": "I understand your concern about the parcel's location. After verifying ownership through a secure channel, we can review the tracking information and check whether the shipment is progressing as expected."
+    },
+    {
+      "complaint_id": "C-120096",
+      "category": "ACCOUNT",
+      "priority": "LOW",
+      "issue_summary": "The customer requests assistance linking their store account to a payment wallet. No transaction failure or security incident is reported.",
+      "category_evidence": "linking my store account to a payment wallet",
+      "priority_evidence": "I need help linking my store account",
+      "customer_expectation": "The customer likely wants to connect their payment wallet to their store account securely.",
+      "suggested_response": "I'd be happy to help with linking your payment wallet. We must first verify account ownership through a secure channel before making sensitive changes, then check whether the requested wallet integration is supported."
+    },
+    {
+      "complaint_id": "C-120098",
+      "category": "ACCOUNT",
+      "priority": "LOW",
+      "issue_summary": "The customer requests that account recovery notifications be disabled. No account compromise or recovery failure is reported.",
+      "category_evidence": "disable the account recovery notifications",
+      "priority_evidence": "Please disable the account recovery notifications",
+      "customer_expectation": "The customer likely wants to stop receiving account recovery notifications.",
+      "suggested_response": "I'd be happy to help review your notification preferences. We must first verify account ownership through a secure channel before changing security-related settings. We can then check whether these notifications can be disabled and explain any security implications."
+    },
+    {
+      "complaint_id": "C-120101",
+      "category": "ACCOUNT",
+      "priority": "LOW",
+      "issue_summary": "The customer requests a communication language preference change. No communication failure or significant disruption is reported.",
+      "category_evidence": "change my communication language preference",
+      "priority_evidence": "I want to change my communication language preference",
+      "customer_expectation": "The customer likely wants future communications delivered in their preferred language.",
+      "suggested_response": "I'd be happy to help update your communication language preference. After verifying account ownership through a secure channel, we can check the supported language options and the available preference update process."
+    },
+    {
+      "complaint_id": "C-120104",
+      "category": "DELIVERY",
+      "priority": "MODERATE",
+      "issue_summary": "The customer's parcel was reportedly delivered to the wrong address. Its recoverability and any resulting financial loss are unspecified.",
+      "category_evidence": "My parcel was left at the wrong address",
+      "priority_evidence": "left at the wrong address",
+      "customer_expectation": "The customer likely wants the parcel recovered and delivered correctly or another appropriate resolution.",
+      "suggested_response": "I'm sorry your parcel was left at the wrong address. After verifying ownership through a secure channel, we can investigate the delivery records and check whether parcel recovery, corrected delivery or another resolution is available."
+    },
+    {
+      "complaint_id": "C-120109",
+      "category": "ACCOUNT",
+      "priority": "MODERATE",
+      "issue_summary": "The customer cannot permanently remove a linked device despite receiving a removal confirmation. This is an unresolved account security management problem, but unauthorised access or active compromise is not explicitly reported.",
+      "category_evidence": "i cannot  remove a linked device from my account",
+      "priority_evidence": "it said \"removed\" but its back again...",
+      "customer_expectation": "The customer likely wants the linked device permanently removed and confirmation that the account's device management controls work correctly.",
+      "suggested_response": "I'm sorry the linked device keeps reappearing after removal. We must first verify account ownership through a secure channel before reviewing device activity or making security changes. We can investigate the removal issue and check available device revocation and security review options."
+    }
+  ]
+}

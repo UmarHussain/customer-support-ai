@@ -1,5 +1,17 @@
 # Validation
 
+## Stage 1 refinement — 2026-12-28 to 2026-12-29
+
+**Capture on December 29.** The participant confirmed one submission of the inspected, unchanged v2 prompt and input in an unpersonalized ChatGPT Temporary Chat using GPT-6.3 Astra with Medium reasoning. The reply was initially not visible. The participant saved the [complete raw response](../ai/stage_1/v2/response.txt) unchanged (25,548 bytes). There was no separate retry.
+
+The offline Stage 1 loader accepted the saved JSON without writing comparison exports. An additional check found no duplicate keys. All 32 IDs appeared once in input order with exactly eight string fields each. All 64 quotations matched the source text with zero warnings. After capture, Python 3.14.4 passed 14 focused tests and all 38 discovery tests. These checks establish structure and literal matches only. Contextual review and version selection remain pending.
+
+Before submission, the Python 3.14.4 Stage 1 exporter rebuilt the [v2 input](../ai/stage_1/v2/input.json) from the original CSVs. All 32 ID and text pairs matched an independent CSV read in ID order. The 4,007 bytes matched both v1 and the working input. Inspection found no apparent identities, contact details, order identifiers, amounts or credentials in the free text.
+
+Git showed no changes to either source, the Python application, the specification or v1 evidence since baseline capture (`60cc185`). The v1 comparison exports remain in place.
+
+Running `prepare` in a temporary directory reproduced both CSV exports and the working Stage 1 input byte for byte. Comparing the two prompts showed one added paragraph on [draft safety](AI_WORKFLOW.md#stage-1-prompt-refinement). No label, definition, output field or record-specific example changed.
+
 ## Stage 1 baseline audit — 2026-12-28
 
 Before contextual review, Python 3.14.4 passed 13 focused tests (`tests.test_ai_stage1`, `tests.test_comparison`, `tests.test_compare`) and all 38 discovery tests. Fixtures exercised structural rejection and quotation warnings. Then `python main.py compare --stage1 v1` passed on the [saved attempt](../ai/stage_1/v1/). There were no structural failures or retries for this baseline.

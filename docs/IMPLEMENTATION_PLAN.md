@@ -1,6 +1,6 @@
 # Implementation roadmap and progress tracker
 
-**STORY-001 through STORY-012 completed.** STORY-013 is next.
+**STORY-001 through STORY-013 completed.** STORY-014 is next.
 
 ## Execution order
 
@@ -24,7 +24,7 @@ Follow the rows in order, one requested story at a time. Every ID in **Requires*
 | [010 Export comparisons and Stage 2 input](stories/STORY-010-complete-the-comparison-command-and-stage-2-input.md) | Astra Light / Sol Light | 009 | AFK | 3 | 25 | P3 4–7 · AI 3,6 | COMPLETED | [Comparison exports](VALIDATION.md) passed 3 focused and 38 total tests with isolated attempts. |
 | [011 Obtain baseline](stories/STORY-011-conduct-the-initial-independent-ai-analysis.md) | Astra Medium | 001, 007 | HITL | 2 | 20 | P2 1–3,5–6 · AI 1,3,6 · S3 | COMPLETED | 2026-12-28 · [Baseline v1](AI_WORKFLOW.md) archived after participant inspection. [Checks](VALIDATION.md) matched all 32 inputs and passed 38 tests. |
 | [012 Audit baseline](stories/STORY-012-evaluate-the-baseline-ai-analysis.md) | Astra High | 010, 011 | HITL | 2 | 35 | P2 1–3,5–6 · AI 4–5 · P3 6–7 | COMPLETED | 2026-12-28 · [v1 audit](VALIDATION.md) recorded 32 participant decisions, six metrics, 24 discrepancies, zero quotation warnings and 13 flagged drafts. Passed 13 focused and 38 total tests. All four exports reproduced. |
-| [013 Refine prompt](stories/STORY-013-conduct-a-genuine-prompt-refinement-experiment.md) | Astra Medium | 012 | HITL | 2 | 20 | AI 1–3,6 · S3 | NOT_STARTED | — |
+| [013 Refine prompt](stories/STORY-013-conduct-a-genuine-prompt-refinement-experiment.md) | Astra Medium | 012 | HITL | 2 | 20 | AI 1–3,6 · S3 | COMPLETED | 2026-12-29 · [v2 refinement](AI_WORKFLOW.md#stage-1-prompt-refinement) archived on identical inputs. [Checks](VALIDATION.md) passed for 32 IDs and 64 quotations, 14 focused and 38 total tests. |
 | [014 Audit revision and select](stories/STORY-014-evaluate-the-refinement-and-select-stage-1-evidence.md) | Astra High | 013 | HITL | 2 | 40 | P2 1–3,5–6 · AI 2,4–5 · P3 6–7 | NOT_STARTED | — |
 | [015 Validate business links](stories/STORY-015-validate-ai-issue-groups-recommendations-and-actions.md) | Astra Medium | 010 | AFK | 3 | 35 | P3 5,8,10 · P2 4,6–7 | NOT_STARTED | — |
 | [016 Validate draft selections](stories/STORY-016-validate-selected-evidence-without-final-approval.md) | Astra Medium | 015 | AFK | 3 | 30 | P3 5–7 · W 1,3–4 | NOT_STARTED | — |
