@@ -1,8 +1,48 @@
 # Validation
 
+## Final submission
+
+**2026-12-29 · Python 3.14.4 · Stage 1 `v2` and Stage 2 `v1`.** The [management report](../outputs/management_report.md) reproduced from the [participant’s decisions](../ai/review.json). Earlier entries describe the state at each check, including runs before the review was complete.
+
+### Delivery inventory
+
+The delivery copy uses an explicit list of 50 files. Extract it before running the [offline commands](../README.md#reproduce-the-outputs-offline).
+
+| Requirement | Included files |
+|---|---|
+| S1 · Python | [main.py](../main.py), all 12 Python files in [customer_support](../customer_support/) and 12 [test modules](../tests/) matching `test_*.py`. Synthetic examples stay in tests. |
+| S2 · Data | [Customers](../data/customers.csv), [complaints](../data/complaints.csv), [joined originals](../outputs/original_customer_complaints.csv) and [processed rows](../outputs/processed_complaints.csv). |
+| S3 · AI evidence | Exact `prompt.md`, `input.json` and `response.txt` in [Stage 1 v1](../ai/stage_1/v1/), [Stage 1 v2](../ai/stage_1/v2/) and [Stage 2 v1](../ai/stage_2/v1/), plus [review](../ai/review.json) and both working inputs for [Stage 1](../ai/stage_1/current_input.json) and [Stage 2](../ai/stage_2/current_input.json). |
+| S4 · Workflow | [AI workflow](AI_WORKFLOW.md), with the [assessment](ASSESSMENT.md) and [specification](SPEC.md) for reference. |
+| S5 · Report | [Management report](../outputs/management_report.md) with ranked issues, proposed actions and four unsent drafts. |
+| S6 · Explanation and checks | [README](../README.md), these validation notes, [comparisons](../outputs/classification_comparison.csv), [discrepancies](../outputs/discrepancies.csv) and [agreement rates](../outputs/agreement_summary.csv). |
+
+The list excludes environments, caches, Git files, agent instructions, progress tracking, exercises, history, backups and separate synthetic CSV fixtures. The customer source uses fictional example-domain addresses and placeholder phones. The joined and processed views retain names and order details for local assessment. Inspection of both AI inputs, archived attempts, review, comparisons and report found no customer identities, contact details, order identifiers or resolution descriptions. Only the dedicated inputs and prompts were intended for AI use. Free text still needs inspection before sharing.
+
+### Genuine offline replay
+
+The existing environment passed 38 focused tests across `test_prepare`, `test_compare`, `test_validate_only`, `test_review`, `test_reporting_readiness` and `test_report`. Full discovery passed 74 tests. The [baseline and revision results](#agreement-and-coverage) and contextual notes were in place before refreshing exports.
+
+Two temporary copies started with only application code, the two sources, three archived attempts and the review. One ran `prepare`, `compare --stage1 v2`, `report --validate-only` and `report` through `python main.py`. The other ran `python main.py all` twice. Every command returned 0. Validation alone changed no files. Both stages covered 32/32 complaints. Both combined runs matched the individual run byte for byte across five CSVs, the report and both working inputs. All starting files stayed unchanged. In the project, `all` added the report and reproduced the seven existing exports unchanged.
+
+An independent read checked all five CSV headers, all 32 joins, original wording and labels, both input allowlists and the archived snapshots. It reproduced six agreement counts per version, 24 v1 and 23 v2 discrepancies, and 64 literal excerpts per version. The selected comparison keeps excluded labels visible. Replay verifies the saved results only. A fresh AI response can differ.
+
+### Report reconciliation
+
+- **Sample.** Of 29 customers, 27 submitted one complaint, one submitted two and one submitted three. The 32 records span seven original categories, ratings 1–5, three channels and both resolution states. Original HIGH/MODERATE/LOW counts of 10/13/9 show no severe imbalance. Python counted 5/17/10, including provisional MODERATE for C-120046 and C-120092. The [statistics](#complaint-statistics) match the report, including a mean of 2.53 and 13 resolved (40.62%). The 19 open cases split 4/12/3. Recorded resolution can be misleading, as the card request and delivery update in C-120049 illustrate.
+- **Coverage.** The [six recurring groups](#recurring-issues) cover 13 complaints. The [19 singletons](#individual-issues) bring the total to 32 with no overlap. The six [action chains](#recommendations-and-actions) each lead to a distinct recurring group. Recommendations, actions, owners and timeframes match the saved proposals after exclusions. No outcome has been measured.
+- **Ranking.** Duplicate billing (ISS001) and disputed or unfamiliar charges (ISS004) each have two open HIGH cases. C-120025 and C-120026 are open, while C-120071 is resolved. That third HIGH puts billing ahead of C-120034 and C-120061. Four other groups tie at zero HIGH and two complaints each. Account profile information changes (ISS006) comes third alphabetically. Both members are LOW. The mixed-category warning reflects an email update and a displayed-name change. The participant accepted the common request and excluded the unsupported description.
+- **Safety.** The [15 exclusions](#participant-decisions) leave the source evidence intact. The report omits both rejected issue descriptions, REC004’s rationale and the outcomes for ACT002 and ACT005. The four selected replies match the saved drafts exactly. They cover address verification, two failed headphone resets, disputed receipt and a potentially unauthorized purchase. None requests private details or guarantees a remedy. No reply was sent.
+
+### Walkthrough
+
+Trace C-120026 from the original CSV to the report. Python joins by customer ID, preserves the wording and compares normalized phrases. “Billed twice” wins the category tie with the delayed order and supplies HIGH impact. The original says DELIVERY and MODERATE. The [saved AI result](../ai/stage_1/v2/response.txt) gives PAYMENT and MODERATE. Grouping it once under ISS001 prevents double counting. ACT001 proposes checking the charge type because the wording leaves it open.
+
+For a counterexample, C-120109 received three MODERATE labels. A device returned after removal, so the participant flagged the security risk and excluded the AI priority and draft. The Python count stays unchanged. This is why [file replay](AI_WORKFLOW.md#future-staff-assistant), quotation checks and agreement cannot replace contextual review.
+
 ## Evaluator checks
 
-**2026-12-29 · The participant completed the [paired review](#participant-review-and-reply-selection). Verification of the genuine management report and full offline replay is pending.** Earlier entries record conditions at the time of each check. The [report](#management-report) and [replay](#offline-replay) commands initially stopped on an incomplete review. The successful eight-file replay used synthetic evidence.
+**2026-12-29 · Documentation check before final replay.** The participant had completed the [paired review](#participant-review-and-reply-selection). The [report](#management-report) and [replay](#offline-replay) commands initially stopped on an incomplete review. The first successful eight-file replay used synthetic evidence.
 
 | Evidence | What the checks established |
 |---|---|

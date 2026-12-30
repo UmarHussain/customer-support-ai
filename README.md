@@ -2,7 +2,7 @@
 
 This offline Python application classifies 32 complaints from 29 fictional customers, compares the results with saved AI analyses and uses reviewed findings to prepare a management report. It never contacts an AI service or sends a reply.
 
-The participant [completed the review](ai/review.json) for Stage 1 `v2` and Stage 2 `v1`. [Replay passed with synthetic evidence](docs/VALIDATION.md#evaluator-checks). **The management report and full replay with the participant’s decisions still need verification.**
+Start with the [management report](outputs/management_report.md). Four of the 19 unresolved complaints have a Python HIGH rating. Two concern duplicate billing and two concern disputed or unfamiliar charges. The [submission checks and inventory](docs/VALIDATION.md#final-submission) show how to trace these counts and reproduce the report using the [reviewed pair](ai/review.json), Stage 1 `v2` and Stage 2 `v1`.
 
 ## Run locally
 
@@ -32,7 +32,7 @@ For a step-by-step replay, run the individual commands below in order in a secon
 |---|---|
 | `python main.py prepare` | Displays each complaint, rule matches and statistics. Writes the [joined originals](outputs/original_customer_complaints.csv), [processed records](outputs/processed_complaints.csv) and [Stage 1 input](ai/stage_1/current_input.json). |
 | `python main.py compare --stage1 v2` | Checks the selected Stage 1 snapshot and response. Writes [all labels and warnings](outputs/classification_comparison.csv), [disagreements](outputs/discrepancies.csv), [six agreement rates](outputs/agreement_summary.csv) and the [Stage 2 input](ai/stage_2/current_input.json). |
-| `python main.py report` | Applies the completed review, checks eligibility and ranks issues. Writes only `outputs/management_report.md`. |
+| `python main.py report` | Applies the completed review, checks eligibility and ranks issues. Writes only the [management report](outputs/management_report.md). |
 
 To inspect the baseline, run `python main.py compare --stage1 v1`. Both versions write the same paths. Preserve each version’s findings before switching and rerun the v2 comparison to restore the selected results. See the [command contract](docs/SPEC.md#command-contract) and [output definitions](docs/SPEC.md#9-outputs-and-submission).
 

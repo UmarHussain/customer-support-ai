@@ -1,6 +1,6 @@
 # Implementation roadmap and progress tracker
 
-**STORY-001 through STORY-024 completed.** STORY-025 is next.
+**STORY-001 through STORY-025 completed.** The participant confirmed the [final submission](VALIDATION.md#final-submission) and completed the walkthrough.
 
 ## Execution order
 
@@ -36,7 +36,7 @@ Follow the rows in order, one requested story at a time. Every ID in **Requires*
 | [022 Replay offline](stories/STORY-022-reproduce-the-complete-system-offline.md) | Astra Medium | 021 | AFK | 3 | 30 | P3 1–17 · W 1–2 | COMPLETED | 2026-12-29 · [Offline replay](VALIDATION.md#offline-replay) passed 6 focused and 74 total tests. Eight synthetic files matched repeated and individual runs. Genuine review remains open. About 4 minutes of Part 3 time through checks and notes. |
 | [023 Complete review and select replies](stories/STORY-023-complete-participant-review-and-select-safe-replies.md) | Astra High | 018, 019 | HITL | 3 | 25 | P3 5,9–10 · W 3–4 | COMPLETED | 2026-12-29 · Participant completed [v2/v1 review](VALIDATION.md#participant-review-and-reply-selection). Verified 15 field exclusions, four unsent drafts and all 32 assignments. Passed 14 focused and 74 total tests. Active review time unknown across the participant pause. |
 | [024 Consolidate documentation](stories/STORY-024-complete-evaluator-documentation-and-reliability-guidance.md) | Astra Light / Sol Light | 014, 018, 022 | AFK | 3 | 30 | W 1–5 · S4,6 | COMPLETED | 2026-12-29 · [Evaluator checks](VALIDATION.md#evaluator-checks) verified CLI help, 110 documentation links and both attempts’ agreement counts. Passed 23 focused and 74 total tests. Genuine report and replay checks remain pending. About 5 minutes of Part 3 time through checks and notes. |
-| [025 Verify and explain submission](stories/STORY-025-verify-the-final-submission-and-explain-the-solution.md) | Astra High | 022, 023, 024 | HITL | 3 | 40 | P3 1–17 · W 1–5 · S1–6 | NOT_STARTED | — |
+| [025 Verify and explain submission](stories/STORY-025-verify-the-final-submission-and-explain-the-solution.md) | Astra High | 022, 023, 024 | HITL | 3 | 40 | P3 1–17 · W 1–5 · S1–6 | COMPLETED | 2026-12-30 · Participant confirmed all five submission checks and answered seven walkthrough questions. [Final checks](VALIDATION.md#final-submission) passed 38 focused and 74 total tests. Eight files matched across genuine v2/v1 runs. All 146 links resolved in the 50-file ZIP. Active Part 3 time across the review pause is unknown. |
 
 Keep queued work `NOT_STARTED`. Use `IN_PROGRESS` when started and `BLOCKED` for an impediment, recording the cause and next action. In Evidence, replace the dash with dated observed results or links to checks, attempt IDs and participant decisions as applicable. Record gaps. Set `COMPLETED` only after all criteria pass, applicable focused tests, discovery and commands succeed, no known regression remains, and story checkboxes, documentation, limitations and evidence are current. Follow [AGENTS.md](../AGENTS.md).
 
@@ -80,11 +80,11 @@ Follow [SPEC §§6–8](SPEC.md) for evidence and review. Before every AI submis
 
 Use [SPEC §9](SPEC.md) and record the inventory and observed checks in `docs/VALIDATION.md`.
 
-- [ ] **S1** Include `main.py` and `customer_support/`. Record the tested Python version and run test discovery.
-- [ ] **S2** Include both original CSVs and the joined original and processed exports. Check wording, labels and totals.
-- [ ] **S3** Include exact AI attempt bundles and applicable review decisions. Keep synthetic fixtures separate.
-- [ ] **S4** Include `docs/AI_WORKFLOW.md` covering refinement, reliability, privacy and future staff assistance.
-- [ ] **S5** Reconcile `outputs/management_report.md` with originals, rankings, actions, exclusions and selected drafts.
-- [ ] **S6** Verify `README.md`, validation notes and links. Explain implementation, discrepancies and limitations.
-- [ ] In a clean offline copy, compare individual command results with repeated `all` runs using genuine selections. Check all six outputs and both working inputs. Confirm originals and evidence remain unchanged.
-- [ ] Inspect every artifact for privacy. Exclude environments, caches, Git metadata, agent instructions, progress files (including this tracker and stories), exercises and historical prompts.
+- [x] **S1** Include `main.py` and `customer_support/`. Record the tested Python version and run test discovery.
+- [x] **S2** Include both original CSVs and the joined original and processed exports. Check wording, labels and totals.
+- [x] **S3** Include exact AI attempt bundles and applicable review decisions. Keep synthetic fixtures separate.
+- [x] **S4** Include `docs/AI_WORKFLOW.md` covering refinement, reliability, privacy and future staff assistance.
+- [x] **S5** Reconcile `outputs/management_report.md` with originals, rankings, actions, exclusions and selected drafts.
+- [x] **S6** Verify `README.md`, validation notes and links. Explain implementation, discrepancies and limitations.
+- [x] In a clean offline copy, compare individual command results with repeated `all` runs using genuine selections. Check all six outputs and both working inputs. Confirm originals and evidence remain unchanged.
+- [x] Inspect every artifact for privacy. Exclude environments, caches, Git metadata, agent instructions, progress files (including this tracker and stories), exercises and historical prompts.

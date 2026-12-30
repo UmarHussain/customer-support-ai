@@ -2,7 +2,7 @@
 
 **Approved technical specification** · Individual practical assessment · 10 hours · 100 marks
 
-[ASSESSMENT.md](ASSESSMENT.md) governs requirements. [AGENTS.md](../AGENTS.md) governs development. This document records the agreed design. Implementation, test results and actual AI findings remain unverified.
+[ASSESSMENT.md](ASSESSMENT.md) governs requirements. The repository’s `AGENTS.md` governs development and is excluded from assessment delivery. This document records the agreed design. See [validation notes](VALIDATION.md) for observed results and limitations.
 
 ## 1. Purpose and boundaries
 
